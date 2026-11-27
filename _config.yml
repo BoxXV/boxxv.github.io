@@ -32,5 +32,12 @@ lsi: false
 permalink: /:year/:month/:day/:title/
 paginate: 15
 future: true # hien thi ca bai viet co ngay gio trong tuong lai
+
+# Muc luc (Table of Contents) cot trai cua bai viet; tat tung bai bang front matter "toc: false"
+toc:
+  min_headings: 3 # so heading toi thieu de hien muc luc
+  levels: ["h2", "h3"]
+  skip_titles: ["Mục lục", "Table of Contents"] # bo qua heading muc luc viet tay trong bai
+
 exclude: ["sass","node_modules","vendor","Gemfile","Gemfile.lock","Gruntfile.js","package.json","README.md","CLAUDE.md","TODO.md"]
 keep_files: []

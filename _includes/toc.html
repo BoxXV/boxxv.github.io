@@ -1,0 +1,123 @@
+{% comment %}
+  Mục lục (Table of Contents) của bài viết, dựng bằng JS từ các heading trong .post-content.
+  Cấu hình trong _config.yml (khối toc): levels, skip_titles. Việc bật/tắt do _layouts/post.html quyết định.
+  Tham số:
+    include.collapsible : true  -> dạng <details> thu gọn (màn hình < 1200px, phía trên nội dung)
+                          trống -> dạng hộp mở sẵn (cột trái trên desktop) và in kèm <style>, <script>
+{% endcomment %}
+{% if include.collapsible %}<details class="toc-box toc-box-collapsible">
+	<summary class="toc-head">{% else %}<nav class="toc-box" aria-label="Mục lục">
+	<div class="toc-head">{% endif %}
+		<span class="toc-label"><i class="fa fa-list-ul"></i> Mục lục</span>
+	{% if include.collapsible %}</summary>{% else %}</div>{% endif %}
+	<ul class="toc-list" data-toc-list></ul>
+{% if include.collapsible %}</details>{% else %}</nav>{% endif %}
+{% unless include.collapsible %}
+{% assign toc_levels = site.toc.levels | join: ", " | default: "h2, h3" %}
+<style>
+	.toc-box { margin-bottom: 20px; padding: 14px 16px; border: 1px solid #ddd; border-top: 3px solid #0085a1; border-radius: 4px; background: #fff; font-size: 14px; }
+	.toc-head { display: block; }
+	.toc-label { display: block; margin-bottom: 8px; font-size: 12px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: #999; }
+	.toc-list { margin: 0; padding: 0; list-style: none; line-height: 1.4; }
+	.toc-list li { margin: 0; }
+	.toc-list a { display: block; padding: 4px 0 4px 10px; border-left: 2px solid transparent; color: #555; text-decoration: none; }
+	.toc-list a:hover, .toc-list a:focus { color: #0085a1; text-decoration: none; }
+	.toc-list a.active { border-left-color: #0085a1; color: #0085a1; font-weight: 600; }
+	.toc-list .toc-level-1 a { padding-left: 24px; font-size: 13px; }
+	.toc-list .toc-level-2 a { padding-left: 38px; font-size: 13px; }
+	.toc-box-collapsible summary { cursor: pointer; list-style: none; }
+	.toc-box-collapsible summary::-webkit-details-marker { display: none; }
+	.toc-box-collapsible .toc-label { margin-bottom: 0; }
+	.toc-box-collapsible summary::after { content: "\25BE  Xem mục lục"; display: block; font-size: 13px; color: #0085a1; }
+	.toc-box-collapsible[open] summary::after { content: "\25B4  Thu gọn"; }
+	.toc-box-collapsible[open] .toc-list { margin-top: 10px; }
+	/* Chừa khoảng cho thanh menu cố định khi cuộn tới heading */
+	.post-content [id] { scroll-margin-top: 70px; }
+	/* Desktop rộng: hai cột co giãn bằng nhau để cột mục lục bám theo (sticky) khi cuộn */
+	@media (min-width: 1200px) {
+		.post-with-toc > .container > .row { display: flex; }
+		.post-with-toc > .container > .row:before,
+		.post-with-toc > .container > .row:after { display: none; }
+		.toc-sidebar .toc-box { position: sticky; top: 80px; max-height: calc(100vh - 100px); overflow-y: auto; }
+	}
+</style>
+<script>
+	document.addEventListener('DOMContentLoaded', function () {
+		var content = document.querySelector('.post-content');
+		var lists = document.querySelectorAll('[data-toc-list]');
+		if (!content || !lists.length) return;
+
+		var levels = {{ toc_levels | jsonify }};
+		var skipTitles = {{ site.toc.skip_titles | jsonify }} || [];
+		var headings = [].filter.call(content.querySelectorAll(levels), function (h) {
+			return !h.classList.contains('no_toc') && skipTitles.indexOf(h.textContent.trim()) < 0;
+		});
+		if (!headings.length) {
+			[].forEach.call(document.querySelectorAll('.toc-box'), function (box) { box.style.display = 'none'; });
+			return;
+		}
+
+		// Cấp nhỏ nhất (vd. h2) là cấp 0, các cấp sau thụt vào
+		var minLevel = Math.min.apply(null, headings.map(function (h) { return +h.tagName.charAt(1); }));
+		headings.forEach(function (h, i) {
+			if (!h.id) h.id = 'toc-heading-' + (i + 1);
+		});
+
+		var links = [];
+		[].forEach.call(lists, function (list) {
+			headings.forEach(function (h) {
+				var li = document.createElement('li');
+				var a = document.createElement('a');
+				li.className = 'toc-level-' + (+h.tagName.charAt(1) - minLevel);
+				a.href = '#' + h.id;
+				a.textContent = h.textContent.trim();
+				a.setAttribute('data-toc-id', h.id);
+				li.appendChild(a);
+				list.appendChild(li);
+				links.push(a);
+			});
+
+			list.addEventListener('click', function (e) {
+				var a = e.target.closest('a[data-toc-id]');
+				if (!a) return;
+				var target = document.getElementById(a.getAttribute('data-toc-id'));
+				if (!target) return;
+				e.preventDefault();
+				var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+				target.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+				if (history.replaceState) history.replaceState(null, '', '#' + target.id);
+				var details = list.closest('details');
+				if (details) details.open = false;
+			});
+		});
+
+		// Tô sáng mục đang đọc: heading cuối cùng đã đi qua mép trên màn hình
+		var ticking = false;
+		function updateActive() {
+			ticking = false;
+			var currentId = null;
+			for (var i = 0; i < headings.length; i++) {
+				if (headings[i].getBoundingClientRect().top > 90) break;
+				currentId = headings[i].id;
+			}
+			links.forEach(function (a) {
+				var active = a.getAttribute('data-toc-id') === currentId;
+				if (active === a.classList.contains('active')) return;
+				a.classList.toggle('active', active);
+				// Giữ mục đang đọc trong vùng nhìn thấy của cột mục lục (khi mục lục dài)
+				var box = a.closest('.toc-sidebar .toc-box');
+				if (active && box) {
+					var top = a.offsetTop; // box là sticky nên là offsetParent của link
+					if (top < box.scrollTop || top > box.scrollTop + box.clientHeight - a.offsetHeight) {
+						box.scrollTop = top - box.clientHeight / 2;
+					}
+				}
+			});
+		}
+		window.addEventListener('scroll', function () {
+			if (!ticking) { ticking = true; window.requestAnimationFrame(updateActive); }
+		}, { passive: true });
+		updateActive();
+	});
+</script>
+{% endunless %}

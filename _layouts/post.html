@@ -23,13 +23,25 @@ layout: default
 </header>
 
 <!-- Post Content -->
-<article{% if page.series %} class="post-with-series"{% endif %}>
+{% comment %}Mục lục: bật khi bài đủ số heading (đếm lúc build để layout không bị nhảy), tắt từng bài bằng toc: false{% endcomment %}
+{% if site.toc.levels %}{% assign toc_levels = site.toc.levels %}{% else %}{% assign toc_levels = "h2,h3" | split: "," %}{% endif %}
+{% assign toc_count = 0 %}
+{% for toc_level in toc_levels %}{% assign toc_marker = "<" | append: toc_level %}{% assign toc_n = content | split: toc_marker | size | minus: 1 | at_least: 0 %}{% assign toc_count = toc_count | plus: toc_n %}{% endfor %}
+{% assign toc_min = site.toc.min_headings | default: 3 %}
+{% if page.toc != false and toc_count >= toc_min %}{% assign show_toc = true %}{% else %}{% assign show_toc = false %}{% endif %}
+<article{% if page.series or show_toc %} class="{% if page.series %}post-with-series{% endif %}{% if show_toc %} post-with-toc{% endif %}"{% endif %}>
 	<div class="container">
 		<div class="row">
-			<div class="{% if page.series %}col-lg-8 col-lg-offset-1 col-md-8{% else %}col-lg-8 col-lg-offset-2 col-md-10 col-md-offset-1{% endif %}">
+			{% if show_toc %}
+			<aside class="col-lg-2 hidden-xs hidden-sm hidden-md toc-sidebar">
+				{% include toc.html %}
+			</aside>
+			{% endif %}
+			<div class="{% if show_toc and page.series %}col-lg-7 col-md-8{% elsif show_toc %}col-lg-8 col-md-10 col-md-offset-1 col-lg-offset-0{% elsif page.series %}col-lg-8 col-lg-offset-1 col-md-8{% else %}col-lg-8 col-lg-offset-2 col-md-10 col-md-offset-1{% endif %}">
 				{% if page.series %}<div class="hidden-md hidden-lg">{% include series-nav.html collapsible=true %}</div>{% endif %}
+				{% if show_toc %}<div class="hidden-lg">{% include toc.html collapsible=true %}</div>{% endif %}
 				<!-- Begin post content -->
-				{{ content }}
+				<div class="post-content">{{ content }}</div>
 				<!-- End post content -->
 				{% if page.series %}{% include series-pager.html %}{% endif %}
 				{% if page.categories.size > 0 or page.tags.size > 0 %}
