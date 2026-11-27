@@ -16,12 +16,16 @@
     "grunt-contrib-uglify": "^3.4.0",
     "grunt-contrib-watch": "^1.1.0",
     "grunt-sass": "^3.0.1",
-    "node-sass": "^4.9.3"
+    "sass": "^1.108.2"
   },
   "repository": {
     "type": "git",
     "url": "https://github.com/trongthanh/startbootstrap-clean-blog-jekyll.git"
   },
-  "dependencies": {
+  "dependencies": {},
+  "overrides": {
+    "globule": {
+      "minimatch": "^3.1.4"
+    }
   }
 }
