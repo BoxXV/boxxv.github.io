@@ -4,7 +4,7 @@ categories: ["Đời sống & Tản mạn"]
 title: "Thực đơn tăng cơ cho nam 40 tuổi tập gym: từ 60 kg lên 70 kg, nấu chung cho cả nhà 4 người"
 subtitle: "Thực đơn 7 ngày kiểu miền Bắc, bữa phụ, meal prep cuối tuần, thực phẩm bổ sung, đồ ăn mua ngoài và tháp dinh dưỡng"
 date: 2026-11-27 20:00:00 +0700
-image: "img/2026/thap-dinh-duong-gym/thap-dinh-duong-gym.svg"
+image: "img/2026/thap-dinh-duong-gym/thap-dinh-duong-gym-cover.jpg"
 tags:
 - Gym
 - Dinh dưỡng
