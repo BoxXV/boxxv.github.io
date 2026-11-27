@@ -237,6 +237,22 @@ img[align=left] {
 	@include background-cover;
 	// NOTE: Background images are set within the HTML using inline CSS!
 	margin-bottom: 1.6666666666666667em; /* 30/18 */
+	// Lớp phủ tối để tiêu đề trắng luôn đọc được trên mọi ảnh bìa
+	position: relative;
+	&:before {
+		content: "";
+		position: absolute;
+		top: 0;
+		right: 0;
+		bottom: 0;
+		left: 0;
+		background: linear-gradient(to bottom, rgba(0, 0, 0, 0.7) 0%, rgba(0, 0, 0, 0.55) 50%, rgba(0, 0, 0, 0.7) 100%);
+		pointer-events: none;
+	}
+	> .container {
+		position: relative;
+		z-index: 1;
+	}
 	.site-heading,
 	.post-heading,
 	.page-heading {

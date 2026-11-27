@@ -1,0 +1,204 @@
+{
+ "schema_version": 1,
+ "diagram_type": "architecture",
+ "meta": {
+  "title": "Kiến trúc hệ thống “AI tự nuôi mình”",
+  "locale": "vi",
+  "translations": {
+   "legend.title": "Chú giải",
+   "legend.architecture.frontend": "Frontend",
+   "legend.architecture.backend": "Backend",
+   "legend.architecture.database": "Cơ sở dữ liệu",
+   "legend.architecture.cloud": "Cloud",
+   "legend.architecture.security": "Bảo mật",
+   "legend.architecture.messagebus": "Message bus",
+   "legend.architecture.external": "Bên ngoài"
+  },
+  "output": "ai-tu-nuoi-minh.html",
+  "quality_profile": "showcase",
+  "legend": {
+   "entries": {
+    "external": {
+     "label": "Con người"
+    },
+    "backend": {
+     "label": "AI điều phối"
+    },
+    "cloud": {
+     "label": "Nhánh thu nhập"
+    },
+    "database": {
+     "label": "Quỹ AI"
+    }
+   }
+  }
+ },
+ "layout": {
+  "mode": "auto"
+ },
+ "components": [
+  {
+   "id": "human",
+   "type": "external",
+   "icon": "person",
+   "label": "Con người",
+   "sublabel": "chủ tài khoản",
+   "tag": "duyệt · nhận tiền · trả phí"
+  },
+  {
+   "id": "orch",
+   "type": "backend",
+   "label": "Bộ điều phối",
+   "sublabel": "AI lập kế hoạch",
+   "tag": "tiền/giờ · KPI"
+  },
+  {
+   "id": "bounty",
+   "type": "cloud",
+   "icon": "flag",
+   "label": "Săn thưởng",
+   "sublabel": "bug bounty, Kaggle, hackathon"
+  },
+  {
+   "id": "service",
+   "type": "cloud",
+   "icon": "briefcase",
+   "label": "Làm dịch vụ",
+   "sublabel": "freelance: dịch, code, tài liệu"
+  },
+  {
+   "id": "product",
+   "type": "cloud",
+   "icon": "none",
+   "label": "Sản phẩm số",
+   "sublabel": "template, tool, khóa học nhỏ"
+  },
+  {
+   "id": "content",
+   "type": "cloud",
+   "icon": "none",
+   "label": "Nội dung",
+   "sublabel": "blog, video, tài trợ, quảng cáo"
+  },
+  {
+   "id": "fund",
+   "type": "database",
+   "label": "Quỹ AI",
+   "sublabel": "phí tháng · dự phòng 3T · tái đầu tư"
+  }
+ ],
+ "boundaries": [
+  {
+   "kind": "region",
+   "label": "4 nhánh thu nhập",
+   "wraps": [
+    "bounty",
+    "service",
+    "product",
+    "content"
+   ]
+  }
+ ],
+ "connections": [
+  {
+   "id": "report",
+   "from": "orch",
+   "to": "human",
+   "label": "báo cáo tuần"
+  },
+  {
+   "id": "approve",
+   "from": "human",
+   "to": "orch",
+   "label": "phê duyệt",
+   "variant": "emphasis"
+  },
+  {
+   "id": "o-b",
+   "from": "orch",
+   "to": "bounty",
+   "label": "giao việc"
+  },
+  {
+   "id": "o-s",
+   "from": "orch",
+   "to": "service",
+   "label": "giao việc"
+  },
+  {
+   "id": "o-p",
+   "from": "orch",
+   "to": "product",
+   "label": "giao việc"
+  },
+  {
+   "id": "o-c",
+   "from": "orch",
+   "to": "content",
+   "label": "giao việc"
+  },
+  {
+   "id": "b-f",
+   "from": "bounty",
+   "to": "fund",
+   "label": "tiền thưởng",
+   "variant": "dashed"
+  },
+  {
+   "id": "s-f",
+   "from": "service",
+   "to": "fund",
+   "label": "tiền công",
+   "variant": "emphasis"
+  },
+  {
+   "id": "p-f",
+   "from": "product",
+   "to": "fund",
+   "label": "doanh thu"
+  },
+  {
+   "id": "c-f",
+   "from": "content",
+   "to": "fund",
+   "label": "tài trợ",
+   "variant": "dashed"
+  }
+ ],
+ "cards": [
+  {
+   "dot": "amber",
+   "title": "Con người (chủ tài khoản)",
+   "items": [
+    "Duyệt việc, nhận tiền, trả phí",
+    "Chịu trách nhiệm pháp lý và tài chính"
+   ]
+  },
+  {
+   "dot": "emerald",
+   "title": "Bộ điều phối (AI)",
+   "items": [
+    "Chọn việc theo “tiền/giờ”",
+    "Phân tầng model: cục bộ → API miễn phí → model mạnh",
+    "Theo dõi KPI, báo cáo hằng tuần"
+   ]
+  },
+  {
+   "dot": "cyan",
+   "title": "Nhánh thu nhập",
+   "items": [
+    "Săn thưởng, làm dịch vụ: tiền về nhanh, không đều",
+    "Sản phẩm số, nội dung: chậm nhưng tích lũy dần"
+   ]
+  },
+  {
+   "dot": "violet",
+   "title": "Quỹ AI",
+   "items": [
+    "1. Phí tài khoản AI hằng tháng",
+    "2. Dự phòng 3 tháng",
+    "3. Tái đầu tư"
+   ]
+  }
+ ]
+}

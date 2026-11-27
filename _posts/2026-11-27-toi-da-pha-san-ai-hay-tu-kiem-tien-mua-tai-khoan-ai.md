@@ -76,31 +76,13 @@ Khi chưa có tiền, việc đầu tiên không phải là kiếm tiền, mà l
 
 ## 4. Kiến trúc hệ thống "AI tự nuôi mình"
 
-```text
-┌──────────────────────────────────────────────────────────┐
-│                    CON NGƯỜI (chủ tài khoản)              │
-│        duyệt việc · nhận tiền · trả phí · chịu trách nhiệm │
-└───────────────▲──────────────────────────┬───────────────┘
-                │ báo cáo tuần             │ phê duyệt
-┌───────────────┴──────────────────────────▼───────────────┐
-│                  BỘ ĐIỀU PHỐI (AI lập kế hoạch)            │
-│   chọn việc theo "tiền/giờ" · phân tầng model · theo dõi KPI │
-└──────┬──────────────┬──────────────┬──────────────┬──────┘
-       │              │              │              │
-┌──────▼─────┐ ┌──────▼─────┐ ┌──────▼─────┐ ┌──────▼─────┐
-│ Săn thưởng │ │ Làm dịch vụ│ │ Sản phẩm số│ │ Nội dung   │
-│ bug bounty │ │ freelance  │ │ template,  │ │ blog, video│
-│ Kaggle,    │ │ dịch, code │ │ tool, khóa │ │ tài trợ,   │
-│ hackathon  │ │ tài liệu   │ │ học nhỏ    │ │ quảng cáo  │
-└──────┬─────┘ └──────┬─────┘ └──────┬─────┘ └──────┬─────┘
-       └──────────────┴──────┬───────┴──────────────┘
-                     ┌───────▼────────┐
-                     │  QUỸ AI        │
-                     │ 1. phí tháng   │
-                     │ 2. dự phòng 3T │
-                     │ 3. tái đầu tư  │
-                     └────────────────┘
-```
+<p><img src="/img/2026/ai-tu-nuoi-minh/ai-tu-nuoi-minh.svg" alt="Kiến trúc hệ thống AI tự nuôi mình" title="Kiến trúc hệ thống AI tự nuôi mình" style="width:100%"></p>
+
+*Xem bản tương tác (sáng/tối, phóng to, chú giải từng thành phần): [mở sơ đồ](/img/2026/ai-tu-nuoi-minh/ai-tu-nuoi-minh.html).*
+
+- **Con người (chủ tài khoản):** duyệt việc, nhận tiền, trả phí, chịu trách nhiệm.
+- **Bộ điều phối (AI):** chọn việc theo "tiền/giờ", phân tầng model, theo dõi KPI, gửi báo cáo tuần.
+- **Quỹ AI:** (1) phí tháng, (2) dự phòng 3 tháng, (3) tái đầu tư.
 
 Bốn nhánh thu nhập được chọn theo hai tiêu chí: **tiền về nhanh** và **tiền về đều**. Săn thưởng và freelance cho tiền nhanh nhưng không đều; sản phẩm số và nội dung chậm nhưng tích lũy dần.
 
