@@ -10,23 +10,6 @@ tags:
 - Develop
 ---
 
-- [1. Học lập trình](#1-học-lập-trình)
-- [2. Làm chủ Toán và Thống kê](#2-làm-chủ-toán-và-thống-kê)
-- [3. Nghiên cứu những điều cơ bản về Machine Learning](#3-nghiên-cứu-những-điều-cơ-bản-về-machine-learning)
-  - [Các loại máy học](#các-loại-máy-học)
-  - [Thuật toán phổ biến](#thuật-toán-phổ-biến)
-- [4. Khám phá các công cụ và frameworks AI](#4-khám-phá-các-công-cụ-và-frameworks-ai)
-  - [TensorFlow](#tensorflow)
-  - [PyTorch](#pytorch)
-  - [Keras](#keras)
-  - [Scikit-learn](#scikit-learn)
-- [5. Get Comfortable with Data](#5-get-comfortable-with-data)
-  - [Tiền xử lý dữ liệu](#tiền-xử-lý-dữ-liệu)
-  - [Phân tích dữ liệu thăm dò (EDA)](#phân-tích-dữ-liệu-thăm-dò-eda)
-  - [Công cụ dữ liệu lớn](#công-cụ-dữ-liệu-lớn)
-- [Tổng kết](#tổng-kết)
-
-
 Trí tuệ nhân tạo hiện diện ở khắp mọi nơi. Từ chatbot đến xe tự lái, AI hỗ trợ một số công nghệ tuyệt vời nhất mà chúng ta thấy ngày nay. Nếu bạn từng tự hỏi làm thế nào để đột phá vào lĩnh vực thú vị này, bạn đã đến đúng nơi rồi. Trong hướng dẫn này, tôi sẽ giải thích AI là gì, tại sao nó lại quan trọng và cách bạn có thể bắt đầu hành trình trở thành nhà phát triển AI.
 
 

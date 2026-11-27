@@ -11,19 +11,6 @@ tags:
 - Multiple Types
 ---
 
-- [1. InterSystems Caché - Best for high-speed object access](#1-intersystems-caché---best-for-high-speed-object-access)
-- [2. CUBRID - Best for consistent data processing across platforms](#2-cubrid---best-for-consistent-data-processing-across-platforms)
-- [3. EDB Postgres Advanced Server - Best for integration with Oracle functionality](#3-edb-postgres-advanced-server---best-for-integration-with-oracle-functionality)
-- [4. Mimer SQL - Best for applications demanding high performance](#4-mimer-sql---best-for-applications-demanding-high-performance)
-- [5. MariaDB - Best for open-source development flexibility](#5-mariadb---best-for-open-source-development-flexibility)
-- [6. SAP HEC (HANA Enterprise Cloud) - Best for large-scale enterprise data management](#6-sap-hec-hana-enterprise-cloud---best-for-large-scale-enterprise-data-management)
-- [7. PostgreSQL - Best for extensible type support and indexing](#7-postgresql---best-for-extensible-type-support-and-indexing)
-- [8. Google Cloud SQL - Best for cloud-native applications requiring managed services](#8-google-cloud-sql---best-for-cloud-native-applications-requiring-managed-services)
-- [9. Microsoft SQL Server - Best for businesses leveraging Windows infrastructure](#9-microsoft-sql-server---best-for-businesses-leveraging-windows-infrastructure)
-- [10. MySQL - Best popular choice in web-based applications](#10-mysql---best-popular-choice-in-web-based-applications)
-- [11. Oracle Database - Best for robust and scalable enterprise deployments](#11-oracle-database---best-for-robust-and-scalable-enterprise-deployments)
-- [12. Amazon Relational Database Service (RDS) - Best for ease of database management in the cloud](#12-amazon-relational-database-service-rds---best-for-ease-of-database-management-in-the-cloud)
-
 Tôi đã đánh giá các công cụ hàng đầu và chọn ra 12 phần mềm cơ sở dữ liệu quan hệ tốt nhất để giải quyết các thách thức và nhu cầu cơ sở dữ liệu cụ thể của bạn.
 
 1. InterSystems Cache - Tốt nhất để truy cập đối tượng tốc độ cao

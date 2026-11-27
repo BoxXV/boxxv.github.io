@@ -11,22 +11,6 @@ tags:
 - Csharp
 ---
 
-- [Tổng quan](#tổng-quan)
-- [Phương pháp 1: TCP/IP Socket Communication](#phương-pháp-1-tcpip-socket-communication)
-  - [Triển khai TCP Client bằng C#](#triển-khai-tcp-client-bằng-c)
-  - [Siemens S7 ISO-on-TCP Message Structure](#siemens-s7-iso-on-tcp-message-structure)
-- [Phương pháp 2: OPC UA Communication](#phương-pháp-2-opc-ua-communication)
-  - [Ví dụ về Đọc/Ghi OPC UA](#ví-dụ-về-đọcghi-opc-ua)
-- [Các tham số kết nối dành riêng cho PLC](#các-tham-số-kết-nối-dành-riêng-cho-plc)
-- [Các thư viện được khuyến nghị theo thương hiệu PLC](#các-thư-viện-được-khuyến-nghị-theo-thương-hiệu-plc)
-  - [Allen-Bradley (EtherNet/IP)](#allen-bradley-ethernetip)
-  - [Siemens S7](#siemens-s7)
-- [Các vấn đề thường gặp và giải pháp](#các-vấn-đề-thường-gặp-và-giải-pháp)
-- [Các bước xác minh](#các-bước-xác-minh)
-- [FAQ](#faq)
-- [Kết luận](#kết-luận)
-
-
 ## Tổng quan
 
 Việc điều khiển PLC từ C# đòi hỏi phải thiết lập giao tiếp công nghiệp, sử dụng phương thức truyền tin trực tiếp qua socket `TCP/IP` hoặc giao thức `OPC UA` (Open Platform Communications Unified Architecture). Bài hướng dẫn này trình bày cả hai phương pháp kèm theo các ví dụ mã nguồn thực tế.

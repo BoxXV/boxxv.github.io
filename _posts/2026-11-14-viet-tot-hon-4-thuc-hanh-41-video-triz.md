@@ -17,17 +17,6 @@ series_order: 4
 
 > Bài cuối của series, dùng một dự án thật để áp dụng mọi thứ ở ba bài trước: làm 41 video YouTube Shorts, mỗi video 3 phút. Video đầu giới thiệu Genrich Altshuller và kỹ năng sáng tạo, 40 video sau mỗi video một nguyên tắc (thủ thuật) sáng tạo cơ bản của TRIZ. Nội dung 40 nguyên tắc đã có trong bài [40 Nguyên tắc sáng tạo cơ bản của Triz](/2023/01/02/40-nguyen-tac-sang-tao-co-ban-cua-triz/) trên blog này, theo tài liệu của thầy Phan Dũng.
 
-- [Vì sao chọn dự án này](#vì-sao-chọn-dự-án-này)
-- [Bước 1 Xác định người xem và lời hứa](#bước-1-xác-định-người-xem-và-lời-hứa)
-- [Bước 2 Khung kịch bản 3 phút](#bước-2-khung-kịch-bản-3-phút)
-- [Bước 3 Quy tắc viết cho tai](#bước-3-quy-tắc-viết-cho-tai)
-- [Bước 4 Dàn ý 41 video](#bước-4-dàn-ý-41-video)
-- [Kịch bản mẫu video 1 Altshuller](#kịch-bản-mẫu-video-1-altshuller)
-- [Kịch bản mẫu video 2 Nguyên tắc phân nhỏ](#kịch-bản-mẫu-video-2-nguyên-tắc-phân-nhỏ)
-- [Kịch bản mẫu video 23 Biến hại thành lợi](#kịch-bản-mẫu-video-23-biến-hại-thành-lợi)
-- [Bước 5 Sửa và kiểm tra](#bước-5-sửa-và-kiểm-tra)
-- [Kế hoạch sản xuất](#kế-hoạch-sản-xuất)
-
 ## Vì sao chọn dự án này
 
 Một loạt 41 video cùng khuôn là bài tập viết rất tốt cho người mới. Bạn phải viết ngắn (3 phút là khoảng 450 đến 550 tiếng khi đọc thong thả), viết cho người nghe, viết đều tay 41 lần, và giữ một giọng xuyên suốt. Nội dung đã có sẵn nên toàn bộ công sức dồn vào việc viết: chọn ví dụ, xếp thứ tự, gọt câu.

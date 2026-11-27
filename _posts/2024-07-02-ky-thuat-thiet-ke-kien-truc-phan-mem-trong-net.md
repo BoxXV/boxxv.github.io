@@ -13,16 +13,6 @@ tags:
 - Architecture
 ---
 
-# Mục lục
-
-- [Mục lục](#mục-lục)
-	- [Microservices](#microservices)
-	- [CQRS (Command Query Responsibility Segregation)](#cqrs-command-query-responsibility-segregation)
-	- [Event-Driven](#event-driven)
-	- [Domain-Driven Design (DDD)](#domain-driven-design-ddd)
-	- [Clean Architecture](#clean-architecture)
-	- [Kết luận](#kết-luận)
-
 Trong thế giới lập trình hiện đại, việc hiểu rõ về kỹ thuật thiết kế kiến trúc phần mềm không chỉ giúp chúng ta phát triển sản phẩm mạnh mẽ, linh hoạt mà còn giúp đáp ứng nhanh chóng trước yêu cầu thay đổi từ phía khách hàng. Trong bài viết này, mình sẽ đi sâu vào phân tích các khuôn mẫu thiết kế kiến trúc phổ biến như [Microservices](https://itbeesolutions.vn/tan-dung-loi-ich-cua-net-framework-trong-phat-trien-ung-dung-doanh-nghiep/), [CQRS](https://topdev.vn/blog/cqrs-pattern-la-gi-vi-du-de-hieu-ve-cqrs-pattern/), [Event-Driven](https://viblo.asia/p/kien-truc-huong-su-kien-event-driven-architecture-zXRJ8n2dVGq) và [Domain-Driven Design (DDD)](https://viblo.asia/p/domain-driven-design-phan-1-mrDGMOExkzL), cũng như cách áp dụng chúng trong .NET.
 
 ## Microservices

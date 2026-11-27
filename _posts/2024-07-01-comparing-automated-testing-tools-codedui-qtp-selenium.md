@@ -9,15 +9,6 @@ tags:
 - lập trình
 ---
 
-## Mục lục
-
-- [Mục lục](#mục-lục)
-- [Bắt đầu với kiểm thử tự động](#bắt-đầu-với-kiểm-thử-tự-động)
-- [Nền tảng (framework) kiểm thử tự động](#nền-tảng-framework-kiểm-thử-tự-động)
-- [Tổng kết So Sánh](#tổng-kết-so-sánh)
-- [Kết luận](#kết-luận)
-
-
 `Người dùng bình thường`: Cách để automation testing trong ứng dụng winform
 
 `Claude-3-Sonnet`: Để thực hiện automation testing trong ứng dụng WinForm, có một số công cụ và framework phổ biến có thể sử dụng. Dưới đây là một số gợi ý:

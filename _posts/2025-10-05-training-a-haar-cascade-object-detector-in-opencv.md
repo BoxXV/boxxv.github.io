@@ -11,18 +11,6 @@ tags:
 - Detector
 ---
 
-- [Tổng quan](#tổng-quan)
-- [Vấn đề huấn luyện bộ phân loại theo tầng trong OpenCV](#vấn-đề-huấn-luyện-bộ-phân-loại-theo-tầng-trong-opencv)
-- [Thiết lập môi trường](#thiết-lập-môi-trường)
-- [Tổng quan về huấn luyện bộ phân loại Cascade](#tổng-quan-về-huấn-luyện-bộ-phân-loại-cascade)
-- [Chuẩn bị dữ liệu đào tạo](#chuẩn-bị-dữ-liệu-đào-tạo)
-- [Đào tạo phân loại Haar Cascade](#đào-tạo-phân-loại-haar-cascade)
-- [Đọc thêm](#đọc-thêm)
-  - [Sách](#sách)
-  - [Trang web](#trang-web)
-- [Tóm tắt](#tóm-tắt)
-
-
 Sử dụng bộ phân loại Haar Cascade trong OpenCV rất đơn giản. Bạn chỉ cần cung cấp mô hình đã được huấn luyện trong tệp XML để tạo bộ phân loại. Tuy nhiên, việc huấn luyện một mô hình từ đầu không hề đơn giản. Trong hướng dẫn này, bạn sẽ thấy quá trình huấn luyện nên diễn ra như thế nào. Cụ thể, bạn sẽ học:
 
 - Các công cụ để huấn luyện Haar Cascade trong OpenCV là gì?

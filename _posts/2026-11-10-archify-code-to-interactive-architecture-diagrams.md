@@ -15,32 +15,6 @@ tags:
 
 > Bài viết dựa trên README, CHANGELOG và ROADMAP của [tt-a1i/archify](https://github.com/tt-a1i/archify) (phiên bản ổn định **v3.2.0**, phát hành 18/10/2026). 20 sơ đồ minh họa trong bài được tạo bằng chính Archify: viết JSON IR, chạy `finalize` (qua đủ các bước kiểm tra), rồi xuất ra SVG nền sáng từ Viewer. Số liệu thời gian và các mốc trong sơ đồ chỉ là **ví dụ minh họa**.
 
-- [Giới thiệu chung](#giới-thiệu-chung)
-  - [Archify là gì?](#archify-là-gì)
-  - [Điểm khác biệt](#điểm-khác-biệt)
-  - [Archify hoạt động như thế nào?](#archify-hoạt-động-như-thế-nào)
-- [Cách cài đặt](#cách-cài-đặt)
-- [Cách update](#cách-update)
-- [Bắt đầu sử dụng](#bắt-đầu-sử-dụng)
-- [Chọn đúng loại sơ đồ](#chọn-đúng-loại-sơ-đồ)
-- [20 sơ đồ minh họa cho 10 loại](#20-sơ-đồ-minh-họa-cho-10-loại)
-  - [1. Architecture – Kiến trúc](#1-architecture--kiến-trúc)
-  - [2. Workflow – Quy trình](#2-workflow--quy-trình)
-  - [3. Sequence – Tuần tự](#3-sequence--tuần-tự)
-  - [4. Data Flow – Luồng dữ liệu](#4-data-flow--luồng-dữ-liệu)
-  - [5. Lifecycle – Vòng đời trạng thái](#5-lifecycle--vòng-đời-trạng-thái)
-  - [6. ERD – Lược đồ cơ sở dữ liệu](#6-erd--lược-đồ-cơ-sở-dữ-liệu)
-  - [7. Class – Lớp và giao diện](#7-class--lớp-và-giao-diện)
-  - [8. Tree – Cây phân cấp](#8-tree--cây-phân-cấp)
-  - [9. Timeline – Dòng thời gian](#9-timeline--dòng-thời-gian)
-  - [10. Waterfall – Thác nước](#10-waterfall--thác-nước)
-- [Xuất sơ đồ sang SVG để dùng cho blog](#xuất-sơ-đồ-sang-svg-để-dùng-cho-blog)
-- [Các thư viện dùng cho vẽ sơ đồ](#các-thư-viện-dùng-cho-vẽ-sơ-đồ)
-- [Roadmap](#roadmap)
-- [Lưu ý khi sử dụng](#lưu-ý-khi-sử-dụng)
-- [Kết luận](#kết-luận)
-- [Resources / Tài nguyên](#resources--tài-nguyên)
-
 # Giới thiệu chung
 
 ## Archify là gì?

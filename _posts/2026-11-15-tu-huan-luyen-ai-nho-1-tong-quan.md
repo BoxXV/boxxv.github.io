@@ -18,19 +18,6 @@ series_order: 1
 
 > Series 6 bài về việc tự huấn luyện các mô hình AI kích thước nhỏ trên máy cá nhân hoặc GPU miễn phí. Bài này là nền chung: khái niệm, phần cứng, môi trường, các kỹ thuật giảm VRAM và bảng tóm tắt 5 lĩnh vực. Năm bài sau đi vào từng lĩnh vực, mỗi bài có đủ hai đường: **fine-tune** từ mô hình mở có sẵn và **huấn luyện từ đầu**. Ví dụ ưu tiên tiếng Việt. Tên mô hình và phiên bản được tra cứu vào tháng 11/2026, lĩnh vực này đổi rất nhanh nên hãy kiểm tra lại trước khi dùng. Các đoạn code là khung cốt lõi, chưa được chạy kiểm chứng trên GPU thật, bạn sẽ cần chỉnh theo dữ liệu và phiên bản thư viện của mình.
 
-- [Các bài trong series](#các-bài-trong-series)
-- [Mô hình nhỏ là gì và vì sao tự huấn luyện](#mô-hình-nhỏ-là-gì-và-vì-sao-tự-huấn-luyện)
-- [Sáu cách có được một mô hình theo ý mình](#sáu-cách-có-được-một-mô-hình-theo-ý-mình)
-- [Fine-tune hay huấn luyện từ đầu](#fine-tune-hay-huấn-luyện-từ-đầu)
-- [Phần cứng và các mốc VRAM](#phần-cứng-và-các-mốc-vram)
-- [VRAM bị tiêu vào đâu và cách giảm](#vram-bị-tiêu-vào-đâu-và-cách-giảm)
-- [Môi trường phần mềm chung](#môi-trường-phần-mềm-chung)
-- [Quy trình chung cho mọi lĩnh vực](#quy-trình-chung-cho-mọi-lĩnh-vực)
-- [Bảng tóm tắt năm lĩnh vực](#bảng-tóm-tắt-năm-lĩnh-vực)
-- [Dữ liệu, giấy phép và đạo đức](#dữ-liệu-giấy-phép-và-đạo-đức)
-- [Lộ trình đọc gợi ý](#lộ-trình-đọc-gợi-ý)
-- [Nguồn tham khảo](#nguồn-tham-khảo)
-
 ## Các bài trong series
 
 | Bài | Lĩnh vực | Liên kết |

@@ -13,30 +13,6 @@ tags:
 - Web Framework
 ---
 
-- [Tổng quan](#tổng-quan)
-- [Các Web Framework Jamstack thay thế WordPress phổ biến hiện nay](#các-web-framework-jamstack-thay-thế-wordpress-phổ-biến-hiện-nay)
-- [Thay thế WordPress Admin (Headless CMS)](#thay-thế-wordpress-admin-headless-cms)
-- [Công thức thay thế WordPress phổ biến](#công-thức-thay-thế-wordpress-phổ-biến)
-    - [🥇 Combo 1: Blog / Website nội dung](#-combo-1-blog--website-nội-dung)
-    - [🥈 Combo 2: Website doanh nghiệp](#-combo-2-website-doanh-nghiệp)
-    - [🥉 Combo 3: Thương mại điện tử](#-combo-3-thương-mại-điện-tử)
-    - [🏅 Combo 4: Tài liệu kỹ thuật](#-combo-4-tài-liệu-kỹ-thuật)
-- [Astro là gì?](#astro-là-gì)
-  - [Lịch sử và hiện trạng](#lịch-sử-và-hiện-trạng)
-  - [Bắt đầu nhanh](#bắt-đầu-nhanh)
-  - [Component .astro](#component-astro)
-  - [Content Collections](#content-collections)
-  - [Các chế độ render](#các-chế-độ-render)
-- [Tích hợp trực tiếp với các framework UI](#tích-hợp-trực-tiếp-với-các-framework-ui)
-- [Các thông tin quan trọng khác cần có](#các-thông-tin-quan-trọng-khác-cần-có)
-  - [Triển khai và chi phí](#triển-khai-và-chi-phí)
-  - [Tính năng đáng chú ý](#tính-năng-đáng-chú-ý)
-  - [Chuyển từ WordPress sang Astro](#chuyển-từ-wordpress-sang-astro)
-  - [Khi nào chưa nên dùng Astro](#khi-nào-chưa-nên-dùng-astro)
-- [Các nguồn theme miễn phí](#các-nguồn-theme-miễn-phí)
-- [Kết luận](#kết-luận)
-- [Resources / Tài nguyên](#resources--tài-nguyên)
-
 # Tổng quan
 
 WordPress là hệ quản trị nội dung (CMS) phổ biến nhất thế giới, nhưng với một blog hay website giới thiệu thì nó mang theo khá nhiều gánh nặng: phải thuê hosting có PHP và MySQL, phải cập nhật core, theme và plugin liên tục để vá lỗi bảo mật, và mỗi lượt truy cập đều khiến server dựng lại trang từ database.

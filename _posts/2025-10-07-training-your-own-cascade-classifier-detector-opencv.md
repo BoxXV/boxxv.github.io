@@ -13,17 +13,6 @@ tags:
 - Python
 ---
 
-- [Điều kiện tiên quyết:](#điều-kiện-tiên-quyết)
-- [Các bước](#các-bước)
-  - [Bước 1: Chuẩn bị dữ liệu](#bước-1-chuẩn-bị-dữ-liệu)
-  - [Bước 2: Tạo file mô tả (description file)](#bước-2-tạo-file-mô-tả-description-file)
-    - [Sử dụng công cụ chú thích tích hợp của OpenCV](#sử-dụng-công-cụ-chú-thích-tích-hợp-của-opencv)
-  - [Bước 3: Tạo file .txt mô tả đường dẫn đến các ảnh negative](#bước-3-tạo-file-txt-mô-tả-đường-dẫn-đến-các-ảnh-negative)
-  - [Bước 4: Tạo file vector từ ảnh positive](#bước-4-tạo-file-vector-từ-ảnh-positive)
-  - [Bước 5: Huấn luyện mô hình Haar Cascade](#bước-5-huấn-luyện-mô-hình-haar-cascade)
-  - [Bước 6](#bước-6)
-
-
 Khuôn mặt ở khắp mọi nơi! Từ ảnh tự sướng cơ bản đến hệ thống nhận dạng khuôn mặt thông minh.
 
 OpenCV tích hợp một số tầng cơ bản có ứng dụng thực tế rất tốt như Nhận diện Khuôn mặt, Nhận dạng Biển số xe, v.v.

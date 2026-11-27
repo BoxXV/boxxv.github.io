@@ -14,16 +14,6 @@ tags:
 
 > Bài viết tham khảo ý tưởng từ [The Beginning of Vibe Coding — 6 Mandatory MD Files](https://www.kazi-rahamatullah.com/blog/vibe-coding-md-files) của Kazi Rahamatullah (13/07/2026) và tài liệu chính thức của Claude Code. Bài gốc dùng tên `Rules.md`, `Phases.md`, `Memory.md`; ở đây mình dùng `RULES.md`, `TASKS.md`, `PROGRESS.md` cho cùng vai trò.
 
-- [Vì sao cần các tệp MD?](#vì-sao-cần-các-tệp-md)
-- [Giá trị của PRD.md, Architecture.md, Design.md, RULES.md, TASKS.md, PROGRESS.md](#giá-trị-của-prdmd-architecturemd-designmd-rulesmd-tasksmd-progressmd)
-  - [Thứ tự ưu tiên cho dự án mới](#thứ-tự-ưu-tiên-cho-dự-án-mới)
-  - [Để các file hoạt động hiệu quả](#để-các-file-hoạt-động-hiệu-quả)
-- [Reset Mức sử dụng](#reset-mức-sử-dụng)
-  - [1. Phiên tự đặt lại (5 giờ)](#1-phiên-tự-đặt-lại-5-giờ)
-  - [2. Giới hạn tuần tự đặt lại](#2-giới-hạn-tuần-tự-đặt-lại)
-  - [3. Nút "Đặt lại miễn phí" (Đặt lại toàn bộ)](#3-nút-đặt-lại-miễn-phí-đặt-lại-toàn-bộ)
-  - [4. Tối đa bao nhiêu tokens?](#4-tối-đa-bao-nhiêu-tokens)
-
 # Vì sao cần các tệp MD?
 
 "Vibe coding" là cách làm phần mềm cùng AI: bạn mô tả, AI viết code, bạn định hướng. Nếu không có cấu trúc, dự án dễ "trôi": AI chọn sai thư viện, mỗi phiên tổ chức thư mục một kiểu, tính năng làm dở, và không có nguồn sự thật chung. Một cửa sổ chat không thể giữ hết ngữ cảnh, nên cách khắc phục là đặt sẵn vài tệp Markdown ở gốc dự án (hoặc thư mục `docs/`) trước khi bắt đầu ra lệnh.

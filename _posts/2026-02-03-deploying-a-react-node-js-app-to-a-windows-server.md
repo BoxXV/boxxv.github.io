@@ -15,16 +15,6 @@ series_order: 1
 
 Tay cầm cốc cà phê gần cạn, tim đập thình thịch vì hồi hộp… vẻ mặt bạn hiện lên vẻ tự mãn (tôi cho rằng hầu hết các lập trình viên đều biết cảm giác này). Bạn nhấp một ngụm cà phê trong khi ngắm nhìn ứng dụng web vừa hoàn thành. Bạn đã dành hàng ngày, hàng tháng, thậm chí hàng năm trời để làm việc với nó, và cuối cùng, nó đã xong rồi 🍾😄.
 
-- [Bước 1: Triển khai ứng dụng máy chủ NodeJs](#bước-1-triển-khai-ứng-dụng-máy-chủ-nodejs)
-  - [1. Cài đặt Node.js trên máy chủ Windows](#1-cài-đặt-nodejs-trên-máy-chủ-windows)
-  - [2. Cài đặt pm2](#2-cài-đặt-pm2)
-  - [3. Khởi động ứng dụng máy chủ của bạn bằng lệnh pm2.](#3-khởi-động-ứng-dụng-máy-chủ-của-bạn-bằng-lệnh-pm2)
-- [Bước 2: Triển khai ứng dụng React](#bước-2-triển-khai-ứng-dụng-react)
-  - [1. Tạo bản dựng tối ưu hóa ứng dụng của bạn cho môi trường sản xuất bằng cách chạy lệnh sau:](#1-tạo-bản-dựng-tối-ưu-hóa-ứng-dụng-của-bạn-cho-môi-trường-sản-xuất-bằng-cách-chạy-lệnh-sau)
-  - [2. Kết quả của lệnh build](#2-kết-quả-của-lệnh-build)
-  - [3. Triển khai ứng dụng lên Internet Information Services (IIS)](#3-triển-khai-ứng-dụng-lên-internet-information-services-iis)
-
-
 Tuy nhiên, vẫn còn một thử thách cuối cùng bạn cần vượt qua để hoàn thành hành trình này: ứng dụng chỉ hoạt động trên máy tính của bạn 😥. Điều khó khăn nhất trong chặng cuối này là yêu cầu triển khai ứng dụng trên máy chủ Windows cục bộ do khách hàng của bạn cung cấp. Mục đích của bài viết này là biến nhiệm vụ khó khăn này thành dễ dàng hơn và hy vọng sẽ tiết kiệm thời gian cho người đọc.
 
 ---

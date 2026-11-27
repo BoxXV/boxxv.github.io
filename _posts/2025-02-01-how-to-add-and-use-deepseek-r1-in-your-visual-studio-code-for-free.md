@@ -9,16 +9,6 @@ tags:
 - Visual Studio Code
 ---
 
-- [Tại sao lại là Deepseek-r1?](#tại-sao-lại-là-deepseek-r1)
-- [Cài đặt Deepseek-r1 trong VS Code?](#cài-đặt-deepseek-r1-trong-vs-code)
-  - [Bước 1: Cài đặt Ollama](#bước-1-cài-đặt-ollama)
-  - [Bước 2: Tải xuống Deepseek-r1](#bước-2-tải-xuống-deepseek-r1)
-  - [Bước 3: Cài đặt tiện ích mở rộng Continue.dev](#bước-3-cài-đặt-tiện-ích-mở-rộng-continuedev)
-  - [Bước 4: Cấu hình Deepseek-r1 trong Continue.dev](#bước-4-cấu-hình-deepseek-r1-trong-continuedev)
-- [Bạn có thể làm gì với Deepseek-r1?](#bạn-có-thể-làm-gì-với-deepseek-r1)
-- [Suy nghĩ cuối cùng](#suy-nghĩ-cuối-cùng)
-
-
 Cuộc cách mạng AI đang diễn ra và `Deepseek-r1` đang đi đầu. Mô hình ngôn ngữ lớn (LLM) mạnh mẽ này có thể cạnh tranh trực tiếp với các mô hình AI hàng đầu như GPT, vượt trội về khả năng lập luận, mã hóa và giải quyết vấn đề, trong khi vẫn chạy tốt trên chính máy của bạn. Không còn phải phụ thuộc vào các công cụ đám mây đắt tiền nữa. Với Deepseek-r1, bạn sẽ có được một trợ lý mã hóa nhanh chóng, riêng tư và tiết kiệm chi phí, luôn sẵn sàng khi bạn cần.
 
 Sau vô số giờ sử dụng các công cụ như Cursor và các trợ lý AI trả phí khác, tôi quyết định dùng thử Deepseek-r1. Tôi đã khám phá ra một công cụ thay đổi cuộc chơi: tích hợp liền mạch, miễn phí với Visual Studio Code giúp tăng tốc quy trình làm việc của tôi. Bạn đã sẵn sàng để bắt đầu chưa? Hãy để tôi hướng dẫn bạn cách thiết lập từng bước.

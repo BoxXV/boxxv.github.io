@@ -18,16 +18,6 @@ tags:
 
 > Bài tiếp nối [Sáu dạng chênh lệch trong thời đại AI](/2026/11/27/sau-dang-chenh-lech-trong-thoi-dai-ai/). Đây là mô hình kịch bản để suy nghĩ, không phải dự báo chắc chắn.
 
-- [Giả định](#giả-định)
-- [1. Sáu dạng chênh lệch thay đổi như thế nào vào năm 2036?](#1-sáu-dạng-chênh-lệch-thay-đổi-như-thế-nào-vào-năm-2036)
-- [2. Năm dạng chênh lệch mới có thể quyết định sự giàu có](#2-năm-dạng-chênh-lệch-mới-có-thể-quyết-định-sự-giàu-có)
-- [3. Bản đồ kinh tế giả định năm 2036](#3-bản-đồ-kinh-tế-giả-định-năm-2036)
-- [4. Tiền còn quan trọng không nếu robot làm mọi thứ?](#4-tiền-còn-quan-trọng-không-nếu-robot-làm-mọi-thứ)
-- [5. Một người bình thường nên chuẩn bị gì từ năm 2026?](#5-một-người-bình-thường-nên-chuẩn-bị-gì-từ-năm-2026)
-- [6. Chiến lược 10 năm: 2026–2036](#6-chiến-lược-10-năm-20262036)
-- [7. Một câu hỏi còn lớn hơn cả chuyện kiếm tiền](#7-một-câu-hỏi-còn-lớn-hơn-cả-chuyện-kiếm-tiền)
-- [8. Quan điểm cuối cùng](#8-quan-điểm-cuối-cùng)
-
 ## Giả định
 
 Đến năm **2036**, AI và robot đã đạt đến mức có thể thực hiện gần như mọi công việc của con người, từ những công việc trí tuệ phức tạp nhất đến những công việc chân tay đơn giản nhất.

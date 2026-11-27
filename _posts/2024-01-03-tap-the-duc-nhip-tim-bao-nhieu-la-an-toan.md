@@ -10,17 +10,6 @@ tags:
 - HM
 - Half Marathon
 ---
-# Mục lục
-
-- [Mục lục](#mục-lục)
-- [Giới thiệu](#giới-thiệu)
-- [I. Khi tập thể dục nhịp tim bao nhiêu là an toàn?](#i-khi-tập-thể-dục-nhịp-tim-bao-nhiêu-là-an-toàn)
-	- [1. Nhịp tim khi tập thể dục phụ thuộc vào những yếu tố nào?](#1-nhịp-tim-khi-tập-thể-dục-phụ-thuộc-vào-những-yếu-tố-nào)
-	- [2. Khi bạn tập thể dục nhịp tim bao nhiêu là an toàn?](#2-khi-bạn-tập-thể-dục-nhịp-tim-bao-nhiêu-là-an-toàn)
-- [II. Tim đập quá nhanh khi chạy bộ gây ảnh hưởng như thế nào đến sức khỏe?](#ii-tim-đập-quá-nhanh-khi-chạy-bộ-gây-ảnh-hưởng-như-thế-nào-đến-sức-khỏe)
-- [III. Chạy ở "vùng 2"](#iii-chạy-ở-vùng-2)
-- [Lời kết](#lời-kết)
-
 
 # Giới thiệu
 

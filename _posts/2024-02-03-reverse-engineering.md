@@ -7,13 +7,6 @@ image: "img/2024/reverse_engineering_intro_featured.jpg"
 tags:
 - Reverse Engineering
 ---
-# Mục lục
-
-- [Mục lục](#mục-lục)
-- [Giới thiệu](#giới-thiệu)
-- [Practical Reverse Engineering](#practical-reverse-engineering)
-- [Tổng kết](#tổng-kết)
-
 
 # Giới thiệu
 

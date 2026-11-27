@@ -11,36 +11,6 @@ tags:
 - GA4
 ---
 
-## Mục lục
-
-- [Mục lục](#mục-lục)
-- [Hướng dẫn đầy đủ về Google Analytics 4](#hướng-dẫn-đầy-đủ-về-google-analytics-4)
-  - [1. Trước Google Analytics 4](#1-trước-google-analytics-4)
-  - [2. Hits vs. Events](#2-hits-vs-events)
-  - [3. Bạn có thể theo dõi những gì bằng sự kiện trong Google Analytics 4?](#3-bạn-có-thể-theo-dõi-những-gì-bằng-sự-kiện-trong-google-analytics-4)
-  - [4. Thông số sự kiện trong Google Analytics 4](#4-thông-số-sự-kiện-trong-google-analytics-4)
-  - [5. Sự kiện tự động trong Google Analytics 4](#5-sự-kiện-tự-động-trong-google-analytics-4)
-  - [6. Đo lường nâng cao](#6-đo-lường-nâng-cao)
-  - [7. Sự kiện được đề xuất trong Google Analytics 4](#7-sự-kiện-được-đề-xuất-trong-google-analytics-4)
-  - [8. Sự kiện tùy chỉnh trong Google Analytics 4](#8-sự-kiện-tùy-chỉnh-trong-google-analytics-4)
-  - [9. Gửi sự kiện tới Google Analytics 4](#9-gửi-sự-kiện-tới-google-analytics-4)
-  - [10. Tạo sự kiện mới trong giao diện](#10-tạo-sự-kiện-mới-trong-giao-diện)
-  - [11. Sửa đổi sự kiện trong giao diện](#11-sửa-đổi-sự-kiện-trong-giao-diện)
-  - [12. Gửi sự kiện bằng Trình quản lý thẻ của Google](#12-gửi-sự-kiện-bằng-trình-quản-lý-thẻ-của-google)
-  - [13. Báo cáo về sự kiện của bạn trong Google Analytics 4](#13-báo-cáo-về-sự-kiện-của-bạn-trong-google-analytics-4)
-  - [14. Chuyển đổi dựa trên sự kiện](#14-chuyển-đổi-dựa-trên-sự-kiện)
-  - [15. Liên kết các sự kiện Universal Analytics với các sự kiện Google Analytics 4](#15-liên-kết-các-sự-kiện-universal-analytics-với-các-sự-kiện-google-analytics-4)
-  - [16. Các giới hạn đối với Sự kiện Google Analytics 4](#16-các-giới-hạn-đối-với-sự-kiện-google-analytics-4)
-  - [17. Tóm tắt thiết lập sự kiện](#17-tóm-tắt-thiết-lập-sự-kiện)
-    - [1. Bạn đã theo dõi các sự kiện trong Universal Analytics chưa?](#1-bạn-đã-theo-dõi-các-sự-kiện-trong-universal-analytics-chưa)
-    - [2. Tính năng theo dõi sự kiện tự động (bao gồm cả Đo lường nâng cao) đã đủ chưa?](#2-tính-năng-theo-dõi-sự-kiện-tự-động-bao-gồm-cả-đo-lường-nâng-cao-đã-đủ-chưa)
-    - [3. Các sự kiện được đề xuất có bao gồm những gì bạn muốn theo dõi không?](#3-các-sự-kiện-được-đề-xuất-có-bao-gồm-những-gì-bạn-muốn-theo-dõi-không)
-    - [4. Các sự kiện tùy chỉnh của bạn có tuân theo quy ước đặt tên của Google không?](#4-các-sự-kiện-tùy-chỉnh-của-bạn-có-tuân-theo-quy-ước-đặt-tên-của-google-không)
-    - [5. Bạn có thể sử dụng trình kích hoạt hiện có trong Trình quản lý thẻ của Google để kích hoạt thẻ sự kiện mới không?](#5-bạn-có-thể-sử-dụng-trình-kích-hoạt-hiện-có-trong-trình-quản-lý-thẻ-của-google-để-kích-hoạt-thẻ-sự-kiện-mới-không)
-    - [6. Liệu sự kiện bạn đang muốn theo dõi có cung cấp những hiểu biết có giá trị không?](#6-liệu-sự-kiện-bạn-đang-muốn-theo-dõi-có-cung-cấp-những-hiểu-biết-có-giá-trị-không)
-- [Cách xem thông số sự kiện trong báo cáo Google Analytics 4](#cách-xem-thông-số-sự-kiện-trong-báo-cáo-google-analytics-4)
-
-
 ![Google Analytics 4](https://boxxv.github.io/img/posts/google-analytics-4.jpg "Google Analytics 4")
 
 Với sự ra đời của Google Analytics 4 (GA4), nhóm tại Google cũng đã giới thiệu một mô hình dữ liệu mới. Điều này cho phép bạn kiểm soát nhiều hơn và linh hoạt hơn đối với dữ liệu bạn thu thập về khán giả, hành động của họ và trang web của bạn.

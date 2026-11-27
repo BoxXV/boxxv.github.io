@@ -13,16 +13,6 @@ tags:
 - hobbies
 ---
 
-# Mục lục
-
-- [Mục lục](#mục-lục)
-- [Quyền lợi và độc tính của người dùng](#quyền-lợi-và-độc-tính-của-người-dùng)
-- [Chất lượng đóng góp thấp](#chất-lượng-đóng-góp-thấp)
-- [Thiếu cộng đồng](#thiếu-cộng-đồng)
-- [Thiếu bồi thường](#thiếu-bồi-thường)
-- [Thiếu dụng cụ](#thiếu-dụng-cụ)
-- [Tổng kết](#tổng-kết)
-
 GitHub đã xuất bản một bài viết gây tò mò về việc [tránh tình trạng kiệt sức](https://opensource.guide/maintaining-balance-for-open-source-maintainers/) đối với những người bảo trì nguồn mở. Đây là một chủ đề quan trọng cần được thảo luận rộng rãi hơn và tôi đánh giá cao việc GitHub đã xuất bản nó.
 
 Bài viết có cái nhìn tổng quan về các nguyên nhân có thể dẫn đến kiệt sức và đưa ra một số gợi ý về cách tránh nó. Tuy nhiên, tôi cảm thấy mục tiêu chính của bài viết là thuyết phục những người bảo trì tiếp tục làm những gì họ đang làm càng lâu càng tốt, nghĩa là tiếp tục làm việc miễn phí. Bài báo đề cập ngắn gọn đến việc tài trợ nhưng đối với hầu hết những người bảo trì, việc dựa vào tài trợ hoặc quyên góp là không thực tế.

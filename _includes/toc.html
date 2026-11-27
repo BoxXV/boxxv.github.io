@@ -1,6 +1,7 @@
 {% comment %}
   Mục lục (Table of Contents) của bài viết, dựng bằng JS từ các heading trong .post-content.
-  Cấu hình trong _config.yml (khối toc): levels, skip_titles. Việc bật/tắt do _layouts/post.html quyết định.
+  Cấu hình trong _config.yml (khối toc): levels, skip_titles. Việc bật/tắt và cấp heading (kể cả toc_h3 của bài)
+  do _layouts/post.html quyết định, truyền vào qua include.levels (vd. "h2,h3").
   Tham số:
     include.collapsible : true  -> dạng <details> thu gọn (màn hình < 1200px, phía trên nội dung)
                           trống -> dạng hộp mở sẵn (cột trái trên desktop) và in kèm <style>, <script>
@@ -13,7 +14,7 @@
 	<ul class="toc-list" data-toc-list></ul>
 {% if include.collapsible %}</details>{% else %}</nav>{% endif %}
 {% unless include.collapsible %}
-{% assign toc_levels = site.toc.levels | join: ", " | default: "h2, h3" %}
+{% assign toc_selector = include.levels | default: "h2" | split: "," | join: ", " %}
 <style>
 	.toc-box { margin-bottom: 20px; padding: 14px 16px; border: 1px solid #ddd; border-top: 3px solid #0085a1; border-radius: 4px; background: #fff; font-size: 14px; }
 	.toc-head { display: block; }
@@ -47,7 +48,7 @@
 		var lists = document.querySelectorAll('[data-toc-list]');
 		if (!content || !lists.length) return;
 
-		var levels = {{ toc_levels | jsonify }};
+		var levels = {{ toc_selector | jsonify }};
 		var skipTitles = {{ site.toc.skip_titles | jsonify }} || [];
 		var headings = [].filter.call(content.querySelectorAll(levels), function (h) {
 			return !h.classList.contains('no_toc') && skipTitles.indexOf(h.textContent.trim()) < 0;

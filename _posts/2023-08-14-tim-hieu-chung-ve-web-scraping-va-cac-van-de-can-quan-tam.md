@@ -13,31 +13,6 @@ tags:
 - Data Extraction
 ---
 
-## Mục lục
-
-- [Mục lục](#mục-lục)
-- [Web Scraping](#web-scraping)
-- [Kiến trúc](#kiến-trúc)
-- [Các vấn đề cần giải quyết để hệ thống Web Scraping hoạt động hiệu quả](#các-vấn-đề-cần-giải-quyết-để-hệ-thống-web-scraping-hoạt-động-hiệu-quả)
-  - [Đặt Rate Limit cho mỗi địa chỉ IP](#đặt-rate-limit-cho-mỗi-địa-chỉ-ip)
-    - [Cách giải quyết:](#cách-giải-quyết)
-  - [Yêu cầu đăng nhập để có thể truy cập](#yêu-cầu-đăng-nhập-để-có-thể-truy-cập)
-    - [Cách giải quyết:](#cách-giải-quyết-1)
-  - [Thay đổi HTML thường xuyên](#thay-đổi-html-thường-xuyên)
-    - [Cách giải quyết:](#cách-giải-quyết-2)
-  - [Chuyển một số dữ liệu về dạng hình ảnh](#chuyển-một-số-dữ-liệu-về-dạng-hình-ảnh)
-    - [Cách giải quyết:](#cách-giải-quyết-3)
-  - [Sử dụng CAPTCHA khi cần thiết](#sử-dụng-captcha-khi-cần-thiết)
-    - [Cách giải quyết:](#cách-giải-quyết-4)
-  - [Tạo bẫy các công cụ thu thập](#tạo-bẫy-các-công-cụ-thu-thập)
-    - [Cách giải quyết:](#cách-giải-quyết-5)
-- [Một số thư viện/framework của Python thường được sử dụng nhằm mục đích thu thập dữ liệu](#một-số-thư-việnframework-của-python-thường-được-sử-dụng-nhằm-mục-đích-thu-thập-dữ-liệu)
-  - [Beautiful Soup (BS4)](#beautiful-soup-bs4)
-  - [Selenium](#selenium)
-  - [Scrapy](#scrapy)
-- [Tổng kết](#tổng-kết)
-
-
 ## Web Scraping
 
 Web Scraping là ứng dụng thu thập dữ liệu được sử dụng để trích xuất dữ liệu từ các trang web. Phần mềm Web Scaping có thể truy cập trực tiếp vào World Wide Web bằng Giao thức HTTP hoặc thông qua trình duyệt web. Mặc dù người dùng phần mềm có thể thực hiện việc quét web theo cách thủ công, nhưng thuật ngữ này thường đề cập đến các quy trình tự động được thực hiện bằng cách sử dụng bot hoặc trình thu thập thông tin web. Đây là một hình thức sao chép, trong đó dữ liệu cụ thể được thu thập và sao chép từ web, thường vào cơ sở dữ liệu cục bộ trung tâm hoặc bảng tính, để truy xuất hoặc phân tích sau này.

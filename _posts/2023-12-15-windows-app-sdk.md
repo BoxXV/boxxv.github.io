@@ -9,26 +9,6 @@ tags:
 - Windows App SDK
 ---
 
-# Mục lục
-
-- [Mục lục](#mục-lục)
-- [Giới thiệu](#giới-thiệu)
-  - [Windows App SDK 1.5](#windows-app-sdk-15)
-  - [Windows App SDK 1.4](#windows-app-sdk-14)
-  - [Windows App SDK 1.3](#windows-app-sdk-13)
-  - [Windows App SDK 1.2](#windows-app-sdk-12)
-  - [Windows App SDK 1.1](#windows-app-sdk-11)
-  - [Windows App SDK 1.0](#windows-app-sdk-10)
-- [Cài đặt Windows App SDK](#cài-đặt-windows-app-sdk)
-  - [Cài đặt Visual Studio](#cài-đặt-visual-studio)
-    - [Workloads và Components cần thiết](#workloads-và-components-cần-thiết)
-      - [Để phát triển ứng dụng C# bằng Windows App SDK](#để-phát-triển-ứng-dụng-c-bằng-windows-app-sdk)
-      - [Để phát triển ứng dụng C++ bằng Windows App SDK](#để-phát-triển-ứng-dụng-c-bằng-windows-app-sdk-1)
-      - [Để phát triển ứng dụng Universal Windows Platform (UWP)](#để-phát-triển-ứng-dụng-universal-windows-platform-uwp)
-- [Win UI](#win-ui)
-- [.NET Community Toolkit](#net-community-toolkit)
-- [Tổng kết](#tổng-kết)
-
 ![Windows App SDK](https://boxxv.github.io/img/2023/c34818e8dd8375dd2c92.jpg "Windows App SDK")
 
 # Giới thiệu

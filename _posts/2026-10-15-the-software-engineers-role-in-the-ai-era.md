@@ -11,20 +11,6 @@ tags:
 - AI
 ---
 
-- [Tổng quan](#tổng-quan)
-- [1. Product Owner (người định hướng sản phẩm).](#1-product-owner-người-định-hướng-sản-phẩm)
-- [2. Kiến trúc sư phần mềm (Architect)](#2-kiến-trúc-sư-phần-mềm-architect)
-- [3. Người điều phối AI (AI orchestrator / prompt engineer)](#3-người-điều-phối-ai-ai-orchestrator--prompt-engineer)
-- [4. Code Reviewer.](#4-code-reviewer)
-- [5. QA / Tester.](#5-qa--tester)
-- [6. Người phụ trách bảo mật.](#6-người-phụ-trách-bảo-mật)
-- [7. DevOps](#7-devops)
-- [8.  Debugger cuối cùng](#8--debugger-cuối-cùng)
-- [9.  Người giữ tài liệu (Documentation)](#9--người-giữ-tài-liệu-documentation)
-- [10. UI/UX Designer](#10-uiux-designer)
-- [Kết luận](#kết-luận)
-
-
 ## Tổng quan
 
 Trí tuệ nhân tạo không còn là ý tưởng của tương lai nữa. Nó đã hiện diện ngay trước mắt. Từ chatbot và hệ thống đề xuất đến trợ lý lập trình và ô tô tự lái, AI đang trở thành một phần của phần mềm hàng ngày. Sự thay đổi này đương nhiên đã đặt ra nhiều câu hỏi, đặc biệt là đối với các kỹ sư phần mềm: Liệu AI có thay thế chúng ta? Vai trò của chúng ta bây giờ là gì?

@@ -12,13 +12,6 @@ tags:
 - IoT
 ---
 
-- [Phân biệt SCADA và MES](#phân-biệt-scada-và-mes)
-- [SCADA và MES ở đâu trong quy trình tự động hóa doanh nghiệp?](#scada-và-mes-ở-đâu-trong-quy-trình-tự-động-hóa-doanh-nghiệp)
-- [Có cần triển khai hệ thống MES khi doanh nghiệp đã có SCADA?](#có-cần-triển-khai-hệ-thống-mes-khi-doanh-nghiệp-đã-có-scada)
-- [Lợi ích của việc tích hợp SCADA và MES trong thực tiễn](#lợi-ích-của-việc-tích-hợp-scada-và-mes-trong-thực-tiễn)
-- [Giải pháp 3S MES của ITG Technology](#giải-pháp-3s-mes-của-itg-technology)
-- [Kết luận](#kết-luận)
-
 **SCADA và MES** là hai hệ thống thường gặp trong quy trình tự động hóa sản xuất. Tuy nhiên, có rất nhiều người thường nhầm lẫn giữa chúng. Vậy hai hệ thống này có gì khác biệt? Lợi ích khi tích hợp SCADA với MES là gì? Hãy cùng ITG tìm hiểu đáp án trong bài viết!
 
 ## Phân biệt SCADA và MES

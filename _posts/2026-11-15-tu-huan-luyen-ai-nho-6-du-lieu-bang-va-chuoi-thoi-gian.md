@@ -19,18 +19,6 @@ series_order: 6
 
 > Bài cuối của series. Dữ liệu dạng bảng (bảng tính, bảng trong cơ sở dữ liệu) và chuỗi thời gian (doanh số theo ngày, cảm biến theo phút) là loại dữ liệu doanh nghiệp có nhiều nhất, và cũng là nơi mô hình nhỏ thắng thế rõ nhất. Phần lớn nội dung bài này chạy được trên CPU. Kiến thức nền nằm ở [bài 1](/2026/11/15/tu-huan-luyen-ai-nho-1-tong-quan/). Code là khung cốt lõi, chưa chạy kiểm chứng trên dữ liệu thật của bạn.
 
-- [Điểm khác biệt của lĩnh vực này](#điểm-khác-biệt-của-lĩnh-vực-này)
-- [Technical stack](#technical-stack)
-- [Dữ liệu đầu vào](#dữ-liệu-đầu-vào)
-- [Các cách làm với dữ liệu bảng](#các-cách-làm-với-dữ-liệu-bảng)
-- [Từng bước với dữ liệu bảng](#từng-bước-với-dữ-liệu-bảng)
-- [Các cách làm với chuỗi thời gian](#các-cách-làm-với-chuỗi-thời-gian)
-- [Từng bước fine-tune Chronos-2 bằng AutoGluon](#từng-bước-fine-tune-chronos-2-bằng-autogluon)
-- [Từng bước huấn luyện NHITS từ đầu](#từng-bước-huấn-luyện-nhits-từ-đầu)
-- [Lưu ý quan trọng](#lưu-ý-quan-trọng)
-- [Tổng kết series](#tổng-kết-series)
-- [Nguồn tham khảo](#nguồn-tham-khảo)
-
 ## Điểm khác biệt của lĩnh vực này
 
 Ở bốn lĩnh vực trước, fine-tune gần như luôn thắng huấn luyện từ đầu. Ở đây thì ngược lại trong nhiều trường hợp:

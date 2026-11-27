@@ -37,40 +37,6 @@ tags:
 - Kĩ sư Trí tuệ Nhân tạo
 ---
 
-# Mục lục
-
-- [Mục lục](#mục-lục)
-- [I. Định hướng nghề nghiệp](#i-định-hướng-nghề-nghiệp)
-	- [1. Python Developer](#1-python-developer)
-	- [2. Test Automation](#2-test-automation)
-	- [3. Web Scraping, Web Crawling](#3-web-scraping-web-crawling)
-	- [4. Scripting](#4-scripting)
-		- [System Admin](#system-admin)
-		- [DevOps](#devops)
-	- [5. Machine Learning](#5-machine-learning)
-	- [6. Data Science](#6-data-science)
-	- [7. Big Data](#7-big-data)
-- [7 bước học Python: Từ cơ bản đến nâng cao](#7-bước-học-python-từ-cơ-bản-đến-nâng-cao)
-	- [1. Tìm hiểu các nguyên tắc cơ bản của Python](#1-tìm-hiểu-các-nguyên-tắc-cơ-bản-của-python)
-	- [2. Bắt đầu xây dựng dự án và thiết lập portfolio](#2-bắt-đầu-xây-dựng-dự-án-và-thiết-lập-portfolio)
-	- [3. Đi sâu hơn vào các chủ đề Python nâng cao](#3-đi-sâu-hơn-vào-các-chủ-đề-python-nâng-cao)
-	- [4. Tham gia vào cộng đồng trực tuyến và tham dự các buổi gặp mặt](#4-tham-gia-vào-cộng-đồng-trực-tuyến-và-tham-dự-các-buổi-gặp-mặt)
-	- [5. Tham gia hackathons, thử thách viết mã và đóng ghóp mã nguồn mở](#5-tham-gia-hackathons-thử-thách-viết-mã-và-đóng-ghóp-mã-nguồn-mở)
-	- [6. Tiếp tục học bằng cách lấy chứng chỉ chuyên môn](#6-tiếp-tục-học-bằng-cách-lấy-chứng-chỉ-chuyên-môn)
-	- [7. Bám sát các xu hướng mới nhất của ngành](#7-bám-sát-các-xu-hướng-mới-nhất-của-ngành)
-- [Lộ trình học lập trình Python](#lộ-trình-học-lập-trình-python)
-	- [Python level 1](#python-level-1)
-	- [Python Level 2](#python-level-2)
-	- [Làm game 2D với Pygame](#làm-game-2d-với-pygame)
-	- [Xây dựng game Flappy bird hoàn chỉnh với Django và Pygame](#xây-dựng-game-flappy-bird-hoàn-chỉnh-với-django-và-pygame)
-- [Thị trường việc làm ngành CNTT năm 2023](#thị-trường-việc-làm-ngành-cntt-năm-2023)
-	- [7 xu hướng chính trên toàn cầu thúc đẩy ngành CNTT phát triển](#7-xu-hướng-chính-trên-toàn-cầu-thúc-đẩy-ngành-cntt-phát-triển)
-	- [Các vị trí tuyển dụng IT phổ biến](#các-vị-trí-tuyển-dụng-it-phổ-biến)
-- [Khóa học lập trình Python](#khóa-học-lập-trình-python)
-- [Sách học lập trình Python cơ bản](#sách-học-lập-trình-python-cơ-bản)
-- [Tổng kết](#tổng-kết)
-
-
 Internet phát triển, nhu cầu về các công việc liên quan đến công nghệ thông tin, lập trình, phần mềm chưa bao giờ ngừng hot. Các tập đoàn và công ty công nghệ hàng đầu hiện nay như: Google, Facebook, Amazon, Samsung, Apple,…. đều tuyển những kỹ sư có trình độ cao trên khắp thế giới. Tại Việt Nam, nhu cầu săn đón những chuyên gia trong lĩnh vực này cũng vô cùng khốc liệt. Các công ty Việt Nam cũng đang phát triển rất mạnh mẽ và nhu cầu nhân sự cho tương lai vô cùng lớn như Vsmart (Vingroup), FPT, Viettel, VNG, Tiki, CMC…
 
 Theo PYPL Index – chỉ số thống kê dựa trên số lượng hướng dẫn về ngôn ngữ lập trình trên Google, Python hiện đang là ngôn ngữ phổ biến nhất vượt qua Java hay C#. Hiện nay, Python chưa phải là một kỹ năng bắt buộc trong tuyển dụng vị trí Data Analyst ở các công ty Việt Nam. Tuy nhiên, thị trường ngày một phát triển hơn vì thế trong vài năm tới Python cũng sẽ trở nên phổ biến như SQL. Là một ngôn ngữ linh hoạt, Python không những có thể query dữ liệu mà còn có nhiều thư viện hỗ trợ người dùng clean, transform, làm statistics và visualization. 

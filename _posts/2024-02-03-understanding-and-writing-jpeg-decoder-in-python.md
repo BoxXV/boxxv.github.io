@@ -9,26 +9,6 @@ tags:
 - JPEG
 - Python
 ---
-# Mục lục
-
-- [Mục lục](#mục-lục)
-- [Giới thiệu](#giới-thiệu)
-- [Different parts of a JPEG](#different-parts-of-a-jpeg)
-- [Bắt đầu tập tin và kết thúc tập tin](#bắt-đầu-tập-tin-và-kết-thúc-tập-tin)
-- [Mã hóa JPEG](#mã-hóa-jpeg)
-- [Không gian màu JPEG](#không-gian-màu-jpeg)
-- [Biến đổi và lượng tử hóa cosine rời rạc](#biến-đổi-và-lượng-tử-hóa-cosine-rời-rạc)
-- [Zig-zag](#zig-zag)
-- [Mã hóa độ dài chạy và Delta](#mã-hóa-độ-dài-chạy-và-delta)
-- [Huffman Encoding](#huffman-encoding)
-- [Giải mã JPEG](#giải-mã-jpeg)
-- [Trích xuất bảng Huffman](#trích-xuất-bảng-huffman)
-- [Giải mã bảng lượng tử hóa](#giải-mã-bảng-lượng-tử-hóa)
-- [Giải mã bắt đầu khung](#giải-mã-bắt-đầu-khung)
-- [Giải mã Bắt đầu quét](#giải-mã-bắt-đầu-quét)
-- [Hiển thị hình ảnh trên màn hình](#hiển-thị-hình-ảnh-trên-màn-hình)
-- [Tổng kết](#tổng-kết)
-- [Đọc thêm](#đọc-thêm)
 
 Chào mọi người! 👋 Hôm nay chúng ta sẽ tìm hiểu thuật toán nén JPEG. Một điều mà nhiều người không biết là JPEG không phải là một định dạng mà là một thuật toán. Hình ảnh JPEG bạn nhìn thấy hầu hết ở định dạng JFIF (Định dạng trao đổi tệp JPEG) sử dụng nội bộ thuật toán nén JPEG. Đến cuối bài viết này, bạn sẽ hiểu rõ hơn nhiều về cách thuật toán JPEG nén dữ liệu và cách bạn có thể viết một số mã Python tùy chỉnh để giải nén nó. Chúng tôi sẽ không đề cập đến tất cả các sắc thái của định dạng JPEG (như quét lũy tiến) mà chỉ đề cập đến định dạng đường cơ sở cơ bản khi viết bộ giải mã của chúng tôi.
 

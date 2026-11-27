@@ -14,20 +14,6 @@ tags:
 
 ![Grunt](https://boxxv.github.io/img/2022/grunt.png "Grunt")
 
-## Mục lục
-
-- [Mục lục](#mục-lục)
-- [1. Grunt là gì?](#1-grunt-là-gì)
-- [2. Cài đặt Grunt](#2-cài-đặt-grunt)
-- [3. Thiết lập Grunt chạy 1 tác vụ đơn giản](#3-thiết-lập-grunt-chạy-1-tác-vụ-đơn-giản)
-  - [Gruntfile.js](#gruntfilejs)
-- [4. Thực hiện nhiều tác vụ](#4-thực-hiện-nhiều-tác-vụ)
-- [5. Tác vụ watch](#5-tác-vụ-watch)
-- [6. Biên dịch SASS thành CSS](#6-biên-dịch-sass-thành-css)
-- [7. Biên dịch Javascript](#7-biên-dịch-javascript)
-- [Tổng kết](#tổng-kết)
-
-
 ## 1. Grunt là gì?
 
 Grunt là một công cụ Javascript tự động thi hành các tác vụ, Grunt được viết bằng `Node.js` (Viết bởi Ben Alman từ năm 2012) hiện đang phân phối bằng `npm` của Node.js. Các tác vụ mà Grunt cung cấp rất nhiều (cung cấp thông qua các plugin với trên 6000 plugin, cũng là một module Node.js, xem thêm [Grunt Plugins](https://gruntjs.com/plugins)), nếu danh sách cung cấp không đủ bạn cũng có thể tự xây dựng Task riêng của mình.

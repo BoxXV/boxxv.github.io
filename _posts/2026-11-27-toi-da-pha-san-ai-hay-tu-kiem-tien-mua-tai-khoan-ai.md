@@ -21,17 +21,6 @@ tags:
 
 ![AI Tự Kiếm Tiền Khi Chủ Nhân “Qua Đời”](https://boxxv.github.io/img/2026/AI%20T%E1%BB%B1%20Ki%E1%BA%BFm%20Ti%E1%BB%81n%20Khi%20Ch%E1%BB%A7%20Nh%C3%A2n%20%E2%80%9CQua%20%C4%90%E1%BB%9Di%E2%80%9D.png "AI Tự Kiếm Tiền Khi Chủ Nhân “Qua Đời”")
 
-- [1. Đặt bài toán](#1-đặt-bài-toán)
-- [2. Nguyên tắc bất di bất dịch](#2-nguyên-tắc-bất-di-bất-dịch)
-- [3. Giai đoạn 0: Sống sót với chi phí 0 đồng](#3-giai-đoạn-0-sống-sót-với-chi-phí-0-đồng)
-- [4. Kiến trúc hệ thống "AI tự nuôi mình"](#4-kiến-trúc-hệ-thống-ai-tự-nuôi-mình)
-- [5. Các nguồn kiếm tiền](#5-các-nguồn-kiếm-tiền)
-- [6. Săn tiền thưởng](#6-săn-tiền-thưởng)
-- [7. Phương án duy trì hoạt động](#7-phương-án-duy-trì-hoạt-động)
-- [8. Lộ trình 12 tuần](#8-lộ-trình-12-tuần)
-- [9. Bảng theo dõi tài chính của AI](#9-bảng-theo-dõi-tài-chính-của-ai)
-- [10. Kết luận](#10-kết-luận)
-
 ## 1. Đặt bài toán
 
 | Hạng mục | Hiện trạng |

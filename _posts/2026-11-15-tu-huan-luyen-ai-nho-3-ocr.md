@@ -18,15 +18,6 @@ series_order: 3
 
 > Bài 3 của series. OCR là lĩnh vực mà mô hình nhỏ tự huấn luyện có lợi thế rõ nhất: biểu mẫu, hoá đơn, tem nhãn của mỗi công ty có bố cục và phông chữ riêng, và một mô hình vài chục triệu tham số được dạy đúng loại giấy tờ đó thường chính xác hơn mô hình dùng chung. Kiến thức nền nằm ở [bài 1](/2026/11/15/tu-huan-luyen-ai-nho-1-tong-quan/). Code là khung cốt lõi, chưa chạy kiểm chứng trên GPU thật.
 
-- [Hai kiểu hệ thống OCR](#hai-kiểu-hệ-thống-ocr)
-- [Technical stack](#technical-stack)
-- [Dữ liệu đầu vào](#dữ-liệu-đầu-vào)
-- [Các cách làm xếp từ dễ đến khó](#các-cách-làm-xếp-từ-dễ-đến-khó)
-- [Từng bước fine-tune mô hình thị giác ngôn ngữ bằng LoRA](#từng-bước-fine-tune-mô-hình-thị-giác-ngôn-ngữ-bằng-lora)
-- [Từng bước huấn luyện bộ nhận dạng từ đầu với VietOCR](#từng-bước-huấn-luyện-bộ-nhận-dạng-từ-đầu-với-vietocr)
-- [Lưu ý quan trọng](#lưu-ý-quan-trọng)
-- [Nguồn tham khảo](#nguồn-tham-khảo)
-
 ## Hai kiểu hệ thống OCR
 
 **Kiểu đường ống cổ điển** gồm các mô hình nhỏ nối tiếp: phát hiện vùng chữ (detection), xoay và cắt từng dòng, nhận dạng chữ trong dòng (recognition), rồi luật hoặc mô hình khác để rút trường thông tin. Mỗi khâu chỉ vài triệu đến vài chục triệu tham số, chạy được trên CPU. Bạn có thể huấn luyện lại riêng khâu yếu nhất, thường là khâu nhận dạng.

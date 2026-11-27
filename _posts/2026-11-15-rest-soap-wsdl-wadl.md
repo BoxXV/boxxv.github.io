@@ -15,15 +15,6 @@ tags:
 - OpenAPI
 ---
 
-- [Mở đầu](#mở-đầu)
-- [1. REST API là gì?](#1-rest-api-là-gì)
-- [2. SOAP là gì?](#2-soap-là-gì)
-- [3. WSDL là gì?](#3-wsdl-là-gì)
-- [4. WADL là gì?](#4-wadl-là-gì)
-- [5. So sánh REST, SOAP, WSDL và WADL](#5-so-sánh-rest-soap-wsdl-và-wadl)
-- [6. Mối quan hệ giữa các công nghệ](#6-mối-quan-hệ-giữa-các-công-nghệ)
-- [7. Nên dùng công nghệ nào hiện nay?](#7-nên-dùng-công-nghệ-nào-hiện-nay)
-
 # Mở đầu
 
 REST, SOAP, WSDL và WADL đều liên quan đến việc xây dựng, giao tiếp và mô tả Web Service/API. Tuy nhiên, chúng không cùng một loại công nghệ.

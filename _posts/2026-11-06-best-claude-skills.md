@@ -14,16 +14,6 @@ tags:
 
 > Bài viết này là bản tóm lược và diễn giải bằng tiếng Việt dựa trên bài gốc [Best Claude Skills: 15 Worth Adding, and How to Install Them (2026)](https://fastero.com/blog/best-claude-skills) của Fastero Dev Team (04/11/2026). Số liệu về lượt cài đặt và số sao GitHub thay đổi liên tục, hãy kiểm tra lại trên thư mục skills của Claude và GitHub trước khi dựa vào.
 
-- [Claude Skills là gì?](#claude-skills-là-gì)
-- [Nên bắt đầu với skill nào?](#nên-bắt-đầu-với-skill-nào)
-- [Skill dữ liệu theo từng stack](#skill-dữ-liệu-theo-từng-stack)
-- [Cách cài đặt](#cách-cài-đặt)
-- [Một skill được xây dựng như thế nào?](#một-skill-được-xây-dựng-như-thế-nào)
-- [Lưu ý an toàn](#lưu-ý-an-toàn)
-- [Skills so với Plugins, Connectors và Projects](#skills-so-với-plugins-connectors-và-projects)
-- [Kết luận](#kết-luận)
-- [Resources / Tài nguyên](#resources--tài-nguyên)
-
 # Claude Skills là gì?
 
 **Skill** là một thư mục chứa hướng dẫn (và đôi khi cả script) mà Claude chỉ nạp vào khi tác vụ hiện tại phù hợp. Nói đơn giản, skill dạy Claude làm một việc **theo đúng cách của bạn hoặc của team bạn**, thay vì phải nhắc lại cùng một quy trình trong mỗi cuộc trò chuyện.

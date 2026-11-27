@@ -13,41 +13,6 @@ tags:
 
 Trong thế giới phát triển phần mềm hiện tại, khi các framework mới liên tục xuất hiện, câu hỏi “WPF đã lỗi thời chưa?” vẫn thường xuyên được đặt ra trên các diễn đàn lập trình viên. Tuy nhiên, thực tế cho thấy Windows Presentation Foundation (WPF) không chỉ vẫn sống khỏe mạnh mà còn tiếp tục là lựa chọn chiến lược cho hàng ngàn ứng dụng enterprise trên toàn thế giới. Bài viết này sẽ giải thích tại sao WPF vẫn là một nền tảng mạnh mẽ và đáng tin cậy cho phát triển ứng dụng desktop doanh nghiệp.
 
-
-- [Tình hình của WPF vào năm 2026](#tình-hình-của-wpf-vào-năm-2026)
-    - [Vẫn khỏe mạnh trên tàu Enterprise và những chuyện "nhàm chán" khác](#vẫn-khỏe-mạnh-trên-tàu-enterprise-và-những-chuyện-nhàm-chán-khác)
-    - [Các bên thứ ba kiếm được rất nhiều tiền nhờ WPF.](#các-bên-thứ-ba-kiếm-được-rất-nhiều-tiền-nhờ-wpf)
-    - [Sự phân chia địa lý và bóng ma của `WinUI`](#sự-phân-chia-địa-lý-và-bóng-ma-của-winui)
-    - [Tinh thần vẫn sống mãi: Avalonia và OpenSilver](#tinh-thần-vẫn-sống-mãi-avalonia-và-opensilver)
-    - [Phán quyết](#phán-quyết)
-- [WPF đã chết? Dữ liệu cho thấy điều ngược lại, đây là lý do tại sao.](#wpf-đã-chết-dữ-liệu-cho-thấy-điều-ngược-lại-đây-là-lý-do-tại-sao)
-    - [WPF là gì?](#wpf-là-gì)
-    - [Những giải pháp thay thế cho WPF là gì?](#những-giải-pháp-thay-thế-cho-wpf-là-gì)
-    - [Javascript/React có phải là một lựa chọn thay thế khả thi cho WPF không?](#javascriptreact-có-phải-là-một-lựa-chọn-thay-thế-khả-thi-cho-wpf-không)
-  - [WPF có những ưu điểm gì?](#wpf-có-những-ưu-điểm-gì)
-    - [Phát triển ứng dụng nhanh](#phát-triển-ứng-dụng-nhanh)
-    - [Bộ công cụ hoàn thiện](#bộ-công-cụ-hoàn-thiện)
-    - [C# là một ngôn ngữ lập trình tuyệt vời.](#c-là-một-ngôn-ngữ-lập-trình-tuyệt-vời)
-    - [Xây dựng các ứng dụng máy tính để bàn phức tạp và hiệu năng cao.](#xây-dựng-các-ứng-dụng-máy-tính-để-bàn-phức-tạp-và-hiệu-năng-cao)
-  - [WPF sẽ phổ biến đến mức nào vào năm 2024?](#wpf-sẽ-phổ-biến-đến-mức-nào-vào-năm-2024)
-    - [Hoạt động WPF trên Github](#hoạt-động-wpf-trên-github)
-    - [Lượt tìm kiếm trên Google Trends cho WPF so với WinUI, MAUI](#lượt-tìm-kiếm-trên-google-trends-cho-wpf-so-với-winui-maui)
-    - [Hoạt động dành cho các gói Nuget](#hoạt-động-dành-cho-các-gói-nuget)
-    - [Mức độ phổ biến trong doanh nghiệp](#mức-độ-phổ-biến-trong-doanh-nghiệp)
-  - [Tương lai của WPF sẽ như thế nào?](#tương-lai-của-wpf-sẽ-như-thế-nào)
-- [WPF Vẫn Là Nền Tảng Mạnh Mẽ Cho Ứng Dụng Desktop Doanh Nghiệp Năm 2026](#wpf-vẫn-là-nền-tảng-mạnh-mẽ-cho-ứng-dụng-desktop-doanh-nghiệp-năm-2026)
-    - [Kiến Trúc Vững Chắc: DirectX và XAML](#kiến-trúc-vững-chắc-directx-và-xaml)
-    - [Hệ Thống Data Binding Mạnh Mẽ](#hệ-thống-data-binding-mạnh-mẽ)
-    - [Hệ Sinh Thái Doanh Nghiệp Khổng Lồ](#hệ-sinh-thái-doanh-nghiệp-khổng-lồ)
-    - [Sự Cam Kết Liên Tục Từ Microsoft](#sự-cam-kết-liên-tục-từ-microsoft)
-    - [Những Ứng Dụng Thực Tế Của WPF](#những-ứng-dụng-thực-tế-của-wpf)
-    - [So Sánh Với Các Nền Tảng Khác](#so-sánh-với-các-nền-tảng-khác)
-    - [Lợi Thế Kinh Tế](#lợi-thế-kinh-tế)
-- [Tóm lại](#tóm-lại)
-    - [WPF đã chết rồi sao?](#wpf-đã-chết-rồi-sao)
-    - [Cuối cùng, lộ trình của chúng tôi](#cuối-cùng-lộ-trình-của-chúng-tôi)
-
-
 ---
 
 ## Tình hình của WPF vào năm 2026

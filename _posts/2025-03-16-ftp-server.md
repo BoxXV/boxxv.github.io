@@ -13,15 +13,6 @@ tags:
 
 ![FTP](https://boxxv.github.io/img/2025/FileZilla-Server-on-Windows.webp "FTP Server")
 
-- [Giới thiệu về FileZilla](#giới-thiệu-về-filezilla)
-- [Cài đặt FileZilla Server](#cài-đặt-filezilla-server)
-- [Thiết lập cấu hình cho FTP Server](#thiết-lập-cấu-hình-cho-ftp-server)
-  - [Bước 1: Tạo FPT Users](#bước-1-tạo-fpt-users)
-  - [Bước 2: Tạo đặt chia sẻ thư mục](#bước-2-tạo-đặt-chia-sẻ-thư-mục)
-  - [Bước 3: Bảo mật Server của bạn.](#bước-3-bảo-mật-server-của-bạn)
-- [Truy cập FileZilla Server và shared folders từ máy khách](#truy-cập-filezilla-server-và-shared-folders-từ-máy-khách)
-- [Kết luận](#kết-luận)
-
 # Giới thiệu về FileZilla
 
 FileZilla Server là ứng dụng máy chủ FTP mạnh mẽ và thân thiện với người dùng được thiết kế cho hệ điều hành Windows. Ứng dụng này giúp người dùng dễ dàng chia sẻ tệp và thư mục qua mạng cục bộ hoặc internet. Với bộ tính năng phong phú và giao diện thân thiện với người dùng, FileZilla Server cung cấp một cách an toàn và hiệu quả để quản lý việc truyền tệp. Ứng dụng hỗ trợ các giao thức truyền tệp, bao gồm FTP, FTPS (FTP qua SSL/TLS), SFTP (Giao thức truyền tệp SSH) và HTTP/HTTPS. Ứng dụng này cũng cung cấp các tùy chọn bảo mật mạnh mẽ, chẳng hạn như lọc IP, mã hóa SSL/TLS và kiểm soát quyền truy cập của người dùng, đảm bảo dữ liệu của bạn luôn được bảo vệ. Cho dù bạn là cá nhân hay doanh nghiệp, FileZilla Server là lựa chọn tuyệt vời để thiết lập giải pháp chia sẻ tệp đáng tin cậy và thân thiện với người dùng trên hệ thống Windows của bạn.

@@ -17,13 +17,6 @@ series_order: 1
 
 > Đây là bài đầu trong series 4 bài về cách viết tốt hơn, dành cho người mới, không cần nền tảng gì trước. Bài này trả lời ba câu hỏi: cần những kỹ năng gì, nên đọc sách gì, và các trường báo chí, marketing, sáng tác dạy sinh viên những gì.
 
-- [Viết tốt nghĩa là gì](#viết-tốt-nghĩa-là-gì)
-- [Bảy kỹ năng cần luyện](#bảy-kỹ-năng-cần-luyện)
-- [Đọc sách gì để viết tốt hơn](#đọc-sách-gì-để-viết-tốt-hơn)
-- [Trường lớp dạy gì](#trường-lớp-dạy-gì)
-- [Điểm chung của mọi chương trình](#điểm-chung-của-mọi-chương-trình)
-- [Việc cần làm sau bài này](#việc-cần-làm-sau-bài-này)
-
 ## Viết tốt nghĩa là gì
 
 Một bài viết tốt là bài mà người đọc hiểu đúng ý người viết ngay trong lần đọc đầu tiên, và đọc xong thì làm được hoặc cảm được điều người viết muốn. Văn hay, từ đẹp, câu dài câu ngắn đều đứng sau tiêu chí này.

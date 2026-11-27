@@ -17,28 +17,6 @@ series: "Triển khai React & Node.js"
 series_order: 4
 ---
 
-- [Tổng quan](#tổng-quan)
-- [Kiến trúc](#kiến-trúc)
-- [Vì sao trình duyệt báo lỗi chứng chỉ – và cách tránh](#vì-sao-trình-duyệt-báo-lỗi-chứng-chỉ--và-cách-tránh)
-- [Các file chứng chỉ và vai trò](#các-file-chứng-chỉ-và-vai-trò)
-- [Cài đặt OpenSSL 3.5 LTS trên Windows](#cài-đặt-openssl-35-lts-trên-windows)
-- [Tạo chứng chỉ bằng Script](#tạo-chứng-chỉ-bằng-script)
-  - [PowerShell: gen-certs.ps1](#powershell-gen-certsps1)
-  - [Batch: gen-certs.bat](#batch-gen-certsbat)
-- [Tạo chứng chỉ thủ công (không dùng Script)](#tạo-chứng-chỉ-thủ-công-không-dùng-script)
-- [Kiểm tra tính chính xác của các file chứng chỉ](#kiểm-tra-tính-chính-xác-của-các-file-chứng-chỉ)
-- [Dựng web Node.js chạy song song HTTP và HTTPS](#dựng-web-nodejs-chạy-song-song-http-và-https)
-- [Vị trí lưu trữ: code, server, client](#vị-trí-lưu-trữ-code-server-client)
-- [Cài Root CA lên máy Client](#cài-root-ca-lên-máy-client)
-- [Trình duyệt kiểm tra chứng chỉ như thế nào](#trình-duyệt-kiểm-tra-chứng-chỉ-như-thế-nào)
-- [Kiểm thử và nghiệm thu](#kiểm-thử-và-nghiệm-thu)
-- [Rủi ro và lưu ý](#rủi-ro-và-lưu-ý)
-- [Gia hạn và thay chứng chỉ](#gia-hạn-và-thay-chứng-chỉ)
-- [Phụ lục A: HTTP và HTTPS dùng chung một cổng](#phụ-lục-a-http-và-https-dùng-chung-một-cổng)
-- [Phụ lục B: Giới hạn phạm vi Root CA bằng nameConstraints](#phụ-lục-b-giới-hạn-phạm-vi-root-ca-bằng-nameconstraints)
-- [Tham khảo](#tham-khảo)
-
-
 # Tổng quan
 
 Trong bài [Cấu hình SSL HTTPS cho Localhost trong Node.js](/2026/10/01/set-up-ssl-https-localhost-for-node-js/) mình dùng gói `mkcert` cho nhanh. Bài này làm lại từ đầu **chỉ với OpenSSL**, để hiểu rõ từng file, từng extension và kiểm soát được thời hạn, phạm vi của chứng chỉ.

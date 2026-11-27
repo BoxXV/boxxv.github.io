@@ -9,39 +9,6 @@ tags:
 - lập trình
 ---
 
-## Mục lục
-
-- [Mục lục](#mục-lục)
-- [🎯Feature Guides](#feature-guides)
-	- [Codeium](#codeium)
-	- [Cody](#cody)
-	- [Bito](#bito)
-- [So sánh](#so-sánh)
-	- [1. GitHub Copilot](#1-github-copilot)
-	- [2. Bito](#2-bito)
-	- [3. Tabnine](#3-tabnine)
-	- [4. Amazon CodeWhisperer](#4-amazon-codewhisperer)
-	- [5. Codiumate](#5-codiumate)
-	- [6. Codeium](#6-codeium)
-	- [7. Cody](#7-cody)
-	- [8. FauxPilot](#8-fauxpilot)
-	- [9. Tabby](#9-tabby)
-	- [10. CodeGeeX](#10-codegeex)
-	- [11. AskCodi](#11-askcodi)
-	- [12. Blackbox AI](#12-blackbox-ai)
-	- [13. Replit AI](#13-replit-ai)
-	- [14. Cursor](#14-cursor)
-	- [15. SQLAI](#15-sqlai)
-	- [16. Snyk powered by DeepCode AI](#16-snyk-powered-by-deepcode-ai)
-	- [17. Gemini in Android Studio](#17-gemini-in-android-studio)
-- [Testing LLMs on Solving Leetcode Problems](#testing-llms-on-solving-leetcode-problems)
-	- [Datasets](#datasets)
-	- [Prompts and code generation](#prompts-and-code-generation)
-	- [Results](#results)
-	- [Future considerations](#future-considerations)
-- [Kết luận](#kết-luận)
-
-
 Trong bài viết này, tôi đã biên soạn một danh sách về các lựa chọn thay thế GitHub Copilot miễn phí cho Visual Studio Code. Một số công cụ này thậm chí còn là nguồn mở.
 
 ![AI](https://boxxv.github.io/img/ai/7e04cd1f179bb4c5ed8a.jpg "AI")

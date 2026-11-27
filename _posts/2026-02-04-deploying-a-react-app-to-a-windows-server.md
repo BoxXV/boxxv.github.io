@@ -17,18 +17,6 @@ series_order: 2
 
 ![Node IIS](https://boxxv.github.io/img/2026/Node-IIS.png "Node IIS")
 
-- [Bước 1: Build React app](#bước-1-build-react-app)
-- [Bước 2: Cài URL Rewrite Module](#bước-2-cài-url-rewrite-module)
-- [Bước 3: Cài URL Rewrite Module](#bước-3-cài-url-rewrite-module)
-- [Bước 4: Tạo file web.config](#bước-4-tạo-file-webconfig)
-- [Bước 5: Cấu hình IIS](#bước-5-cấu-hình-iis)
-- [Bước 6: Kiểm tra](#bước-6-kiểm-tra)
-- [7. Xử Lý Sự Cố Thường Gặp](#7-xử-lý-sự-cố-thường-gặp)
-- [8. Tối Ưu Hóa (Tùy Chọn)](#8-tối-ưu-hóa-tùy-chọn)
-  - [Bật Compression:](#bật-compression)
-  - [Thêm HTTPS:](#thêm-https)
-
-
 ![React IIS](https://boxxv.github.io/img/2026/react_iis_deploy_flow.svg "React IIS")
 
 ---

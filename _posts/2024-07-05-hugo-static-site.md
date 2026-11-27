@@ -10,25 +10,6 @@ tags:
 - Static Site
 ---
 
-# Mục lục
-
-- [Mục lục](#mục-lục)
-- [Giới thiệu](#giới-thiệu)
-- [Xây dựng trang web với hugo](#xây-dựng-trang-web-với-hugo)
-  - [Cài đặt Hugo](#cài-đặt-hugo)
-  - [Kiểm tra cài đặt](#kiểm-tra-cài-đặt)
-  - [Tạo khung sườn cho Hugo](#tạo-khung-sườn-cho-hugo)
-  - [Themes](#themes)
-  - [Cấu hình hugo](#cấu-hình-hugo)
-    - [Phương pháp 1 - Git Clone](#phương-pháp-1---git-clone)
-    - [Phương pháp 2 - Git Submodule (`Recomended`)](#phương-pháp-2---git-submodule-recomended)
-    - [Phương pháp 3 - Download an unzip](#phương-pháp-3---download-an-unzip)
-    - [Phương pháp 4 - Hugo module](#phương-pháp-4---hugo-module)
-    - [Cuối cùng đặt chủ đề là PaperMod trong cấu hình trang web của bạn](#cuối-cùng-đặt-chủ-đề-là-papermod-trong-cấu-hình-trang-web-của-bạn)
-  - [Bài viết đầu tiên](#bài-viết-đầu-tiên)
-- [Triển khai website lên github và cấu hình Github Action](#triển-khai-website-lên-github-và-cấu-hình-github-action)
-- [Kết luận](#kết-luận)
-
 # Giới thiệu
 
 Một ngày đẹp trời, mình bắt đầu nổi hứng muốn tạo một trang blog cho riêng mình để lưu lại những cái mình đã trải nghiệm và đang tìm hiểu. Tập trung chính vào công nghệ và tiếng anh. Mình lượn lờ trên mạng và xem cách tạo trang web cá nhân cũng như dùng cái gì để giải quyết vấn đề đó, nào là Wordpress, Hexo, Jekyll, Hugo,… Và sau một vài chục phút tìm hiểu thì mình quyết định chọn Hugo để đồng hành cùng mình. Tại sao chỉ từ A đến X, vì mình muốn để Z cho bạn tự trải nghiệm

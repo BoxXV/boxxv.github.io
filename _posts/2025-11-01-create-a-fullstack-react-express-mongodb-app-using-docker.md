@@ -11,21 +11,6 @@ tags:
 - MongoDB
 ---
 
-- [Tại sao bạn nên quan tâm tới Docker?](#tại-sao-bạn-nên-quan-tâm-tới-docker)
-- [Chuẩn bị nào!](#chuẩn-bị-nào)
-- [Dockerfile](#dockerfile)
-- [Container Docker ở khắp mọi nơi!](#container-docker-ở-khắp-mọi-nơi)
-- [Container hóa Client](#container-hóa-client)
-- [Container hóa API của bạn](#container-hóa-api-của-bạn)
-- [Docker-Compose](#docker-compose)
-- [Thêm cơ sở dữ liệu MongoDB](#thêm-cơ-sở-dữ-liệu-mongodb)
-- [Tạo một mạng chia sẻ cho các container của bạn](#tạo-một-mạng-chia-sẻ-cho-các-container-của-bạn)
-- [Chạy các container của bạn](#chạy-các-container-của-bạn)
-- [Kết nối API của bạn với MongoDB](#kết-nối-api-của-bạn-với-mongodb)
-- [Gửi yêu cầu từ React đến Cơ sở dữ liệu](#gửi-yêu-cầu-từ-react-đến-cơ-sở-dữ-liệu)
-- [Cuối cùng, chúng ta hãy xem mọi thứ có hoạt động không](#cuối-cùng-chúng-ta-hãy-xem-mọi-thứ-có-hoạt-động-không)
-- [Xin chúc mừng!!!](#xin-chúc-mừng)
-
 ----
 
 ![Docker](https://boxxv.github.io/img/2025/MERN-Tech-Visual.png "MERN")

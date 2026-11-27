@@ -10,23 +10,6 @@ tags:
 - Develop
 ---
 
-- [🚀 AI Project Roadmap](#-ai-project-roadmap)
-- [📌 Giai đoạn 1: Xác định vấn đề và thiết kế hệ thống](#-giai-đoạn-1-xác-định-vấn-đề-và-thiết-kế-hệ-thống)
-- [📌 Giai đoạn 2: Thu thập và lưu trữ dữ liệu](#-giai-đoạn-2-thu-thập-và-lưu-trữ-dữ-liệu)
-- [📌 Giai đoạn 3: Tiền xử lý dữ liệu](#-giai-đoạn-3-tiền-xử-lý-dữ-liệu)
-- [📌 Giai đoạn 4: Đào tạo mô hình \& tinh chỉnh (Tùy chọn)](#-giai-đoạn-4-đào-tạo-mô-hình--tinh-chỉnh-tùy-chọn)
-- [📌 Giai đoạn 5: Triển khai hệ thống truy xuất](#-giai-đoạn-5-triển-khai-hệ-thống-truy-xuất)
-- [📌 Giai đoạn 6: Phát triển API (NestJS)](#-giai-đoạn-6-phát-triển-api-nestjs)
-- [📌 Giai đoạn 7: Tích hợp giao diện (Next.js)](#-giai-đoạn-7-tích-hợp-giao-diện-nextjs)
-- [📌 Giai đoạn 8: Triển khai](#-giai-đoạn-8-triển-khai)
-- [🔥 Các bước để cải thiện hệ thống AI của bạn](#-các-bước-để-cải-thiện-hệ-thống-ai-của-bạn)
-  - [**Bước 1: Thu thập phản hồi của người dùng**](#bước-1-thu-thập-phản-hồi-của-người-dùng)
-  - [**Bước 2: Lưu trữ phản hồi trong MongoDB**](#bước-2-lưu-trữ-phản-hồi-trong-mongodb)
-  - [**Bước 3: Phân tích phản hồi AI không chính xác**](#bước-3-phân-tích-phản-hồi-ai-không-chính-xác)
-  - [**Bước 4: Tinh chỉnh hệ thống**](#bước-4-tinh-chỉnh-hệ-thống)
-  - [**Bước 5: Giám sát liên tục và cải tiến tự động**](#bước-5-giám-sát-liên-tục-và-cải-tiến-tự-động)
-
-
 Sau đây là lộ trình chi tiết để xây dựng Ứng dụng AI tạo sinh bằng Next.js, NestJS, OpenAI và MongoDB Vector Search. Hướng dẫn này bao gồm mọi thứ từ nhúng tài liệu công ty, lưu trữ vectơ, truy xuất dữ liệu và sử dụng kỹ thuật nhắc nhở để phản hồi AI thông minh.
 
 ## 🚀 AI Project Roadmap

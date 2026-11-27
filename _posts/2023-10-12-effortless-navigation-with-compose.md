@@ -15,19 +15,6 @@ tags:
 - Navigation
 ---
 
-# Mục lục
-
-- [Mục lục](#mục-lục)
-- [Giới thiệu](#giới-thiệu)
-  - [Techical Stack](#techical-stack)
-- [Hướng dẫn từng bước](#hướng-dẫn-từng-bước)
-  - [Xác định tuyến (routes) cho các đích đến (destinations) trong ứng dụng](#xác-định-tuyến-routes-cho-các-đích-đến-destinations-trong-ứng-dụng)
-    - [Thêm NavHost vào ứng dụng](#thêm-navhost-vào-ứng-dụng)
-    - [Xử lý các tuyến (route) trong NavHost](#xử-lý-các-tuyến-route-trong-navhost)
-  - [Di chuyển giữa các tuyến](#di-chuyển-giữa-các-tuyến)
-    - [Thêm trình xử lý nút vào StartOrderScreen](#thêm-trình-xử-lý-nút-vào-startorderscreen)
-- [Tổng kết](#tổng-kết)
-
 ![Navigation](https://boxxv.github.io/img/2023/1_7v6mG_QL5vriYBdwkTLRww.webp "Navigation")
 
 # Giới thiệu

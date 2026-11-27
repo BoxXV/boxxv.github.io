@@ -18,15 +18,6 @@ modified: 2017-07-08T10:43:30+07:00
 
 This cheat sheet is automatically generated from [GitHub Emoji API](https://api.github.com/emojis) and [Emoji Cheat Sheet](http://www.emoji-cheat-sheet.com).
 
-## Table of Contents
-
-- [People](#people)
-- [Nature](#nature)
-- [Objects](#objects)
-- [Places](#places)
-- [Symbols](#symbols)
-- [Uncategorized](#uncategorized)
-
 ### People
 
 |||||

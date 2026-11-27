@@ -11,16 +11,6 @@ tags:
 - Security
 ---
 
-- [Tổng quan](#tổng-quan)
-- [2026-10-21 \> Node.js — Security Releases](#2026-10-21--nodejs--security-releases)
-- [2026-10-20 \> PHP2Shell CVEs - CVE-2026-109618 and CVE-2026-109619](#2026-10-20--php2shell-cves---cve-2026-109618-and-cve-2026-109619)
-  - [cPanel \& WHM Release Notes - 138 Change Log](#cpanel--whm-release-notes---138-change-log)
-    - [138.0.18](#138018)
-      - [2026-10-21](#2026-10-21)
-  - [EasyApache 4 25.92](#easyapache-4-2592)
-- [Kết luận](#kết-luận)
-
-
 # Tổng quan
 
 Chỉ trong một ngày, hàng loạt sự kiện an ninh mạng nghiêm trọng đã diễn ra dồn dập trên phạm vi toàn cầu, làm chấn động cả internet thế giới.

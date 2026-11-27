@@ -17,17 +17,6 @@ tags:
 
 > Bài tiếp theo của [bài so sánh công cụ ghi chú miễn phí](/2026/11/27/cong-cu-ghi-chu-mien-phi-cho-tai-lieu-ky-thuat/): hướng dẫn dựng một Technical Knowledge Base bằng Obsidian, trong đó mỗi hãng robot (HIK, PUDU) có bộ tài liệu riêng nhưng nằm chung một hệ thống. Điểm mấu chốt của Obsidian là mỗi ghi chú chỉ là một file Markdown (`.md`) nằm trong thư mục trên máy tính, nên bạn không bị phụ thuộc vào phần mềm. Các khung tài liệu bên dưới là đề xuất, không phải danh sách API hay tính năng đã được xác nhận cho mọi model; thông số thực tế nên ghi theo model và phiên bản firmware.
 
-- [1. Cài đặt và tạo Vault](#1-cài-đặt-và-tạo-vault)
-- [2. Thiết kế cấu trúc thư mục](#2-thiết-kế-cấu-trúc-thư-mục)
-- [3. Tạo tài liệu Robot HIK](#3-tạo-tài-liệu-robot-hik)
-- [4. Tạo tài liệu Robot PUDU](#4-tạo-tài-liệu-robot-pudu)
-- [5. File được tạo ra nằm ở đâu?](#5-file-được-tạo-ra-nằm-ở-đâu)
-- [6. Lưu hình ảnh, screenshot và PDF](#6-lưu-hình-ảnh-screenshot-và-pdf)
-- [7. Liên kết các tài liệu với nhau](#7-liên-kết-các-tài-liệu-với-nhau)
-- [8. Tạo template ghi chú](#8-tạo-template-ghi-chú)
-- [9. Quản lý, sao lưu và xuất tài liệu](#9-quản-lý-sao-lưu-và-xuất-tài-liệu)
-- [10. Lộ trình triển khai 5 ngày](#10-lộ-trình-triển-khai-5-ngày)
-
 Ý tưởng chung là một Vault duy nhất cho toàn bộ kiến thức kỹ thuật, ví dụ:
 
 - Tài liệu 01: Robot HIK (Hikrobot).

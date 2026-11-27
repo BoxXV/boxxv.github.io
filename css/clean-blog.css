@@ -4064,6 +4064,10 @@ article img {
   max-width: 100%;
   height: auto;
   margin: auto;
+  width: auto;
+  /* keep aspect ratio when max-height applies */
+  max-height: 40vh;
+  /* images never take more than 40% of screen height */
   /* Simple image caption with <img><em> */
 }
 

@@ -19,27 +19,6 @@ tags:
 - Falcor
 ---
 
-# Mục lục
-
-- [Mục lục](#mục-lục)
-- [Khái niệm API](#khái-niệm-api)
-  - [Kiến trúc API là gì?](#kiến-trúc-api-là-gì)
-  - [API architecture styles](#api-architecture-styles)
-- [Các kiểu kiến trúc API phổ biến](#các-kiểu-kiến-trúc-api-phổ-biến)
-  - [1. RESTful](#1-restful)
-  - [2. Webhook](#2-webhook)
-  - [3. GraphQL](#3-graphql)
-  - [4. SOAP](#4-soap)
-  - [5. gRPC](#5-grpc)
-  - [6. Websocket](#6-websocket)
-  - [7. MQTT (Truyền tải từ xa xếp hàng tin nhắn)](#7-mqtt-truyền-tải-từ-xa-xếp-hàng-tin-nhắn)
-  - [8. AMQP (Giao thức xếp hàng tin nhắn nâng cao)](#8-amqp-giao-thức-xếp-hàng-tin-nhắn-nâng-cao)
-  - [9. JSON-RPC](#9-json-rpc)
-  - [10. OData (Giao thức dữ liệu mở)](#10-odata-giao-thức-dữ-liệu-mở)
-  - [11. Falcor](#11-falcor)
-- [Tổng kết](#tổng-kết)
-
-
 ![API](https://boxxv.github.io/img/2023/1691972027119.gif "API")
 
 Trong quá trình làm việc với API, có lẽ do sự phổ biến của REST API mà ta quên đi sự tồn tại của các loại API khác.

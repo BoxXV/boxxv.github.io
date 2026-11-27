@@ -18,19 +18,6 @@ tags:
 
 Nếu mục tiêu của bạn là ghi chép kiến thức kỹ thuật trong lúc làm việc (hình ảnh, screenshot, sơ đồ, đoạn code, cấu hình server, lỗi phát sinh...) rồi sau đó tổng hợp thành tài liệu kỹ thuật (Technical Documentation), thì nên chọn công cụ có khả năng quản lý kiến thức lâu dài chứ không chỉ là một ứng dụng ghi chú đơn thuần. Bài này so sánh 6 công cụ miễn phí đáng cân nhắc trong năm 2026, đề xuất cách tổ chức kho ghi chú và quy trình biến ghi chú thành tài liệu. Các giới hạn gói miễn phí được đối chiếu từ các bảng so sánh ứng dụng năm 2026 và trang giá chính thức của Notion; hãy kiểm tra lại trước khi quyết định.
 
-- [1. So sánh các công cụ miễn phí](#1-so-sánh-các-công-cụ-miễn-phí)
-  - [1.1. Microsoft OneNote: tốt nhất để ghi chép nhanh](#11-microsoft-onenote-tốt-nhất-để-ghi-chép-nhanh)
-  - [1.2. Obsidian: tốt nhất để xây dựng kho kiến thức kỹ thuật](#12-obsidian-tốt-nhất-để-xây-dựng-kho-kiến-thức-kỹ-thuật)
-  - [1.3. Notion: tốt nhất để tổ chức tài liệu có cấu trúc](#13-notion-tốt-nhất-để-tổ-chức-tài-liệu-có-cấu-trúc)
-  - [1.4. Joplin](#14-joplin)
-  - [1.5. AFFiNE](#15-affine)
-  - [1.6. Google Keep](#16-google-keep)
-- [2. So sánh theo tiêu chí kỹ thuật](#2-so-sánh-theo-tiêu-chí-kỹ-thuật)
-- [3. Hình dung cách dùng trong công việc kỹ thuật](#3-hình-dung-cách-dùng-trong-công-việc-kỹ-thuật)
-- [4. Cấu trúc quản lý ghi chú đề xuất](#4-cấu-trúc-quản-lý-ghi-chú-đề-xuất)
-- [5. Kết luận: nên chọn công cụ nào?](#5-kết-luận-nên-chọn-công-cụ-nào)
-- [6. Vài câu hỏi để chọn đúng công cụ](#6-vài-câu-hỏi-để-chọn-đúng-công-cụ)
-
 ## 1. So sánh các công cụ miễn phí
 
 Đánh giá theo nhu cầu ghi chép kỹ thuật, lưu trữ hình ảnh và khả năng xuất tài liệu.

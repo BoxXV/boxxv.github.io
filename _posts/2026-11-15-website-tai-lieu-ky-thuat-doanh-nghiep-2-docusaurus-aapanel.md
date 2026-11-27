@@ -20,26 +20,6 @@ series_order: 2
 
 > Bài 2 của series. [Bài 1](/2026/11/15/website-tai-lieu-ky-thuat-doanh-nghiep-1-tong-quan/) đã so sánh tám cách triển khai và chọn cách dễ nhất mà vẫn giữ kín source: build tại máy, chỉ chép thư mục kết quả lên aaPanel, khóa bằng HTTP Basic Auth qua HTTPS. Bài này làm từng bước. Phần Docusaurus (cấu hình, component cột phải, build) và phần cấu hình Nginx đã được chạy thử với Docusaurus 3.10.2, Node 22 và Nginx trên Linux. Các thao tác trong giao diện aaPanel và cPanel được viết theo tài liệu, tên menu có thể khác theo phiên bản panel của bạn.
 
-- [Kiến trúc của cách làm](#kiến-trúc-của-cách-làm)
-- [Chuẩn bị](#chuẩn-bị)
-- [Bước 1. Tạo dự án Docusaurus](#bước-1-tạo-dự-án-docusaurus)
-- [Bước 2. Cấu hình site](#bước-2-cấu-hình-site)
-- [Bước 3. Danh mục bên trái](#bước-3-danh-mục-bên-trái)
-- [Bước 4. Thông tin phụ bên phải](#bước-4-thông-tin-phụ-bên-phải)
-- [Bước 5. Viết nội dung: Markdown, ảnh, code, sơ đồ, PDF, MP4](#bước-5-viết-nội-dung-markdown-ảnh-code-sơ-đồ-pdf-mp4)
-- [Bước 6. Build và xem thử](#bước-6-build-và-xem-thử)
-- [Bước 7. Đưa source vào repo riêng tư](#bước-7-đưa-source-vào-repo-riêng-tư)
-- [Bước 8. Tạo site trên aaPanel và bật HTTPS](#bước-8-tạo-site-trên-aapanel-và-bật-https)
-- [Bước 9. Bật user/password](#bước-9-bật-userpassword)
-- [Bước 10. Chép bản build lên server](#bước-10-chép-bản-build-lên-server)
-- [Bước 11. Kiểm tra sau triển khai](#bước-11-kiểm-tra-sau-triển-khai)
-- [Bước 12. Gia cố](#bước-12-gia-cố)
-- [Tùy chọn: tự động hóa bằng CI](#tùy-chọn-tự-động-hóa-bằng-ci)
-- [Nếu dùng cPanel](#nếu-dùng-cpanel)
-- [Dùng lại bản build cho mạng nội bộ](#dùng-lại-bản-build-cho-mạng-nội-bộ)
-- [Lỗi thường gặp](#lỗi-thường-gặp)
-- [Nguồn tham khảo](#nguồn-tham-khảo)
-
 ## Kiến trúc của cách làm
 
 ```text

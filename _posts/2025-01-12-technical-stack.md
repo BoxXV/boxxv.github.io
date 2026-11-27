@@ -18,23 +18,6 @@ tags:
 
 ![Technical Stack](https://boxxv.github.io/img/2025/tech-stack-examples-1024x640.jpg "Technical Stack")
 
-- [1. MERN Stack (MongoDB, Express.js, React, Node.js)](#1-mern-stack-mongodb-expressjs-react-nodejs)
-- [2. MEAN Stack (MongoDB, Express.js, Angular.js, Node.js)](#2-mean-stack-mongodb-expressjs-angularjs-nodejs)
-- [3. MEVN Stack (MongoDB, Express.js, Vue.js, Node.js)](#3-mevn-stack-mongodb-expressjs-vuejs-nodejs)
-- [4. JAMstack (JavaScript, APIs, Markup)](#4-jamstack-javascript-apis-markup)
-- [5. T3 Stack (Next.js, TypeScript, tRPC, Tailwind CSS, Prisma)](#5-t3-stack-nextjs-typescript-trpc-tailwind-css-prisma)
-- [6. Flutter Stack (Flutter, Firebase)](#6-flutter-stack-flutter-firebase)
-- [7. PERN Stack (PostgreSQL, Express.js, React, Node.js)](#7-pern-stack-postgresql-expressjs-react-nodejs)
-- [8. Django Stack (Django, PostgreSQL, React/Angular)](#8-django-stack-django-postgresql-reactangular)
-- [9. DevOps Stack (Docker, Kubernetes, Jenkins, Terraform)](#9-devops-stack-docker-kubernetes-jenkins-terraform)
-- [10. AI/ML Stack (Python, TensorFlow, PyTorch, FastAPI)](#10-aiml-stack-python-tensorflow-pytorch-fastapi)
-- [11. Blockchain Development Stack (Solidity, Ethereum, Hardhat)](#11-blockchain-development-stack-solidity-ethereum-hardhat)
-- [12. Spring Boot + React Stack](#12-spring-boot--react-stack)
-- [13. Rust Full-Stack (Rust, Actix Web, Yew)](#13-rust-full-stack-rust-actix-web-yew)
-- [14. WISA Stack](#14-wisa-stack)
-- [15. LAMP Stack (1998)](#15-lamp-stack-1998)
-- [Tổng kết](#tổng-kết)
-
 Trong thế giới công nghệ biến đổi không ngừng, việc nắm bắt các công cụ và công nghệ phù hợp là chìa khóa thành công. Dù là người mới bắt đầu hay lập trình viên giàu kinh nghiệm, việc thành thạo đúng bộ công nghệ sẽ mở ra cơ hội nghề nghiệp rực rỡ.
 
 Technical Stack, còn gọi là solution stack, là một tập hợp những phần mềm/công nghệ phối hợp chung với nhau, tạo thành một nền tảng để ứng dụng có thể hoạt động được.

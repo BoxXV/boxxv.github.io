@@ -10,25 +10,6 @@ tags:
 - Coding Conventions
 ---
 
-- [Các nơi có thể ghi Log - Logging Target Types](#các-nơi-có-thể-ghi-log---logging-target-types)
-- [Structured Logging Revolution](#structured-logging-revolution)
-- [Logging Frameworks](#logging-frameworks)
-	- [log4net](#log4net)
-	- [NLog](#nlog)
-	- [Serilog](#serilog)
-- [Which to choose?](#which-to-choose)
-- [Microsoft.Extensions.Logging (aka ASP.NET Core Logging)](#microsoftextensionslogging-aka-aspnet-core-logging)
-- [Có nên sử dụng Microsoft.Extensions.Logging trong tất cả các ứng dụng ASP.NET Core không?](#có-nên-sử-dụng-microsoftextensionslogging-trong-tất-cả-các-ứng-dụng-aspnet-core-không)
-- [Logging Best Practices](#logging-best-practices)
-	- [1. Sử dụng Log Levels một cách thích hợp](#1-sử-dụng-log-levels-một-cách-thích-hợp)
-	- [2. Chỉ kích hoạt các Log mức độ nghiêm trọng cao trong Production](#2-chỉ-kích-hoạt-các-log-mức-độ-nghiêm-trọng-cao-trong-production)
-	- [3. Log Exceptions](#3-log-exceptions)
-	- [4. Log Context](#4-log-context)
-	- [5. Sử dụng ghi Log có cấu trúc](#5-sử-dụng-ghi-log-có-cấu-trúc)
-	- [6. Redact Sensitive Information](#6-redact-sensitive-information)
-- [Tổng kết](#tổng-kết)
-
-
 Ghi Log là một phần quan trọng của phát triển phần mềm trong nhiều năm nay. Người ta có thể lập luận rằng một cơ chế ghi Log là một phần bắt buộc phải có của bất kỳ ứng dụng hoặc thư viện nào.  
 
 Ghi Log có một phần quan trọng để chạy trong kịch bản mà bạn có thể sử dụng gỡ lỗi tương tác (nghĩa là đính kèm trình gỡ lỗi như Visual Studio). Nó cho phép chúng ta điều tra lỗi sau khi sự cố đã xảy ra. Trong một số trường hợp, như Gỡ lỗi sản phẩm, Log có thể là thông tin duy nhất bạn có.

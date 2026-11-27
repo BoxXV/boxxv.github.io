@@ -15,17 +15,6 @@ tags:
 
 ![Japanese Encoding](https://boxxv.github.io/img/2026/encoding_japanese_table.png "Japanese Encoding")
 
-
-- [Encoding Nhật Bản truyền thống](#encoding-nhật-bản-truyền-thống)
-- [Encoding Unicode (hỗ trợ đa ngôn ngữ)](#encoding-unicode-hỗ-trợ-đa-ngôn-ngữ)
-- [Encoding Đông Á khác (tham khảo)](#encoding-đông-á-khác-tham-khảo)
-- [Cách đọc file CSV có encoding hỗn hợp (Shift-JIS và UTF-8)](#cách-đọc-file-csv-có-encoding-hỗn-hợp-shift-jis-và-utf-8)
-  - [Phương pháp 1 — Tự động phát hiện encoding](#phương-pháp-1--tự-động-phát-hiện-encoding)
-  - [Phương pháp 2 — Đọc CSV với encoding đã xác định](#phương-pháp-2--đọc-csv-với-encoding-đã-xác-định)
-  - [Phương pháp 3 — Dùng thư viện CharsetDetector (chính xác hơn)](#phương-pháp-3--dùng-thư-viện-charsetdetector-chính-xác-hơn)
-- [Kết luận](#kết-luận)
-
-
 Đây là tổng quan các encoding hỗ trợ chữ Nhật (Hiragana/Katakana):
 
 ## Encoding Nhật Bản truyền thống

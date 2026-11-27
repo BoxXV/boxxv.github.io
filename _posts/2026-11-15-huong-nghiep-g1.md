@@ -16,13 +16,6 @@ series_order: 1
 
 > Bài này ghi lại định hướng cho một trường hợp cụ thể: con gái 12 tuổi, thích cả nghệ thuật sáng tạo lẫn toán, khoa học và máy tính, gia đình hướng tới du học sau 18 tuổi. Phần lớn nội dung vẫn dùng được cho các gia đình có hoàn cảnh tương tự.
 
-- [Ở tuổi 12, chưa cần chọn nghề](#ở-tuổi-12-chưa-cần-chọn-nghề)
-- [Cách nhận ra thế mạnh thật của con](#cách-nhận-ra-thế-mạnh-thật-của-con)
-- [Lộ trình 6 năm](#lộ-trình-6-năm)
-- [Nhóm ngành hợp với "nghệ thuật + kỹ thuật"](#nhóm-ngành-hợp-với-nghệ-thuật--kỹ-thuật)
-- [Chuẩn bị du học từ sớm](#chuẩn-bị-du-học-từ-sớm)
-- [Để con cùng quyết định](#để-con-cùng-quyết-định)
-
 ## Ở tuổi 12, chưa cần chọn nghề
 
 Con mới 12 tuổi nên việc cần làm bây giờ chưa phải là chọn nghề, mà là giúp con thử nhiều thứ và giữ cho nhiều cánh cửa còn mở. Con thích cả nghệ thuật lẫn toán và máy tính, đây là sự kết hợp hiếm và có lợi thế: rất nhiều ngành có tương lai nằm đúng ở chỗ giao nhau của hai mảng này.

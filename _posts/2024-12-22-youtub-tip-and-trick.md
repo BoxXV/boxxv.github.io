@@ -9,14 +9,6 @@ tags:
 - Youtube
 ---
 
-- [Tips \& Tricks](#tips--tricks)
-  - [1. Tạo nhiều kênh YouTube trên cùng một Gmail](#1-tạo-nhiều-kênh-youtube-trên-cùng-một-gmail)
-  - [2. Phần mềm chỉnh sửa video miễn phí tốt nhất trên PC](#2-phần-mềm-chỉnh-sửa-video-miễn-phí-tốt-nhất-trên-pc)
-  - [3. Giọng đọc AI tốt nhất](#3-giọng-đọc-ai-tốt-nhất)
-  - [99. Làm Youtube View Ngoại](#99-làm-youtube-view-ngoại)
-- [Questions \& Answers](#questions--answers)
-
-
 # Tips & Tricks
 
 ## 1. Tạo nhiều kênh YouTube trên cùng một Gmail

@@ -14,15 +14,6 @@ tags:
 
 > Phiên 5 giờ của Claude bắt đầu tính từ tin nhắn đầu tiên bạn gửi. Vì vậy, một câu mở đầu ngắn gọn nhưng có ích là cách khởi động ngày mới hợp lý: vừa có kết quả dùng được ngay, vừa ít tốn hạn mức. Bài này tổng hợp các câu lệnh mẫu để bạn copy và chỉnh lại theo nhu cầu.
 
-- [1. Vì sao câu mở phiên nên ngắn và nhẹ?](#1-vì-sao-câu-mở-phiên-nên-ngắn-và-nhẹ)
-- [2. Câu lệnh nhanh nhất: /morning](#2-câu-lệnh-nhanh-nhất-morning)
-- [3. Câu lệnh cho cá nhân](#3-câu-lệnh-cho-cá-nhân)
-- [4. Câu lệnh cho công việc](#4-câu-lệnh-cho-công-việc)
-- [5. Thêm nhiều câu lệnh hữu ích khác](#5-thêm-nhiều-câu-lệnh-hữu-ích-khác)
-- [6. Mẹo dùng hạn mức hiệu quả](#6-mẹo-dùng-hạn-mức-hiệu-quả)
-- [7. Gợi ý một buổi sáng mẫu](#7-gợi-ý-một-buổi-sáng-mẫu)
-- [Tham khảo](#tham-khảo)
-
 ## 1. Vì sao câu mở phiên nên ngắn và nhẹ?
 
 Phiên 5 giờ được tính từ **tin nhắn đầu tiên** bạn gửi, không phải từ lúc bạn mở ứng dụng. Ví dụ:

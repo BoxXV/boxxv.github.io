@@ -14,18 +14,6 @@ series: "Triển khai React & Node.js"
 series_order: 3
 ---
 
-- [Tổng quan](#tổng-quan)
-- [Cấu hình HTTPS cho Localhost](#cấu-hình-https-cho-localhost)
-- [Tham khảo](#tham-khảo)
-  - [Lỗi `ERR_CERT_COMMON_NAME_INVALID` và SAN](#lỗi-err_cert_common_name_invalid-và-san)
-  - [Tự tạo CA nội bộ và cert bằng openssl](#tự-tạo-ca-nội-bộ-và-cert-bằng-openssl)
-  - [Let's Encrypt và chứng chỉ cho IP](#lets-encrypt-và-chứng-chỉ-cho-ip)
-  - [Cài Root CA lên máy Client](#cài-root-ca-lên-máy-client)
-  - [Firewall Windows](#firewall-windows)
-  - [Node.js, Express và HTTP header bảo mật](#nodejs-express-và-http-header-bảo-mật)
-- [Kết luận](#kết-luận)
-
-
 # Tổng quan
 
 Việc bật `HTTPS` cho localhost trong môi trường phát triển Node.js của bạn bao gồm việc tạo chứng chỉ `SSL` và cấu hình máy chủ Node.js để sử dụng chúng. HTTPS, viết tắt của **Hypertext Transfer Protocol Secure**, bổ sung một lớp bảo mật cho việc giao tiếp qua Internet. Bằng cách chạy máy chủ HTTPS trên máy tính cục bộ, bạn có thể tái tạo môi trường được bảo vệ. Giao thức SSL (Secure Socket Layer) hoặc TLS (Transport Layer Security) cung cấp một phương thức giao tiếp an toàn qua internet.

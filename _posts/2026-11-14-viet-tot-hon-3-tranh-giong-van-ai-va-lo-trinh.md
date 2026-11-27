@@ -16,15 +16,6 @@ series_order: 3
 
 > Bài thứ ba trong series. Hai bài trước nói về [nền móng](/2026/11/14/viet-tot-hon-1-ky-nang-sach-va-truong-lop/) và [bốn kiểu viết](/2026/11/14/viet-tot-hon-2-ke-chuyen-dua-tin-truyen-ngan-kich-ban/). Bài này có hai phần: những cấu trúc khiến bài viết bị nhầm là do AI tạo ra, và một lộ trình luyện viết cho người bắt đầu từ con số không.
 
-- [Vì sao văn AI dễ nhận ra](#vì-sao-văn-ai-dễ-nhận-ra)
-- [Dấu hiệu ở mức từ và cụm từ](#dấu-hiệu-ở-mức-từ-và-cụm-từ)
-- [Dấu hiệu ở mức câu và đoạn](#dấu-hiệu-ở-mức-câu-và-đoạn)
-- [Dấu hiệu ở trình bày](#dấu-hiệu-ở-trình-bày)
-- [Cách viết để không ai nhầm](#cách-viết-để-không-ai-nhầm)
-- [Dùng AI thế nào cho đúng](#dùng-ai-thế-nào-cho-đúng)
-- [Lộ trình cho người mới bắt đầu](#lộ-trình-cho-người-mới-bắt-đầu)
-- [Vài điều quan trọng khác](#vài-điều-quan-trọng-khác)
-
 ## Vì sao văn AI dễ nhận ra
 
 Mô hình ngôn ngữ chọn từ tiếp theo theo xác suất, nên khi không được hướng dẫn kỹ, nó nghiêng về cách nói phổ biến nhất, an toàn nhất. Kết quả là thứ văn trôi chảy, đúng ngữ pháp, cân đối và chung chung: câu nào cũng đặt được vào hàng nghìn bài khác.

@@ -21,21 +21,6 @@ series_order: 1
 
 > Series 2 bài về việc dựng một website tài liệu kỹ thuật cho doanh nghiệp: danh mục bên trái, nội dung ở giữa, thông tin phụ bên phải, viết bằng Markdown, chạy được trong mạng nội bộ lẫn trên Internet có user/password. Bài này là phần tổng quan: yêu cầu, technical stack, các công cụ mã nguồn mở và tám cách triển khai xếp từ dễ đến khó, ưu tiên giữ kín source. [Bài 2](/2026/11/15/website-tai-lieu-ky-thuat-doanh-nghiep-2-docusaurus-aapanel/) chọn một cách và làm từng bước trên aaPanel. Phiên bản và giới hạn gói miễn phí được tra cứu vào tháng 11/2026, hãy kiểm tra lại trước khi quyết định.
 
-- [Các bài trong series](#các-bài-trong-series)
-- [Bài toán và các giả định](#bài-toán-và-các-giả-định)
-- [Bố cục ba cột](#bố-cục-ba-cột)
-- [Hai trường phái: web tĩnh và wiki động](#hai-trường-phái-web-tĩnh-và-wiki-động)
-- [Technical stack theo từng lớp](#technical-stack-theo-từng-lớp)
-- [Các bộ sinh web tĩnh cho tài liệu](#các-bộ-sinh-web-tĩnh-cho-tài-liệu)
-- [Các wiki động để đối chiếu](#các-wiki-động-để-đối-chiếu)
-- [Hỗ trợ các loại nội dung](#hỗ-trợ-các-loại-nội-dung)
-- [Triển khai nội bộ công ty](#triển-khai-nội-bộ-công-ty)
-- [Tám cách triển khai online có đăng nhập](#tám-cách-triển-khai-online-có-đăng-nhập)
-- [Bảng so sánh nhanh](#bảng-so-sánh-nhanh)
-- [Cách được chọn và lý do](#cách-được-chọn-và-lý-do)
-- [Lưu ý quan trọng](#lưu-ý-quan-trọng)
-- [Nguồn tham khảo](#nguồn-tham-khảo)
-
 ## Các bài trong series
 
 1. **Tổng quan, technical stack và các cách triển khai** (bài này)

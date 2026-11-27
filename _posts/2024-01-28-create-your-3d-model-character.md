@@ -11,13 +11,6 @@ tags:
 - Vroid
 - character
 ---
-# Mục lục
-
-- [Mục lục](#mục-lục)
-- [Giới thiệu](#giới-thiệu)
-- [A](#a)
-- [Tổng kết](#tổng-kết)
-
 
 # Giới thiệu
 

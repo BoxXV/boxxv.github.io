@@ -11,16 +11,6 @@ tags:
 modified: 2019-05-13
 ---
 
-# Mục lục
-
-- [Mục lục](#mục-lục)
-- [Để lại ghi chú trong mã của bạn](#để-lại-ghi-chú-trong-mã-của-bạn)
-- [File header](#file-header)
-- [TODO comments](#todo-comments)
-- [Warning of Consequence](#warning-of-consequence)
-- [Explanation of Intent](#explanation-of-intent)
-- [Legal Comments](#legal-comments)
-
 # Để lại ghi chú trong mã của bạn
 
 Khi viết mã, có một phương pháp hay khác mà bạn nên làm theo là thêm ghi chú để mô tả chức năng của mã. Ghi chú có thể giúp người đọc hiểu mã dễ dàng hơn. Hai dấu gạch chéo lên (`//`) cho biết phần văn bản còn lại trên dòng là một ghi chú. Vì vậy, phần văn bản không bị hiểu nhầm là mã. Thường thì bạn nên thêm dấu cách sau hai dấu gạch chéo lên.

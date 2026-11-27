@@ -10,26 +10,6 @@ tags:
 - Multi-tool
 ---
 
-- [1. Giới thiệu về Flipper Zero​](#1-giới-thiệu-về-flipper-zero)
-- [2. Tính năng của Flipper Zero​](#2-tính-năng-của-flipper-zero)
-  - [2.1. Tính năng phần cứng​](#21-tính-năng-phần-cứng)
-  - [2.2. Tính năng phần mềm​](#22-tính-năng-phần-mềm)
-- [3. Hướng dẫn sử dụng Flipper Zero​](#3-hướng-dẫn-sử-dụng-flipper-zero)
-  - [3.1. Cài đặt môi trường phát triển​](#31-cài-đặt-môi-trường-phát-triển)
-  - [3.2. Lập trình với Flipper Zero​](#32-lập-trình-với-flipper-zero)
-  - [3.3. Sử dụng tính năng của Flipper Zero​](#33-sử-dụng-tính-năng-của-flipper-zero)
-- [4. Các kịch bản mình đã thử được​](#4-các-kịch-bản-mình-đã-thử-được)
-  - [SpamBluetooth​](#spambluetooth)
-  - [NFC và RFID​](#nfc-và-rfid)
-  - [SUBGHZ](#subghz)
-  - [Bad KB​](#bad-kb)
-  - [Hồng ngoại​](#hồng-ngoại)
-  - [WIFI Hacking​](#wifi-hacking)
-  - [Các tính năng khác​](#các-tính-năng-khác)
-- [Tổng kết](#tổng-kết)
-
-
-
 Trong những ngày vừa qua sau khi được người bạn cho mượn chiếc Flipper Zero để sử dụng mình thấy khá hay và thú vị muốn chia sẻ nhanh cho mọi người.
 
 - Silicone Case for Flipper Zero `$15.00`

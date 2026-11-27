@@ -19,15 +19,6 @@ series_order: 4
 
 > Bài 4 của series. Mô hình ngôn ngữ nhỏ (Small Language Model, SLM) là các mô hình từ vài trăm triệu đến khoảng 10 tỷ tham số, chạy được trên laptop hoặc điện thoại. Bài này có hai hướng dẫn: fine-tune một SLM mở cho một việc cụ thể bằng tiếng Việt, và tự huấn luyện một mô hình GPT bé từ con số 0 để hiểu bản chất. Kiến thức nền nằm ở [bài 1](/2026/11/15/tu-huan-luyen-ai-nho-1-tong-quan/). Code là khung cốt lõi, chưa chạy kiểm chứng trên GPU thật.
 
-- [Khi nào nên fine-tune một SLM](#khi-nào-nên-fine-tune-một-slm)
-- [Technical stack](#technical-stack)
-- [Dữ liệu đầu vào](#dữ-liệu-đầu-vào)
-- [Các cách làm xếp từ dễ đến khó](#các-cách-làm-xếp-từ-dễ-đến-khó)
-- [Từng bước fine-tune Gemma 4 bằng QLoRA](#từng-bước-fine-tune-gemma-4-bằng-qlora)
-- [Từng bước huấn luyện một GPT nhỏ từ đầu](#từng-bước-huấn-luyện-một-gpt-nhỏ-từ-đầu)
-- [Lưu ý quan trọng](#lưu-ý-quan-trọng)
-- [Nguồn tham khảo](#nguồn-tham-khảo)
-
 ## Khi nào nên fine-tune một SLM
 
 Fine-tune dạy mô hình **cách làm** (định dạng, giọng văn, quy tắc phân loại, cách gọi công cụ). Nó không phải cách tốt để nạp **kiến thức thay đổi thường xuyên**, việc đó hợp với tra cứu tài liệu (RAG).

@@ -17,12 +17,6 @@ series_order: 2
 
 > Bài thứ hai trong series. [Bài 1](/2026/11/14/viet-tot-hon-1-ky-nang-sach-va-truong-lop/) nói về nền móng chung. Bài này đi vào bốn kiểu viết mà người mới hay muốn thử: kể một câu chuyện, đưa một thông tin, viết truyện ngắn và viết kịch bản phim.
 
-- [Kể chuyện tốt hơn](#kể-chuyện-tốt-hơn)
-- [Đưa thông tin tốt hơn](#đưa-thông-tin-tốt-hơn)
-- [Viết truyện ngắn tốt hơn](#viết-truyện-ngắn-tốt-hơn)
-- [Viết kịch bản phim tốt hơn](#viết-kịch-bản-phim-tốt-hơn)
-- [So sánh nhanh bốn kiểu viết](#so-sánh-nhanh-bốn-kiểu-viết)
-
 ## Kể chuyện tốt hơn
 
 Kể chuyện ở đây hiểu rộng: kể trong bài phát biểu, bài đăng mạng xã hội, video, buổi phỏng vấn xin việc. Một câu chuyện khác một chuỗi sự kiện ở chỗ có người muốn một thứ gì đó và gặp cản trở.

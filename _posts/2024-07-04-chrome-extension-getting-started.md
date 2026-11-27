@@ -10,21 +10,6 @@ tags:
 - lập trình
 ---
 
-## Mục lục
-
-- [Mục lục](#mục-lục)
-- [Giới thiệu](#giới-thiệu)
-- [Tâm sự cùng AI](#tâm-sự-cùng-ai)
-- [Cách hoạt động](#cách-hoạt-động)
-  - [Manifest file](#manifest-file)
-  - [Content script](#content-script)
-  - [Popup page](#popup-page)
-  - [Background page](#background-page)
-  - [Options](#options)
-- [Giao tiếp gữa các thành phần](#giao-tiếp-gữa-các-thành-phần)
-- [Publish một extension lên chrome store](#publish-một-extension-lên-chrome-store)
-- [Kết luận](#kết-luận)
-
 ## Giới thiệu
 
 Xin chào tất cả các bạn. Chắc hẳn các bạn không còn xa lạ gì với trình duyệt web Chrome nữa. Một điều mình rất thích chrome là hỗ trợ rất nhiều extension (Tiện ích mở rộng) như Google translate, Docs, Sheet, AdBlock, ... .Các tiện ích này rất hữu ích cho chúng ta đúng? Nhưng bạn có biết cách để tạo ra extension như thế nào? Trong bài viết này mình sẽ hướng dẫn các bạn làm một extension đơn giản và tương tác giữa extension với website.

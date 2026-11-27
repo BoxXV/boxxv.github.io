@@ -9,14 +9,6 @@ tags:
 - lập trình
 ---
 
-- [Host Postgres miễn phí không yêu cầu credit card](#host-postgres-miễn-phí-không-yêu-cầu-credit-card)
-- [Chạy background process với ASP.NET triển khai trên IIS?](#chạy-background-process-với-aspnet-triển-khai-trên-iis)
-- [Best tool to record screen free](#best-tool-to-record-screen-free)
-- [Website chia sẻ doanh thu khi tải video lên](#website-chia-sẻ-doanh-thu-khi-tải-video-lên)
-- [Phần mềm chỉnh sửa video miễn phí tốt nhất trên PC](#phần-mềm-chỉnh-sửa-video-miễn-phí-tốt-nhất-trên-pc)
-- [Buy Me a Coffee hay Patreon hay dịch vụ nào tốt nhất?](#buy-me-a-coffee-hay-patreon-hay-dịch-vụ-nào-tốt-nhất)
-
-
 ![Talk with AI](https://boxxv.github.io/img/2024/talk-ai-generation-robot-talking-human-ai-robot_741910-34039.jpg "Talk with AI")
 
 ## Host Postgres miễn phí không yêu cầu credit card

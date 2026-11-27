@@ -16,20 +16,6 @@ tags:
 - Navigation
 ---
 
-# Mục lục
-
-- [Mục lục](#mục-lục)
-- [Giới thiệu](#giới-thiệu)
-  - [Model View View Model - MVVM](#model-view-view-model---mvvm)
-  - [Tách biệt các mối lo ngại](#tách-biệt-các-mối-lo-ngại)
-  - [Một nguồn dữ liệu đáng tin cậy duy nhất](#một-nguồn-dữ-liệu-đáng-tin-cậy-duy-nhất)
-  - [Luồng dữ liệu một chiều](#luồng-dữ-liệu-một-chiều)
-- [Cấu trúc ứng dụng được đề xuất](#cấu-trúc-ứng-dụng-được-đề-xuất)
-- [Sử dụng Hilt trong Ứng dụng Android](#sử-dụng-hilt-trong-ứng-dụng-android)
-  - [Chèn phần phụ thuộc](#chèn-phần-phụ-thuộc)
-  - [Triển khai Hilt trong Retrofit](#triển-khai-hilt-trong-retrofit)
-- [Tổng kết](#tổng-kết)
-
 ![Architecture](https://boxxv.github.io/img/2023/001.png "Architecture")
 
 # Giới thiệu

@@ -25,13 +25,6 @@ Trong thời đại AI, sáu dạng chênh lệch trong infographic — thông t
 
 > Trước thời đại AI, lợi thế thường thuộc về người biết nhiều hơn, có nhiều nguồn lực hơn hoặc làm việc giỏi hơn. Trong thời đại AI, lợi thế ngày càng thuộc về người biết sử dụng AI tốt hơn, biết lựa chọn đúng vấn đề và biến ý tưởng thành kết quả thực tế nhanh hơn.
 
-- [Câu hỏi](#câu-hỏi)
-- [1. Sáu dạng chênh lệch trong thời đại AI](#1-sáu-dạng-chênh-lệch-trong-thời-đại-ai)
-- [2. Một dạng chênh lệch mới: Năng lực điều phối AI](#2-một-dạng-chênh-lệch-mới-đang-nổi-lên-năng-lực-điều-phối-ai)
-- [3. Một dạng chênh lệch khác: Phân phối và niềm tin](#3-một-dạng-chênh-lệch-khác-phân-phối-và-niềm-tin)
-- [4. Nếu muốn kiếm tiền trong thời đại AI, nên tập trung vào đâu?](#4-nếu-muốn-kiếm-tiền-trong-thời-đại-ai-nên-tập-trung-vào-đâu)
-- [5. Kết luận](#5-kết-luận)
-
 ## 1. Sáu dạng chênh lệch trong thời đại AI
 
 ### 1.1. Chênh lệch thông tin — Vẫn đúng, nhưng đang giảm dần

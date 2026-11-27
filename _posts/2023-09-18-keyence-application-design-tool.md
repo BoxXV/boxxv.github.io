@@ -16,22 +16,6 @@ tags:
 - BT-1000 Series
 ---
 
-# Mục lục
-
-- [Mục lục](#mục-lục)
-- [Giới thiệu chung](#giới-thiệu-chung)
-- [Các đặc điểm nổi trội](#các-đặc-điểm-nổi-trội)
-	- [Lấy nét tự động tốc độ cao để cải thiện hiệu quả với nhiều thao tác đọc](#lấy-nét-tự-động-tốc-độ-cao-để-cải-thiện-hiệu-quả-với-nhiều-thao-tác-đọc)
-	- [Giải mã](#giải-mã)
-	- [Đọc ngay lập tức văn bản và ngày không có mã vạch](#đọc-ngay-lập-tức-văn-bản-và-ngày-không-có-mã-vạch)
-	- [Chống chịu tác động mạnh và hư hỏng khi sử dụng hằng ngày](#chống-chịu-tác-động-mạnh-và-hư-hỏng-khi-sử-dụng-hằng-ngày)
-- [BT Application Design Tool](#bt-application-design-tool)
-	- [Phần mềm đi kèm với BT-H1A/BT-SH1A](#phần-mềm-đi-kèm-với-bt-h1abt-sh1a)
-		- [BT Application Design Tool](#bt-application-design-tool-1)
-		- [Communication software](#communication-software)
-		- [USB driver](#usb-driver)
-- [Tổng kết](#tổng-kết)
-
 Công cụ thiết kế ứng dụng BT (BT Application Design Tool) được phát triển bởi Tập đoàn KEYENCE. Phiên bản phổ biến nhất của sản phẩm này đối với người dùng của chúng tôi là 2.3. Tên của tệp thực thi chương trình là BTApplicationDesignTool.exe.
 
 ![BT Application Design Tool](https://boxxv.github.io/img/2023/lp_btw_spec_hdg_01_1617068.webp "BT Application Design Tool")

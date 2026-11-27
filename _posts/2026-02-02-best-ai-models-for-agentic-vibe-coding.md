@@ -14,16 +14,6 @@ tags:
 
 Nhiều người dùng, gồm cả lập trình viên nhiều năm kinh nghiệm, bắt đầu sử dụng AI trong lập trình (Vibe Coding) dù chưa mạo hiểm tin tưởng hoàn toàn.
 
-
-- [Kimi K2.5 (239 GB) - January 2026](#kimi-k25-239-gb---january-2026)
-- [Grok Code Fast 1 - August 2025](#grok-code-fast-1---august-2025)
-- [Qwen3-Coder (149 GB) - July 2025](#qwen3-coder-149-gb---july-2025)
-- [Kimi K2 (246 GB) - July 2025](#kimi-k2-246-gb---july-2025)
-- [DeepSeek-V3.2 (161 GB) - December 2025](#deepseek-v32-161-gb---december-2025)
-- [DeepSeek-V3.1 (170 GB) - August 2025](#deepseek-v31-170-gb---august-2025)
-- [DeepSeek-V3 (186 GB) - December 2024](#deepseek-v3-186-gb---december-2024)
-- [Tóm lại](#tóm-lại)
-
 ---
 
 <!-- ## Release Notes -->

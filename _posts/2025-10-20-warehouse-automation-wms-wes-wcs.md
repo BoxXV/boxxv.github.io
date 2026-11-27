@@ -12,11 +12,6 @@ tags:
 - WCS
 ---
 
-- [WMS là gì?](#wms-là-gì)
-- [WCS là gì?](#wcs-là-gì)
-- [WES là gì?](#wes-là-gì)
-- [Lựa chọn phần mềm phù hợp cho hoạt động của bạn](#lựa-chọn-phần-mềm-phù-hợp-cho-hoạt-động-của-bạn)
-
 Ngành công nghiệp phần mềm kho bãi đã có những bước tiến dài trong 50 năm qua. Năm 1967, IBM đã phát hành [System/3](https://en.wikipedia.org/wiki/IBM_System/3), phần mềm đầu tiên được thiết kế để quản lý các giao dịch và hàng tồn kho phức tạp cho các công ty hàng không vũ trụ. Phát minh này đã dẫn đến các công nghệ đột phá khác, chẳng hạn như mã vạch UPC, hệ thống cross-docking và hệ thống Hoạch định Nguồn lực Doanh nghiệp (ERP).
 
 Ngày nay, `Hệ thống quản lý kho` (WMS) , `Hệ thống kiểm soát kho` (WCS) và `Hệ thống thực thi kho` (WES) được sử dụng rộng rãi trong chuỗi cung ứng trên toàn cầu. Tuy nhiên, vẫn còn nhiều tranh cãi về việc lựa chọn phần mềm nào trong ba phần mềm này là tốt nhất. Dưới đây là phân tích chi tiết về từng phần mềm.

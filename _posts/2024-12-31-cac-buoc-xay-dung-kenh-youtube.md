@@ -13,18 +13,6 @@ tags:
 - Facbook
 ---
 
-- [I. Các bước để xây dựng kênh Youtube](#i-các-bước-để-xây-dựng-kênh-youtube)
-  - [Bước 1: Lên Kế Hoạch](#bước-1-lên-kế-hoạch)
-  - [Bước 2: Tạo Kênh YouTube](#bước-2-tạo-kênh-youtube)
-  - [Bước 3: Chuẩn Bị Thiết Bị và Phần Mềm](#bước-3-chuẩn-bị-thiết-bị-và-phần-mềm)
-  - [Bước 4: Sản Xuất Nội Dung](#bước-4-sản-xuất-nội-dung)
-  - [Bước 5: Tối Ưu Hóa SEO](#bước-5-tối-ưu-hóa-seo)
-  - [Bước 6: Đăng Tải và Quảng Bá](#bước-6-đăng-tải-và-quảng-bá)
-  - [Bước 7: Phân Tích và Cải Thiện](#bước-7-phân-tích-và-cải-thiện)
-  - [Bước 8: Kiếm Tiền (Monetize)](#bước-8-kiếm-tiền-monetize)
-- [II. Các bước để xây dựng kênh Tiktok](#ii-các-bước-để-xây-dựng-kênh-tiktok)
-- [III. Các bước để xây dựng kênh Facebook Watch, Vimeo, Dailymotion, Twitch](#iii-các-bước-để-xây-dựng-kênh-facebook-watch-vimeo-dailymotion-twitch)
-
 # I. Các bước để xây dựng kênh Youtube
 
 Xây dựng kênh YouTube là một trong những cách xây dựng thương hiệu và tạo nguồn doanh thu ổn định cho cá nhân hoặc doanh nghiệp.

@@ -37,41 +37,6 @@ tags:
 - Scratch
 ---
 
-# Mục lục
-
-- [Mục lục](#mục-lục)
-  - [Serverless](#serverless)
-    - [Ưu điểm của serverless](#ưu-điểm-của-serverless)
-    - [Nhược điểm của serverless](#nhược-điểm-của-serverless)
-    - [Khi nào nên sử dụng serverless](#khi-nào-nên-sử-dụng-serverless)
-  - [1. Rust](#1-rust)
-    - [Ưu điểm của Rust:](#ưu-điểm-của-rust)
-    - [Nhược điểm của Rust:](#nhược-điểm-của-rust)
-    - [Giải pháp:](#giải-pháp)
-    - [Công cụ phổ biến:](#công-cụ-phổ-biến)
-  - [2. Go](#2-go)
-    - [Ưu điểm của Go](#ưu-điểm-của-go)
-    - [Nhược điểm của Go](#nhược-điểm-của-go)
-    - [Giải pháp](#giải-pháp-1)
-    - [Công cụ phổ biến](#công-cụ-phổ-biến-1)
-  - [3. Kotlin](#3-kotlin)
-    - [Ưu điểm của Kotlin:](#ưu-điểm-của-kotlin)
-    - [Nhược điểm của Kotlin:](#nhược-điểm-của-kotlin)
-    - [Giải pháp:](#giải-pháp-2)
-    - [Công cụ phổ biến:](#công-cụ-phổ-biến-2)
-  - [4. Scala](#4-scala)
-    - [Ưu điểm của Scala:](#ưu-điểm-của-scala)
-    - [Nhược điểm của Scala:](#nhược-điểm-của-scala)
-    - [Giải pháp:](#giải-pháp-3)
-    - [Công cụ phổ biến](#công-cụ-phổ-biến-3)
-  - [5. F#](#5-f)
-    - [Ưu điểm của F#:](#ưu-điểm-của-f)
-    - [Nhược điểm của F#:](#nhược-điểm-của-f)
-    - [Giải pháp:](#giải-pháp-4)
-    - [Công cụ phổ biến:](#công-cụ-phổ-biến-4)
-- [Tổng kết](#tổng-kết)
-
-
 ![Serverless Architecture](https://boxxv.github.io/img/2023/9a0fb8a5-8c9f-4d03-9114-ed7658f2e4f9.webp "Serverless Architecture")
 
 Serverless là môi trường, nền tảng thực thi ứng dụng và dịch vụ mà không phải quan tâm đến máy chủ. Ứng dụng serverless không cần phải  quan tâm việc phân bổ, quản lý tài nguyên của hệ điều hành, và bỏ qua các vấn đề về nâng cấp và bảo mật. Với khái niệm là chỉ cần tập trung phát triển sản phẩm, việc còn lại về vận hành sẽ để nền tảng này đảm nhiệm.

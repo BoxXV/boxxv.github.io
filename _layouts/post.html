@@ -24,7 +24,10 @@ layout: default
 
 <!-- Post Content -->
 {% comment %}Mục lục: bật khi bài đủ số heading (đếm lúc build để layout không bị nhảy), tắt từng bài bằng toc: false{% endcomment %}
-{% if site.toc.levels %}{% assign toc_levels = site.toc.levels %}{% else %}{% assign toc_levels = "h2,h3" | split: "," %}{% endif %}
+{% if site.toc.levels %}{% assign toc_levels_str = site.toc.levels | join: "," %}{% else %}{% assign toc_levels_str = "h2" %}{% endif %}
+{% comment %}Mặc định chỉ H2; bài nào cần thêm H3 thì khai báo toc_h3: true trong front matter{% endcomment %}
+{% if page.toc_h3 %}{% unless toc_levels_str contains "h3" %}{% assign toc_levels_str = toc_levels_str | append: ",h3" %}{% endunless %}{% endif %}
+{% assign toc_levels = toc_levels_str | split: "," %}
 {% assign toc_count = 0 %}
 {% for toc_level in toc_levels %}{% assign toc_marker = "<" | append: toc_level %}{% assign toc_n = content | split: toc_marker | size | minus: 1 | at_least: 0 %}{% assign toc_count = toc_count | plus: toc_n %}{% endfor %}
 {% assign toc_min = site.toc.min_headings | default: 3 %}
@@ -34,7 +37,7 @@ layout: default
 		<div class="row">
 			{% if show_toc %}
 			<aside class="col-lg-2 hidden-xs hidden-sm hidden-md toc-sidebar">
-				{% include toc.html %}
+				{% include toc.html levels=toc_levels_str %}
 			</aside>
 			{% endif %}
 			<div class="{% if show_toc and page.series %}col-lg-7 col-md-8{% elsif show_toc %}col-lg-8 col-md-10 col-md-offset-1 col-lg-offset-0{% elsif page.series %}col-lg-8 col-lg-offset-1 col-md-8{% else %}col-lg-8 col-lg-offset-2 col-md-10 col-md-offset-1{% endif %}">

@@ -13,35 +13,6 @@ tags:
 - Documentation
 ---
 
-- [Tổng quan](#tổng-quan)
-- [Các lựa chọn phổ biến hiện nay](#các-lựa-chọn-phổ-biến-hiện-nay)
-  - [Mermaid](#mermaid)
-  - [PlantUML](#plantuml)
-  - [D2](#d2)
-  - [Structurizr DSL](#structurizr-dsl)
-  - [Graphviz (DOT)](#graphviz-dot)
-  - [So sánh nhanh](#so-sánh-nhanh)
-  - [Nên chọn công cụ nào?](#nên-chọn-công-cụ-nào)
-- [Quick Reference / Tham chiếu nhanh](#quick-reference--tham-chiếu-nhanh)
-  - [Cách dùng cơ bản](#cách-dùng-cơ-bản)
-  - [Flowchart cheat sheet](#flowchart-cheat-sheet)
-  - [Chú thích, theme và style](#chú-thích-theme-và-style)
-- [12 loại diagram thường dùng](#12-loại-diagram-thường-dùng)
-  - [1. Flowchart – Lưu đồ](#1-flowchart--lưu-đồ)
-  - [2. Sequence Diagram – Biểu đồ tuần tự](#2-sequence-diagram--biểu-đồ-tuần-tự)
-  - [3. Class Diagram – Biểu đồ lớp](#3-class-diagram--biểu-đồ-lớp)
-  - [4. State Diagram – Biểu đồ trạng thái](#4-state-diagram--biểu-đồ-trạng-thái)
-  - [5. ER Diagram – Biểu đồ thực thể quan hệ](#5-er-diagram--biểu-đồ-thực-thể-quan-hệ)
-  - [6. Gantt – Kế hoạch dự án](#6-gantt--kế-hoạch-dự-án)
-  - [7. Pie Chart – Biểu đồ tròn](#7-pie-chart--biểu-đồ-tròn)
-  - [8. Mindmap – Sơ đồ tư duy](#8-mindmap--sơ-đồ-tư-duy)
-  - [9. Timeline – Dòng thời gian](#9-timeline--dòng-thời-gian)
-  - [10. Git Graph – Biểu đồ nhánh Git](#10-git-graph--biểu-đồ-nhánh-git)
-  - [11. User Journey – Hành trình người dùng](#11-user-journey--hành-trình-người-dùng)
-  - [12. XY Chart – Biểu đồ cột và đường](#12-xy-chart--biểu-đồ-cột-và-đường)
-- [Kết luận](#kết-luận)
-- [Resources / Tài nguyên](#resources--tài-nguyên)
-
 # Tổng quan
 
 Khi viết tài liệu kỹ thuật, ta thường cần hình minh họa: lưu đồ, sơ đồ tuần tự, sơ đồ CSDL, kế hoạch dự án... Cách truyền thống là vẽ bằng draw.io, Visio hay PowerPoint rồi xuất ra ảnh. Cách này có vài điểm yếu:

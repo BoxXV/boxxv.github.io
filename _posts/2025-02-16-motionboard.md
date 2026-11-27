@@ -10,34 +10,6 @@ tags:
 - visualization
 ---
 
-- [Giới thiệu MotionBoard](#giới-thiệu-motionboard)
-- [Thư viện mẫu](#thư-viện-mẫu)
-  - [1. Monthly Manufacturing Report](#1-monthly-manufacturing-report)
-  - [2. Equipment operation dashboard](#2-equipment-operation-dashboard)
-  - [3. Financial Sales](#3-financial-sales)
-  - [4. Post-calc script](#4-post-calc-script)
-  - [5. Layered Chart](#5-layered-chart)
-  - [6. Ranking](#6-ranking)
-  - [7. ABC Analysis](#7-abc-analysis)
-  - [8. Stacked combo](#8-stacked-combo)
-  - [9. Line column combo](#9-line-column-combo)
-  - [10. Probability distribution analysis](#10-probability-distribution-analysis)
-  - [11. Gantt chart](#11-gantt-chart)
-  - [12. Segment analysis of purchasing users by area/product](#12-segment-analysis-of-purchasing-users-by-areaproduct)
-  - [13. Sample Set\_en](#13-sample-set_en)
-  - [14. Manual Sample Set\_en](#14-manual-sample-set_en)
-  - [15. Carbon footprint](#15-carbon-footprint)
-  - [16. Network map (circle)](#16-network-map-circle)
-  - [17. 3D contour map](#17-3d-contour-map)
-  - [18. Alert](#18-alert)
-  - [19. Button Design (Pastel colors)](#19-button-design-pastel-colors)
-  - [20. Print button](#20-print-button)
-- [Hướng dẫn sử dụng MotionBoard](#hướng-dẫn-sử-dụng-motionboard)
-- [Cơ hội việc làm](#cơ-hội-việc-làm)
-  - [NHÂN VIÊN TIẾNG NHẬT PHÒNG IT CÔNG TY NHẬT TẠI KCN THĂNG LONG 2 - HƯNG YÊN ( 1000$)](#nhân-viên-tiếng-nhật-phòng-it-công-ty-nhật-tại-kcn-thăng-long-2---hưng-yên--1000)
-- [Kết luận](#kết-luận)
-
-
 # Giới thiệu MotionBoard
 
 `MotionBoard` là BI dashboard có thể biến nhiều dữ liệu khác nhau thành thông tin có giá trị và cho phép bạn nắm bắt tình hình theo thời gian thực bằng thao tác có tính trực quan hóa. Do có khả năng kết nối với nhiều loại dữ liệu nên giải pháp trên có thể xử lý dữ liệu theo thời gian thực và hỗ trợ đưa ra các quyết định nhanh chóng.

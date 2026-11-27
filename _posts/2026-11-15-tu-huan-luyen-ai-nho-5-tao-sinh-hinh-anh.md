@@ -19,14 +19,6 @@ series_order: 5
 
 > Bài 5 của series. Với tạo sinh hình ảnh, "tự huấn luyện" trong thực tế gần như luôn là huấn luyện LoRA: dạy một mô hình có sẵn vẽ đúng một nhân vật, một sản phẩm hoặc một phong cách từ vài chục tấm ảnh. Bài này hướng dẫn cách đó, và thêm phần tự huấn luyện một mô hình khuếch tán bé từ đầu để hiểu cơ chế. Kiến thức nền nằm ở [bài 1](/2026/11/15/tu-huan-luyen-ai-nho-1-tong-quan/). Code và cấu hình là khung cốt lõi, chưa chạy kiểm chứng trên GPU thật.
 
-- [Technical stack](#technical-stack)
-- [Dữ liệu đầu vào](#dữ-liệu-đầu-vào)
-- [Các cách làm xếp từ dễ đến khó](#các-cách-làm-xếp-từ-dễ-đến-khó)
-- [Từng bước huấn luyện LoRA cho FLUX.2 klein 4B](#từng-bước-huấn-luyện-lora-cho-flux2-klein-4b)
-- [Từng bước huấn luyện mô hình khuếch tán từ đầu](#từng-bước-huấn-luyện-mô-hình-khuếch-tán-từ-đầu)
-- [Lưu ý quan trọng](#lưu-ý-quan-trọng)
-- [Nguồn tham khảo](#nguồn-tham-khảo)
-
 ## Technical stack
 
 | Nhóm | Thành phần | Ghi chú |

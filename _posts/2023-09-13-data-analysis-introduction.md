@@ -19,22 +19,6 @@ tags:
 - Nhà Khoa học Dữ liệu
 ---
 
-# Mục lục
-
-- [Mục lục](#mục-lục)
-- [Kiến thức về Data, Database](#kiến-thức-về-data-database)
-- [SQL](#sql)
-- [Kiến thức business](#kiến-thức-business)
-- [Statistic](#statistic)
-- [TOOL visualize dữ liệu](#tool-visualize-dữ-liệu)
-- [Python](#python)
-- [ALL ABOUT DATA](#all-about-data)
-- [ALL ABOUT ANALYTICS](#all-about-analytics)
-- [DATA \& ANALYTICS IN EXCEL](#data--analytics-in-excel)
-- [POWER BI \& TABLEAU](#power-bi--tableau)
-- [CODING](#coding)
-- [Tổng kết](#tổng-kết)
-
 Chào mọi người, dạo gần đây mình có thời gian nên tìm hiểu bài bản vể việc học DA từ đầu nên bắt đầu như thế nào, Vì vậy hôm nay mình cũng viết bài chia sẻ những gì mình đã tìm hiểu trong thời gian vừa qua.
 
 Để trở thành một nhà phân tích dữ liệu thì chúng ta cần học và có những kỹ năng sau:

@@ -19,17 +19,6 @@ series_order: 2
 
 > Bài 2 của series. Hai chiều của giọng nói: chữ thành tiếng (TTS, kèm nhân bản giọng) và tiếng thành chữ (ASR). Mỗi chiều có một bảng các cách làm từ dễ đến khó, rồi hai hướng dẫn từng bước: fine-tune và huấn luyện từ đầu. Kiến thức nền về LoRA và VRAM nằm ở [bài 1](/2026/11/15/tu-huan-luyen-ai-nho-1-tong-quan/). Code là khung cốt lõi, chưa chạy kiểm chứng trên GPU thật.
 
-- [Technical stack](#technical-stack)
-- [Dữ liệu đầu vào](#dữ-liệu-đầu-vào)
-- [Các cách làm TTS và nhân bản giọng](#các-cách-làm-tts-và-nhân-bản-giọng)
-- [Từng bước fine-tune F5-TTS theo giọng riêng](#từng-bước-fine-tune-f5-tts-theo-giọng-riêng)
-- [Từng bước huấn luyện Piper từ đầu](#từng-bước-huấn-luyện-piper-từ-đầu)
-- [Các cách làm ASR](#các-cách-làm-asr)
-- [Từng bước fine-tune Whisper bằng LoRA](#từng-bước-fine-tune-whisper-bằng-lora)
-- [Từng bước huấn luyện ASR từ đầu với Conformer-CTC](#từng-bước-huấn-luyện-asr-từ-đầu-với-conformer-ctc)
-- [Lưu ý quan trọng](#lưu-ý-quan-trọng)
-- [Nguồn tham khảo](#nguồn-tham-khảo)
-
 ## Technical stack
 
 | Nhóm | Thành phần | Ghi chú |

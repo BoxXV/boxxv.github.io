@@ -7,42 +7,6 @@ image: "img/2024/router-2048px-7062-2x1-1.webp"
 tags:
 - Reverse Engineering
 ---
-# Mục lục
-
-- [Mục lục](#mục-lục)
-- [Giới thiệu](#giới-thiệu)
-- [1. Cách lắp đặt Router wifi phụ cùng lớp mạng với Router wifi gốc](#1-cách-lắp-đặt-router-wifi-phụ-cùng-lớp-mạng-với-router-wifi-gốc)
-	- [Bước 1: Đặt một địa chỉ IP cho Router wifi phụ](#bước-1-đặt-một-địa-chỉ-ip-cho-router-wifi-phụ)
-	- [Bước 2: Lựa chọn chế độ hoạt động cho Router wifi phụ](#bước-2-lựa-chọn-chế-độ-hoạt-động-cho-router-wifi-phụ)
-	- [Bước 3: Cài đặt thông tin chi tiết](#bước-3-cài-đặt-thông-tin-chi-tiết)
-	- [Bước 4: Kết nối 2 Router với nhau](#bước-4-kết-nối-2-router-với-nhau)
-- [2. Cách lắp đặt Router wifi phụ khác lớp mạng với Router wifi chính](#2-cách-lắp-đặt-router-wifi-phụ-khác-lớp-mạng-với-router-wifi-chính)
-	- [Bước 1: Cài đặt thông tin của Router phụ](#bước-1-cài-đặt-thông-tin-của-router-phụ)
-	- [Bước 2: Kết nối hai Router wifi với nhau](#bước-2-kết-nối-hai-router-wifi-với-nhau)
-- [3. Cách lắp đặt 2 Router wifi không dây](#3-cách-lắp-đặt-2-router-wifi-không-dây)
-	- [Bước 1: Thiết lập mạng wifi cho Router wifi chính](#bước-1-thiết-lập-mạng-wifi-cho-router-wifi-chính)
-	- [Bước 2: Thiết lập IP cố định cho Router phụ](#bước-2-thiết-lập-ip-cố-định-cho-router-phụ)
-	- [Bước 3: Thiết lập mạng wifi cho Router phụ](#bước-3-thiết-lập-mạng-wifi-cho-router-phụ)
-	- [Bước 4: Kích hoạt tính năng WDS trên Router phụ](#bước-4-kích-hoạt-tính-năng-wds-trên-router-phụ)
-	- [Bước 5: Kết nối hai Router với nhau](#bước-5-kết-nối-hai-router-với-nhau)
-	- [Bước 6: Kích hoạt tính năng WDS trên Router chính](#bước-6-kích-hoạt-tính-năng-wds-trên-router-chính)
-	- [Bước 7: Vô hiệu hóa DHCP Server trên Router phụ](#bước-7-vô-hiệu-hóa-dhcp-server-trên-router-phụ)
-- [Một số khái niệm](#một-số-khái-niệm)
-	- [DHCP](#dhcp)
-	- [Access Point](#access-point)
-		- [Cấu tạo của Access Point](#cấu-tạo-của-access-point)
-			- [Chế độ cầu nối - `Bridge`](#chế-độ-cầu-nối---bridge)
-			- [Chế độ lặp](#chế-độ-lặp)
-	- [Chế độ hoạt động](#chế-độ-hoạt-động)
-		- [1. `Router Wi-Fi` (Router AP Mặc định)](#1-router-wi-fi-router-ap-mặc-định)
-		- [2. `WISP Client` (Router Máy Khách AP)](#2-wisp-client-router-máy-khách-ap)
-		- [3. `Điểm truy cập` (AP Access Point)](#3-điểm-truy-cập-ap-access-point)
-		- [4. `Mở rộng sóng` (Repeater/Range Extender)](#4-mở-rộng-sóng-repeaterrange-extender)
-		- [5. `Cầu nối` (Bridge)](#5-cầu-nối-bridge)
-		- [6. `Máy khách` (Client)](#6-máy-khách-client)
-	- [RJ45](#rj45)
-- [Tổng kết](#tổng-kết)
-
 
 # Giới thiệu
 

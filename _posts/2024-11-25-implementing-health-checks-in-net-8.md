@@ -9,18 +9,6 @@ tags:
 - lập trình
 ---
 
-- [Tại sao cần kiểm tra tình trạng hệ thống trong các ứng dụng ASP.NET?](#tại-sao-cần-kiểm-tra-tình-trạng-hệ-thống-trong-các-ứng-dụng-aspnet)
-  - [Hãy cùng tìm hiểu sâu hơn về ví dụ cơ sở dữ liệu để xem tại sao kiểm tra tình trạng ASP.NET lại quan trọng trên quy mô lớn hơn.](#hãy-cùng-tìm-hiểu-sâu-hơn-về-ví-dụ-cơ-sở-dữ-liệu-để-xem-tại-sao-kiểm-tra-tình-trạng-aspnet-lại-quan-trọng-trên-quy-mô-lớn-hơn)
-- [Làm thế nào để triển khai kiểm tra tình trạng trong .Net 8?](#làm-thế-nào-để-triển-khai-kiểm-tra-tình-trạng-trong-net-8)
-  - [Phần 1: Thiết lập kiểm tra sức khỏe cơ bản](#phần-1-thiết-lập-kiểm-tra-sức-khỏe-cơ-bản)
-  - [Phần 2: Được triển khai với Kiểm tra sức khỏe](#phần-2-được-triển-khai-với-kiểm-tra-sức-khỏe)
-    - [a. Kiểm tra tình trạng cơ sở dữ liệu](#a-kiểm-tra-tình-trạng-cơ-sở-dữ-liệu)
-    - [b. Kiểm tra tình trạng điểm cuối từ xa](#b-kiểm-tra-tình-trạng-điểm-cuối-từ-xa)
-    - [c. Kiểm tra sức khỏe trí nhớ](#c-kiểm-tra-sức-khỏe-trí-nhớ)
-- [Phần kết luận](#phần-kết-luận)
-
-
-
 ![Health Checks](https://boxxv.github.io/img/2024/1_aQnoS8e5B5WGqTNS9rNfNw.webp "Health Checks")
 
 Kiểm tra tình trạng rất quan trọng để theo dõi trạng thái của các ứng dụng và dịch vụ của bạn. Chúng cung cấp một cách nhanh chóng và tự động để xác minh rằng các thành phần và phụ thuộc của ứng dụng đang chạy trơn tru.

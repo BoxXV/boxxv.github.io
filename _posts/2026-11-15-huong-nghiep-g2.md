@@ -17,14 +17,6 @@ series_order: 2
 
 > Bài này ghi lại định hướng cho một trường hợp cụ thể: con gái thứ 2, 10 tuổi, thiên về nghệ thuật và sáng tạo, gia đình chưa quyết định học trong nước hay du học. Đây là phần 2 của series Hướng nghiệp, sau bài G1, cùng bối cảnh AI và robot hình người đang thay đổi thị trường lao động. Không ai dự báo chắc được thị trường việc làm năm 2034, nên bài này chọn hướng "năng lực rộng" thay vì chốt sớm một nghề cụ thể.
 
-- [Bối cảnh: vì sao không nên chốt nghề quá sớm](#bối-cảnh-vì-sao-không-nên-chốt-nghề-quá-sớm)
-- [Nghề đang mất dần hoặc bị thay thế](#nghề-đang-mất-dần-hoặc-bị-thay-thế)
-- [Những gì khó thay thế](#những-gì-khó-thay-thế)
-- [Hướng nghề cho bé thiên về sáng tạo](#hướng-nghề-cho-bé-thiên-về-sáng-tạo)
-- [Lộ trình 8 năm](#lộ-trình-8-năm)
-- [Trong nước hay du học](#trong-nước-hay-du-học)
-- [Tóm tắt cho bố mẹ](#tóm-tắt-cho-bố-mẹ)
-
 ## Bối cảnh: vì sao không nên chốt nghề quá sớm
 
 Khi bé 18 tuổi sẽ là khoảng năm 2034. Đến lúc đó AI và robot hình người sẽ khác xa hiện nay, và nhiều nghề của năm 2034 chưa có tên gọi ở thời điểm này. Vì vậy việc cần làm bây giờ không phải là chọn nghề, mà là nuôi những năng lực bền: gu thẩm mỹ, tư duy, tiếng Anh, khả năng làm việc với con người và khả năng dùng công cụ mới.

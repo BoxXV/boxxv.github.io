@@ -9,38 +9,6 @@ tags:
 - Stable Video Diffusion
 ---
 
-- [Stable Video Diffusion là gì](#stable-video-diffusion-là-gì)
-  - [Nó làm gì](#nó-làm-gì)
-  - [Mô hình và đào tạo](#mô-hình-và-đào-tạo)
-  - [Stable Stable Video Models weights](#stable-stable-video-models-weights)
-  - [Các thông số mô hình](#các-thông-số-mô-hình)
-  - [Hiệu suất của Stable Video Diffusion so với các mô hình video AI khác như thế nào?](#hiệu-suất-của-stable-video-diffusion-so-với-các-mô-hình-video-ai-khác-như-thế-nào)
-  - [Yêu cầu tính toán để chạy Stable Video Diffusion là gì?](#yêu-cầu-tính-toán-để-chạy-stable-video-diffusion-là-gì)
-- [Sử dụng Stable Video Diffusion trên Colab](#sử-dụng-stable-video-diffusion-trên-colab)
-  - [Bước 1: Mở Sổ tay Colab](#bước-1-mở-sổ-tay-colab)
-  - [Bước 2: Xem lại tùy chọn sổ ghi chép](#bước-2-xem-lại-tùy-chọn-sổ-ghi-chép)
-  - [Bước 3: Chạy sổ ghi chép](#bước-3-chạy-sổ-ghi-chép)
-  - [Bước 4: Khởi động GUI](#bước-4-khởi-động-gui)
-  - [Bước 5: Tải lên hình ảnh ban đầu](#bước-5-tải-lên-hình-ảnh-ban-đầu)
-  - [Bước 6: Bắt đầu tạo video](#bước-6-bắt-đầu-tạo-video)
-  - [Tùy chỉnh video của bạn](#tùy-chỉnh-video-của-bạn)
-- [Sử dụng Stable Video Diffusion với ComfyUI](#sử-dụng-stable-video-diffusion-với-comfyui)
-  - [Bước 1: Tải quy trình làm việc chuyển văn bản thành video](#bước-1-tải-quy-trình-làm-việc-chuyển-văn-bản-thành-video)
-  - [Bước 2: Cập nhật ComfyUI](#bước-2-cập-nhật-comfyui)
-  - [Bước 3: Tải xuống mô hình](#bước-3-tải-xuống-mô-hình)
-  - [Bước 4: Chạy quy trình làm việc](#bước-4-chạy-quy-trình-làm-việc)
-- [Cài đặt Stable Video Diffusion trên Windows](#cài-đặt-stable-video-diffusion-trên-windows)
-  - [Bước 1: Sao chép kho lưu trữ](#bước-1-sao-chép-kho-lưu-trữ)
-  - [Bước 2: Tạo môi trường ảo](#bước-2-tạo-môi-trường-ảo)
-  - [Bước 3: Xóa gói triton trong yêu cầu](#bước-3-xóa-gói-triton-trong-yêu-cầu)
-  - [Bước 4: Cài đặt các thư viện cần thiết](#bước-4-cài-đặt-các-thư-viện-cần-thiết)
-  - [Bước 5: Tải xuống mô hình video](#bước-5-tải-xuống-mô-hình-video)
-  - [Bước 6: Chạy GUI](#bước-6-chạy-gui)
-  - [Bước 7: Tạo video](#bước-7-tạo-video)
-  - [Bắt đầu lại GUI](#bắt-đầu-lại-gui)
-- [Tài nguyên](#tài-nguyên)
-
-
 Stable Video Diffusion là mô hình Stable Diffusion đầu tiên được thiết kế để tạo video. Bạn có thể sử dụng nó để tạo hiệu ứng hình ảnh động được tạo ra bởi Stable Diffusion, tạo ra hiệu ứng hình ảnh tuyệt đẹp.
 
 Sau đây là một số video mẫu:

@@ -15,19 +15,6 @@ tags:
 
 > Bài viết tóm lược và diễn giải lại bằng tiếng Việt từ thông báo chính thức của Anthropic: [Introducing Claude Fable 5.2 and Claude Mythos 5.2](https://www.anthropic.com/claude-fable-and-mythos-5-2) (ngày 09/11/2026). Đây không phải bản dịch từng câu; mọi số liệu lấy từ bài gốc, vui lòng đối chiếu bài gốc khi trích dẫn.
 
-- [Tổng quan](#tổng-quan)
-- [Hiệu năng và tốc độ](#hiệu-năng-và-tốc-độ)
-- [Lập trình](#lập-trình)
-- [An ninh mạng](#an-ninh-mạng)
-- [Khoa học và kỹ thuật](#khoa-học-và-kỹ-thuật)
-- [An toàn và alignment](#an-toàn-và-alignment)
-- [Quyền riêng tư dữ liệu](#quyền-riêng-tư-dữ-liệu)
-- [Khả dụng và giá](#khả-dụng-và-giá)
-- [Phần nên giao cho Fable 5.2](#phần-nên-giao-cho-fable-52)
-- [Nên giao việc gì cho Model nào?](#nên-giao-việc-gì-cho-model-nào)
-- [Nhận xét](#nhận-xét)
-- [Tham khảo](#tham-khảo)
-
 # Tổng quan
 
 Anthropic vừa giới thiệu **Claude Fable 5.2** và **Claude Mythos 5.2**, hai mô hình hướng đến những công việc kỹ thuật khó và mở, với cải tiến ở lập trình, suy luận và thị giác (vision).

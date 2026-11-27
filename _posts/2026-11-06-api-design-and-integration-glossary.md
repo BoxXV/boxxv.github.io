@@ -19,19 +19,6 @@ tags:
 - Integration
 ---
 
-- [Mở đầu](#mở-đầu)
-- [Bản đồ thuật ngữ theo kiến trúc](#bản-đồ-thuật-ngữ-theo-kiến-trúc)
-- [1. Thuật ngữ chung (mọi kiến trúc)](#1-thuật-ngữ-chung-mọi-kiến-trúc)
-- [2. Nhóm REST](#2-nhóm-rest)
-- [3. Nhóm SOAP / Web Services (WS-\*)](#3-nhóm-soap--web-services-ws-)
-- [4. Nhóm RPC (XML-RPC, JSON-RPC, gRPC)](#4-nhóm-rpc-xml-rpc-json-rpc-grpc)
-- [5. Nhóm GraphQL](#5-nhóm-graphql)
-- [6. Nhóm Event-driven / Bất đồng bộ](#6-nhóm-event-driven--bất-đồng-bộ)
-- [7. Bảo mật và xác thực](#7-bảo-mật-và-xác-thực)
-- [8. Hạ tầng tích hợp](#8-hạ-tầng-tích-hợp)
-- [Bảng tra nhanh: Ngôn ngữ mô tả API ↔ Kiến trúc](#bảng-tra-nhanh-ngôn-ngữ-mô-tả-api--kiến-trúc)
-- [Tổng kết](#tổng-kết)
-
 # Mở đầu
 
 Khi đọc tài liệu tích hợp với đối tác, ta hay gặp một loạt từ viết tắt: REST, SOAP, WSDL, WADL, XSD, OpenAPI, RAML, gRPC, Protobuf, AsyncAPI, HATEOAS... Nhiều thuật ngữ trông na ná nhau nhưng thuộc về những kiến trúc API hoàn toàn khác nhau. Nhầm lẫn ở đây dễ dẫn đến những câu hỏi kiểu *"API REST này có file WSDL không?"* (câu trả lời thường là không).

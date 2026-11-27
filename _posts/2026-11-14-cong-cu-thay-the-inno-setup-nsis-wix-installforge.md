@@ -16,14 +16,6 @@ tags:
 
 > Bài viết dành cho công ty muốn **thay Inno Setup mà không phải mua Commercial License**: ưu tiên giải pháp miễn phí, mã nguồn mở (hoặc ít nhất miễn phí) và cho phép dùng thương mại. Điều khoản của Inno Setup có thể thay đổi theo phiên bản, nên hãy đọc [trang điều khoản chính thức](https://jrsoftware.org/isorder-terms.php) trước khi quyết định. Điều khoản của các công cụ dưới đây cũng nên được kiểm tra lại trước khi đưa vào quy trình doanh nghiệp.
 
-- [1. NSIS — thay thế Inno Setup tốt nhất](#1-nsis--thay-thế-inno-setup-tốt-nhất)
-- [2. WiX Toolset — tốt nhất nếu công ty cần MSI](#2-wix-toolset--tốt-nhất-nếu-công-ty-cần-msi)
-- [3. InstallForge — dễ sử dụng](#3-installforge--dễ-sử-dụng)
-- [So sánh nhanh](#so-sánh-nhanh)
-- [Nên chọn công cụ nào?](#nên-chọn-công-cụ-nào)
-- [Chuyển từ Inno Setup sang NSIS](#chuyển-từ-inno-setup-sang-nsis)
-- [Project mẫu: C# .NET 8 + NSIS](#project-mẫu-c-net-8--nsis)
-
 ## 1. NSIS — thay thế Inno Setup tốt nhất
 
 NSIS (Nullsoft Scriptable Install System) là lựa chọn mình khuyên dùng nhất nếu bạn đã quen với Inno Setup.
