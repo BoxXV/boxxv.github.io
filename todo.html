@@ -7,7 +7,9 @@ image: "img/contact-bg.jpg"
 ---
 {% comment %}
   Nội dung lấy trực tiếp từ TODO.md (giữ TODO.md là Markdown thuần, không thêm front matter).
-  Quy ước trong TODO.md: "## Pending / Doing / Finished" là cột, "### ..." là một thẻ việc.
+  Quy ước trong TODO.md: "## Plan / Doing / Finished" là cột, "### ..." là một thẻ việc.
+  Màn hình rộng (>= 1200px): trang rộng tối đa; Doing cột trái, Plan ở giữa, Finished cột phải (hai cột bên bám theo khi cuộn).
+  Màn hình hẹp: xếp dọc Doing -> Plan -> Finished.
   Không có JavaScript thì trang vẫn hiển thị nội dung Markdown như bình thường.
 {% endcomment %}
 {% capture todo_md %}{% include_relative TODO.md %}{% endcapture %}
@@ -19,9 +21,20 @@ image: "img/contact-bg.jpg"
 	.todo-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 16px; }
 	.todo-toolbar input { flex: 1 1 220px; padding: 6px 10px; border: 1px solid #ccc; border-radius: 4px; font-size: 15px; }
 	.todo-toolbar button { padding: 6px 10px; border: 1px solid #ccc; border-radius: 4px; background: #fff; font-size: 13px; }
-	.todo-board { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; align-items: start; }
+	.todo-board { display: grid; grid-template-columns: 1fr; gap: 14px; align-items: start; }
 	.todo-column { padding: 10px; border-radius: 6px; background: #f4f5f7; border-top: 4px solid #999; }
-	.todo-column.todo-pending { border-top-color: #f0ad4e; }
+	.todo-column.todo-doing { order: 1; }
+	.todo-column.todo-plan { order: 2; border-top-color: #f0ad4e; }
+	.todo-column.todo-finished { order: 3; }
+	.todo-card { break-inside: avoid; }
+	/* Màn hình rộng: bỏ giới hạn chiều rộng của layout page, chia 3 cột Doing | Plan | Finished */
+	@media (min-width: 1200px) {
+		.container.todo-wide { width: auto; max-width: none; padding-left: 24px; padding-right: 24px; }
+		.container.todo-wide > .row > [class*="col-"] { width: 100%; margin-left: 0; float: none; }
+		.todo-board { grid-template-columns: minmax(240px, 1fr) minmax(0, 2fr) minmax(240px, 1fr); }
+		.todo-column.todo-doing, .todo-column.todo-finished { position: sticky; top: 80px; max-height: calc(100vh - 100px); overflow-y: auto; }
+		.todo-plan .todo-cards { columns: 2 320px; column-gap: 12px; }
+	}
 	.todo-column.todo-doing { border-top-color: #0085a1; }
 	.todo-column.todo-finished { border-top-color: #5cb85c; }
 	.todo-column-head { display: flex; justify-content: space-between; align-items: center; margin: 0 0 10px; font-size: 16px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; }
@@ -43,7 +56,7 @@ image: "img/contact-bg.jpg"
 	(function () {
 		var source = document.querySelector('.todo-source');
 		if (!source) return;
-		var STATUS = { pending: 'todo-pending', doing: 'todo-doing', finished: 'todo-finished' };
+		var STATUS = { plan: 'todo-plan', pending: 'todo-plan', doing: 'todo-doing', finished: 'todo-finished' };
 
 		// Biến URL trần (http...) trong đoạn văn thành link, hiển thị tên miền cho dễ đọc
 		function linkify(root) {
@@ -100,15 +113,18 @@ image: "img/contact-bg.jpg"
 			head.innerHTML = '<span></span><span class="todo-count"></span>';
 			head.firstChild.textContent = col.title;
 			box.appendChild(head);
+			var list = document.createElement('div');
+			list.className = 'todo-cards';
+			box.appendChild(list);
 			col.intro.forEach(function (el) {
 				// Danh sách nằm ngay dưới cột (vd. mục Finished): mỗi dòng là một thẻ đơn giản
-				if (el.tagName !== 'UL' && el.tagName !== 'OL') { box.appendChild(el); return; }
+				if (el.tagName !== 'UL' && el.tagName !== 'OL') { list.appendChild(el); return; }
 				Array.prototype.slice.call(el.children).forEach(function (li) {
 					var item = document.createElement('div');
 					item.className = 'todo-card todo-card-simple';
 					while (li.firstChild) item.appendChild(li.firstChild);
 					linkify(item);
-					box.appendChild(item);
+					list.appendChild(item);
 				});
 			});
 			col.cards.forEach(function (c) {
@@ -127,7 +143,7 @@ image: "img/contact-bg.jpg"
 				s.appendChild(meta);
 				d.appendChild(s);
 				d.appendChild(body);
-				box.appendChild(d);
+				list.appendChild(d);
 			});
 			var empty = document.createElement('p');
 			empty.className = 'todo-empty';
@@ -157,6 +173,9 @@ image: "img/contact-bg.jpg"
 			board.querySelectorAll('.todo-card').forEach(function (d) { if (!d.hidden) d.open = v === '1'; });
 		});
 
+		// Cho trang rộng tối đa (chỉ trang này): đánh dấu khung .container của layout page
+		var frame = source.closest('.container');
+		if (frame) frame.classList.add('todo-wide');
 		source.parentNode.insertBefore(toolbar, source);
 		source.parentNode.insertBefore(board, source);
 		source.parentNode.removeChild(source);

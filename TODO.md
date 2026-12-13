@@ -1,6 +1,6 @@
 # To-Do List
 
-## Pending
+## Plan
 
 ### Year Plans for 2027 (ưu tiên cao nhất)
 
@@ -17,43 +17,43 @@ Kế hoạch năm 2027: 4 chu kỳ 12 tuần, làm ngoài giờ hành chính, m�
 
 ### Tìm hiểu 2027 (1): Kỹ năng tuyển dụng hỏi nhiều, blog chưa có bài
 
-Rút ra từ 8 bài Career (13/12/2026: 7 tin FPT IS và bài xu hướng freelance/remote). Ghi chú `x/8 tin` là số bài Career nhắc đến, `y bài` là số bài khác trên blog có từ khóa trong tiêu đề hoặc tag.
+Rút ra từ 8 bài Career (13/12/2026: 7 tin FPT IS và bài xu hướng freelance/remote). Ghi chú `x/8 tin` là số bài Career nhắc đến, `y bài` là số bài khác trên blog có từ khóa trong tiêu đề hoặc tag. Từ khóa có tag thì link sang Tags, chưa có tag thì link sang Categories gần nhất.
 
-- **Microservices** thực tế: tách service, giao tiếp, triển khai (6/8 tin · 2 bài)
-- **Kubernetes** từ cơ bản đến triển khai ứng dụng (5/8 tin · 0 bài)
-- **Solution Architect**: vai trò, kỹ năng, tài liệu kiến trúc, technical proposal (5/8 tin · 0 bài)
-- **Thiết kế RESTful API** chuẩn: versioning, phân trang, lỗi, bảo mật (5/8 tin · 1 bài)
-- **CI/CD pipeline** cho .NET, Java, Python: GitHub Actions, GitLab CI, Azure DevOps (4/8 tin · 1 bài)
-- **Git** nâng cao và quy trình làm việc nhóm: branching, review code (4/8 tin · 0 bài)
-- **Spring Boot** cho người đã biết .NET (3/8 tin · 0 bài)
-- **Message queue**: RabbitMQ và Kafka, khi nào dùng cái nào (RabbitMQ 3/8 tin, Kafka 2/8 tin · chưa có bài riêng)
-- **AI hỗ trợ lập trình**: GitHub Copilot, ChatGPT, Claude Code trong quy trình làm việc (3/8 tin · 1 bài)
+- **[Microservices](/tags/#microservices)** thực tế: tách service, giao tiếp, triển khai (6/8 tin · 2 bài)
+- **[Kubernetes](/tags/#kubernetes)** từ cơ bản đến triển khai ứng dụng (5/8 tin · 0 bài)
+- **[Solution Architect](/tags/#solution-architect)**: vai trò, kỹ năng, tài liệu kiến trúc, technical proposal (5/8 tin · 0 bài)
+- **Thiết kế [RESTful API](/tags/#restful-api)** chuẩn: versioning, phân trang, lỗi, bảo mật (5/8 tin · 1 bài)
+- **[CI/CD](/tags/#ci-cd) pipeline** cho [.NET](/tags/#net), [Java](/tags/#java), [Python](/tags/#python): GitHub Actions, GitLab CI, Azure DevOps (4/8 tin · 1 bài)
+- **[Git](/categories/#devops-h-t-ng)** nâng cao và quy trình làm việc nhóm: branching, review code (4/8 tin · 0 bài)
+- **[Spring Boot](/tags/#spring-boot)** cho người đã biết .NET (3/8 tin · 0 bài)
+- **Message queue**: [RabbitMQ](/tags/#rabbitmq) và [Kafka](/tags/#queue), khi nào dùng cái nào (RabbitMQ 3/8 tin, Kafka 2/8 tin · chưa có bài riêng)
+- **AI hỗ trợ lập trình**: [GitHub Copilot](/tags/#vibe-coding), ChatGPT, [Claude Code](/tags/#claude-code) trong quy trình làm việc (3/8 tin · 1 bài)
 
 ### Tìm hiểu 2027 (2): Kiến trúc, bảo mật và hạ tầng
 
 Mỗi mục được 2/8 tin nhắc đến, blog chưa có bài riêng.
 
-- **OpenShift** và khác biệt với Kubernetes thuần (chưa bài nào nhắc đến)
-- **API Gateway** (Kong) và **OAuth2 / SSO / JWT** cho hệ thống nhiều service
-- **Elasticsearch**: tìm kiếm toàn văn, đồng bộ dữ liệu từ PostgreSQL
-- **Entity Framework Core**: tối ưu truy vấn, migration
-- **Distributed Systems**: CAP, nhất quán dữ liệu, retry, idempotency
-- **Cloud**: so sánh AWS, Azure, GCP và on-premise cloud
-- **Agile / Scrum** trong dự án outsource
-- **Generative AI và RAG**: tích hợp LLM, Vector DB, AI Agent vào sản phẩm doanh nghiệp
+- **[OpenShift](/categories/#devops-h-t-ng)** và khác biệt với [Kubernetes](/tags/#kubernetes) thuần (chưa bài nào nhắc đến)
+- **[API Gateway](/tags/#api)** (Kong) và **[OAuth2 / SSO](/tags/#security) / [JWT](/tags/#jwt)** cho hệ thống nhiều service
+- **[Elasticsearch](/categories/#c-s-d-li-u)**: tìm kiếm toàn văn, đồng bộ dữ liệu từ [PostgreSQL](/tags/#postgresql)
+- **[Entity Framework Core](/categories/#c-net)**: tối ưu truy vấn, migration
+- **[Distributed Systems](/categories/#ki-n-truc-ki-m-th)**: CAP, nhất quán dữ liệu, retry, idempotency
+- **Cloud**: so sánh [AWS](/categories/#devops-h-t-ng), [Azure](/categories/#devops-h-t-ng), [GCP](/tags/#gcp) và on-premise cloud
+- **[Agile / Scrum](/categories/#ki-n-truc-ki-m-th)** trong dự án outsource
+- **[Generative AI](/tags/#generative-ai) và [RAG](/tags/#llm)**: tích hợp [LLM](/tags/#llm), [Vector DB](/categories/#c-s-d-li-u), [AI Agent](/tags/#ai-agent) vào sản phẩm doanh nghiệp
 
 ### Tìm hiểu 2027 (3): Chủ đề chuyên sâu và nghiệp vụ
 
 Chỉ 1 tin nhắc đến nhưng nhắc nhiều lần, hoặc là nghiệp vụ lặp lại ở nhiều tin; blog chưa có bài riêng.
 
-- **Nghiệp vụ Bảo hiểm (Core Insurance, Claims, Bancassurance) và Y tế** (5/8 tin) · **Banking** (2/8 tin)
-- **Event Sourcing + CQRS**, **Clean Architecture**, **DDD** áp dụng cùng nhau
-- **Debezium (CDC)** và **Camunda (workflow engine)** (chưa bài nào nhắc đến)
-- **Observability**: Prometheus, Grafana, ELK, OpenTelemetry
-- **High Availability, ITIL / IT Service Management** cho vận hành hệ thống
-- **Java EE / Hibernate**, **Golang** (Gin), **React Native**
-- **Presales**: làm demo và POC nhanh cho khách hàng
-- **Freelance trên Upwork**: hồ sơ, portfolio, làm video bằng AI (bài xu hướng freelance/remote)
+- **[Nghiệp vụ Bảo hiểm (Core Insurance, Claims, Bancassurance) và Y tế](/categories/#s-nghi-p-ph-ng-v-n)** (5/8 tin) · **[Banking](/categories/#s-nghi-p-ph-ng-v-n)** (2/8 tin)
+- **[Event Sourcing](/tags/#event) + [CQRS](/tags/#cqrs)**, **[Clean Architecture](/tags/#clean)**, **[DDD](/tags/#ddd)** áp dụng cùng nhau
+- **[Debezium (CDC)](/categories/#c-s-d-li-u)** và **[Camunda (workflow engine)](/categories/#ki-n-truc-ki-m-th)** (chưa bài nào nhắc đến)
+- **[Observability](/tags/#monitoring)**: Prometheus, Grafana, ELK, OpenTelemetry
+- **[High Availability](/categories/#devops-h-t-ng), [ITIL / IT Service Management](/categories/#devops-h-t-ng)** cho vận hành hệ thống
+- **[Java EE / Hibernate](/tags/#java)**, **[Golang](/tags/#go)** (Gin), **[React Native](/tags/#react)**
+- **Presales**: làm demo và POC nhanh cho khách hàng (xem [Forward Deployed Engineer](/tags/#forward-deployed-engineer))
+- **[Freelance](/tags/#freelance) trên [Upwork](/tags/#upwork)**: hồ sơ, [portfolio](/tags/#portfolio), làm [video](/tags/#video) bằng AI (bài xu hướng [freelance](/tags/#freelance)/[remote](/tags/#remote))
 
 
 ### Unit test reports
