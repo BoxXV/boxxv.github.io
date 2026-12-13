@@ -32,7 +32,7 @@ series_order: 2
 > - **Ngày đăng:** 22/06/2026
 > - **Hạn ứng tuyển:** 31/12/2026
 
-![FPT IS Tuyển Dụng CNTT](https://boxxv.github.io/img/job/933407819_2321380445451796_2827513056105635349_n.jpg "FPT IS Tuyển Dụng CNTT")
+![FPT IS Tuyển Dụng CNTT](https://boxxv.github.io/img/job/773541665_1581931953466375_7813984302906608985_n.jpg "FPT IS Tuyển Dụng CNTT")
 
 Tin tuyển dụng gốc viết bằng tiếng Anh. Bấm nút dưới đây để xem bản dịch tiếng Việt.
 

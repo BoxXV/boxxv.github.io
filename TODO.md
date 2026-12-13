@@ -15,6 +15,47 @@ Kế hoạch năm 2027: 4 chu kỳ 12 tuần, làm ngoài giờ hành chính, m�
 - Mỗi tối chủ nhật: cập nhật % Đạt và Trạng thái trong bài viết
 
 
+### Tìm hiểu 2027 (1): Kỹ năng tuyển dụng hỏi nhiều, blog chưa có bài
+
+Rút ra từ 8 bài Career (13/12/2026: 7 tin FPT IS và bài xu hướng freelance/remote). Ghi chú `x/8 tin` là số bài Career nhắc đến, `y bài` là số bài khác trên blog có từ khóa trong tiêu đề hoặc tag.
+
+- **Microservices** thực tế: tách service, giao tiếp, triển khai (6/8 tin · 2 bài)
+- **Kubernetes** từ cơ bản đến triển khai ứng dụng (5/8 tin · 0 bài)
+- **Solution Architect**: vai trò, kỹ năng, tài liệu kiến trúc, technical proposal (5/8 tin · 0 bài)
+- **Thiết kế RESTful API** chuẩn: versioning, phân trang, lỗi, bảo mật (5/8 tin · 1 bài)
+- **CI/CD pipeline** cho .NET, Java, Python: GitHub Actions, GitLab CI, Azure DevOps (4/8 tin · 1 bài)
+- **Git** nâng cao và quy trình làm việc nhóm: branching, review code (4/8 tin · 0 bài)
+- **Spring Boot** cho người đã biết .NET (3/8 tin · 0 bài)
+- **Message queue**: RabbitMQ và Kafka, khi nào dùng cái nào (RabbitMQ 3/8 tin, Kafka 2/8 tin · chưa có bài riêng)
+- **AI hỗ trợ lập trình**: GitHub Copilot, ChatGPT, Claude Code trong quy trình làm việc (3/8 tin · 1 bài)
+
+### Tìm hiểu 2027 (2): Kiến trúc, bảo mật và hạ tầng
+
+Mỗi mục được 2/8 tin nhắc đến, blog chưa có bài riêng.
+
+- **OpenShift** và khác biệt với Kubernetes thuần (chưa bài nào nhắc đến)
+- **API Gateway** (Kong) và **OAuth2 / SSO / JWT** cho hệ thống nhiều service
+- **Elasticsearch**: tìm kiếm toàn văn, đồng bộ dữ liệu từ PostgreSQL
+- **Entity Framework Core**: tối ưu truy vấn, migration
+- **Distributed Systems**: CAP, nhất quán dữ liệu, retry, idempotency
+- **Cloud**: so sánh AWS, Azure, GCP và on-premise cloud
+- **Agile / Scrum** trong dự án outsource
+- **Generative AI và RAG**: tích hợp LLM, Vector DB, AI Agent vào sản phẩm doanh nghiệp
+
+### Tìm hiểu 2027 (3): Chủ đề chuyên sâu và nghiệp vụ
+
+Chỉ 1 tin nhắc đến nhưng nhắc nhiều lần, hoặc là nghiệp vụ lặp lại ở nhiều tin; blog chưa có bài riêng.
+
+- **Nghiệp vụ Bảo hiểm (Core Insurance, Claims, Bancassurance) và Y tế** (5/8 tin) · **Banking** (2/8 tin)
+- **Event Sourcing + CQRS**, **Clean Architecture**, **DDD** áp dụng cùng nhau
+- **Debezium (CDC)** và **Camunda (workflow engine)** (chưa bài nào nhắc đến)
+- **Observability**: Prometheus, Grafana, ELK, OpenTelemetry
+- **High Availability, ITIL / IT Service Management** cho vận hành hệ thống
+- **Java EE / Hibernate**, **Golang** (Gin), **React Native**
+- **Presales**: làm demo và POC nhanh cho khách hàng
+- **Freelance trên Upwork**: hồ sơ, portfolio, làm video bằng AI (bài xu hướng freelance/remote)
+
+
 ### Unit test reports
 - https://learn.microsoft.com/en-us/dotnet/core/testing/unit-testing-code-coverage?tabs=windows
 - https://methodpoet.com/best-code-coverage-tools/
