@@ -1,0 +1,83 @@
+{% comment %}
+  Tự gắn link từ khóa trong nội dung bài sang trang Categories / Tags.
+  Bật cho bài có `career: true` hoặc `autolink: true` trong front matter (xem _layouts/post.html).
+  Quy tắc:
+    - Chỉ khớp tên category / tag đang có trên site, không phân biệt hoa thường, khớp nguyên từ.
+    - Mỗi từ khóa chỉ gắn link ở lần xuất hiện đầu tiên trong bài.
+    - Tên trùng ở cả category và tag thì ưu tiên category; tên dài được khớp trước tên ngắn.
+    - Bỏ qua tên dưới 2 ký tự và tên chỉ gồm chữ số (ví dụ 2024).
+    - Không gắn link trong tiêu đề H1–H6, code, link có sẵn.
+  Slug tạo bằng cùng bộ lọc `slugify: 'latin'` với _includes/taxonomy.html nên luôn khớp anchor.
+{% endcomment %}
+<script>
+	(function () {
+		var terms = [
+			{% for g in site.categories %}{% assign n = g[0] | append: '' %}{% assign s = n | slugify: 'latin' %}{% assign u = site.baseurl | append: '/categories/#' | append: s %}{ "t": {{ n | jsonify }}, "u": {{ u | jsonify }}, "k": "danh mục" },
+			{% endfor %}
+			{% for g in site.tags %}{% assign n = g[0] | append: '' %}{% assign s = n | slugify: 'latin' %}{% assign u = site.baseurl | append: '/tags/#' | append: s %}{ "t": {{ n | jsonify }}, "u": {{ u | jsonify }}, "k": "thẻ" },
+			{% endfor %}
+			null
+		];
+		var root = document.querySelector('.post-content');
+		if (!root) return;
+
+		var byKey = {}, list = [];
+		for (var i = 0; i < terms.length; i++) {
+			var x = terms[i];
+			if (!x || !x.t) continue;
+			var t = String(x.t).trim();
+			var key = t.toLowerCase();
+			if (t.length < 2 || /^\d+$/.test(t) || byKey[key]) continue; // category đứng trước nên được giữ
+			byKey[key] = { url: x.u, kind: x.k, text: t };
+			list.push(t);
+		}
+		if (!list.length) return;
+		list.sort(function (a, b) { return b.length - a.length; });
+
+		function esc(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
+		var re;
+		try {
+			re = new RegExp('(?<![\\p{L}\\p{N}_])(' + list.map(esc).join('|') + ')(?![\\p{L}\\p{N}_])', 'giu');
+		} catch (e) { return; } // trình duyệt quá cũ: bỏ qua, nội dung vẫn hiển thị bình thường
+
+		var SKIP = /^(A|CODE|PRE|SCRIPT|STYLE|H1|H2|H3|H4|H5|H6|BUTTON|TEXTAREA|SVG)$/;
+		function skipped(node) {
+			for (var p = node.parentNode; p && p !== root; p = p.parentNode) {
+				if (SKIP.test(p.nodeName.toUpperCase()) || (p.classList && p.classList.contains('mermaid'))) return true;
+			}
+			return false;
+		}
+
+		var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
+		var nodes = [], n;
+		while ((n = walker.nextNode())) if (n.nodeValue.trim() && !skipped(n)) nodes.push(n);
+
+		var done = {};
+		for (var j = 0; j < nodes.length; j++) {
+			var node = nodes[j], text = node.nodeValue, last = 0, frag = null, m;
+			re.lastIndex = 0;
+			while ((m = re.exec(text))) {
+				var key = m[1].toLowerCase(), info = byKey[key];
+				if (!info || done[key]) continue;
+				done[key] = true;
+				frag = frag || document.createDocumentFragment();
+				frag.appendChild(document.createTextNode(text.slice(last, m.index)));
+				var a = document.createElement('a');
+				a.href = info.url;
+				a.className = 'autolink';
+				a.title = 'Xem ' + info.kind + ': ' + info.text;
+				a.textContent = m[1];
+				frag.appendChild(a);
+				last = m.index + m[1].length;
+			}
+			if (frag) {
+				frag.appendChild(document.createTextNode(text.slice(last)));
+				node.parentNode.replaceChild(frag, node);
+			}
+		}
+	})();
+</script>
+<style>
+	.post-content a.autolink { color: inherit; text-decoration: none; border-bottom: 1px dotted #0085a1; }
+	.post-content a.autolink:hover { color: #0085a1; border-bottom-style: solid; }
+</style>

@@ -46,6 +46,7 @@ layout: default
 				<!-- Begin post content -->
 				<div class="post-content">{{ content }}</div>
 				<!-- End post content -->
+				{% if page.career or page.autolink %}{% include autolink.html %}{% endif %}
 				{% if page.series %}{% include series-pager.html %}{% endif %}
 				{% if page.categories.size > 0 or page.tags.size > 0 %}
 				<p class="post-taxonomy">

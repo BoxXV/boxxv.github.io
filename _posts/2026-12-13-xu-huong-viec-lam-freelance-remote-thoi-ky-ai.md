@@ -5,6 +5,7 @@ title: "Xu hướng việc làm freelance và remote cuối 2026: AI đang vẽ 
 subtitle: "Số liệu từ hơn 72.000 việc đang mở trên Upwork, các báo cáo kỹ năng 2023–2026 của Upwork, WEF và Malt"
 date: 2026-12-13 13:00:00 +0700
 toc_h3: true
+career: true
 tags:
 - Freelance
 - Remote

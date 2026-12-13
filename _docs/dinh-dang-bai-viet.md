@@ -2,7 +2,7 @@
 
 > File này dành cho AI (và người) khi viết bài mới cho blog **Box XV** (https://boxxv.github.io). Đọc hết trước khi tạo bài. Quy ước được rút ra từ 278 bài hiện có, ưu tiên cách làm của các bài năm 2026.
 >
-> Cập nhật: 2026-12-11
+> Cập nhật: 2026-12-13
 
 ## 1. Tổng quan site
 
@@ -76,6 +76,8 @@ series_order: 3
 | `series_order` | Khi có `series` | Số thứ tự trong series (1, 2, 3...) |
 | `toc_h3` | Tùy chọn | `true` để mục lục hiện cả H3 (mặc định chỉ H2) |
 | `toc` | Tùy chọn | `false` để tắt mục lục của bài |
+| `career` | Khi là bài Career | `true` nếu bài về **tuyển dụng, việc làm, công việc** (xem mục 11) |
+| `autolink` | Tùy chọn | `true` để bài không phải Career cũng tự gắn link từ khóa (xem mục 11) |
 | `modified` | Tùy chọn | Ngày sửa bài, khi cập nhật nội dung đáng kể |
 | `author`, `description`, `timestamp` | Không dùng | Chỉ có ở bài cũ, không thêm vào bài mới |
 
@@ -168,11 +170,40 @@ Mục lục tự động hiện khi bài có từ 3 heading H2 trở lên → **
 - Link sang bài khác trong blog: dùng `{% post_url YYYY-MM-DD-slug %}` (Jekyll báo lỗi khi build nếu bài không tồn tại), hoặc đường dẫn permalink `/YYYY/MM/DD/slug/`.
 - Link trang series: `{{ site.baseurl }}/series/#slug-series`.
 
-## 11. Checklist trước khi lưu bài
+## 11. Bài Career và tự gắn link từ khóa
+
+Quy tắc chung, áp dụng cho **mọi bài mới** và **khi sửa bài cũ**.
+
+### Bài nào là bài Career
+
+- Bài về **tuyển dụng, việc làm, công việc** (tin tuyển dụng, thị trường việc làm, freelance/remote, mô tả công việc...) → thêm vào front matter:
+
+  ```yaml
+  career: true
+  ```
+
+- `categories` vẫn chọn như bình thường theo mục 4; **không** tạo category "Career".
+- Bài có `career: true` tự xuất hiện ở trang **Career** (`/career/`, menu nằm giữa Archive và Series).
+- Khi sửa một bài cũ thuộc dạng này mà chưa có `career: true` thì thêm vào.
+
+### Tự gắn link từ khóa
+
+- Bài có `career: true` (hoặc `autolink: true` ở bài khác) được script `_includes/autolink.html` tự gắn link khi hiển thị:
+  - Tên **category** có trên site → `/categories/#slug`, ví dụ "Tiếng Nhật" → `https://boxxv.github.io/categories/#ti-ng-nh-t`, "Cơ sở dữ liệu" → `/categories/#c-s-d-li-u`.
+  - Tên **tag** có trên site → `/tags/#slug`, ví dụ ".NET" → `https://boxxv.github.io/tags/#net`.
+- Slug do Jekyll tạo bằng `slugify: 'latin'` (giống trang Categories/Tags) → **không tự viết slug tay**.
+- Chỉ gắn link ở **lần xuất hiện đầu tiên** của mỗi từ khóa; khớp nguyên từ, không phân biệt hoa thường; tên dài khớp trước; trùng tên thì ưu tiên category.
+- Không gắn link trong tiêu đề H1–H6, code, link có sẵn; bỏ qua tên dưới 2 ký tự hoặc chỉ gồm số.
+- Vì vậy khi viết bài Career:
+  - **Không** tự chèn link Markdown sang `/categories/` hay `/tags/` (script đã làm).
+  - Viết từ khóa **đúng tên** category/tag đang có (ví dụ `.NET`, `Tiếng Nhật`, `Cơ sở dữ liệu`) để script khớp được; muốn một từ khóa mới được link thì thêm nó làm tag của bài.
+
+## 12. Checklist trước khi lưu bài
 
 - [ ] Tên file `YYYY-MM-DD-slug.md`, slug không dấu, trùng ngày với `date`.
 - [ ] Front matter có `layout`, `categories` (đúng danh sách), `title`, `subtitle`, `date` (+0700), `tags`.
 - [ ] Bài series: có `series` khớp `_data/series.yml` và `series_order`.
+- [ ] Bài về tuyển dụng, việc làm, công việc: có `career: true` (cả khi sửa bài cũ).
 - [ ] Mở đầu bằng blockquote tóm tắt; thân bài dùng H2/H3, không có H1, không có mục lục tay.
 - [ ] Code block có ngôn ngữ; `{{ }}` / `{% %}` đã bọc `raw`.
 - [ ] Ảnh nằm trong `img/<năm>/`, link ảnh bắt đầu bằng `/`.
