@@ -17,3 +17,7 @@
   description: "Định hướng ngành nghề cho con: từ 12 tuổi (G1) đến lúc chọn ngành, bối cảnh AI và robot hình người thay đổi thị trường việc làm (G2)."
 "API & Tích hợp":
   description: "Các bài về API: xây dựng REST API với Django, các kiến trúc API phổ biến, công cụ kiểm thử API và thuật ngữ khi thiết kế, tích hợp hệ thống API (REST, SOAP, WSDL, WADL, gRPC, GraphQL)."
+"FPT IS tuyển thực tập sinh CNTT DevOps, Full-Stack và Tester tại Hà Nội":
+  description: "Các tin FPT IS tuyển thực tập sinh CNTT tại Keangnam Landmark 72, Hà Nội: Full-Stack, .NET Backend, DevOps, Tester."
+"FPT IS Tuyển Dụng CNTT tại Hà Nội":
+  description: "Các tin FPT IS tuyển nhân sự CNTT đã đi làm tại Keangnam Landmark 72, Hà Nội, bắt đầu với vị trí lập trình viên .NET."

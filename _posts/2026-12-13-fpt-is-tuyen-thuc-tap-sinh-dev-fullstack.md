@@ -14,6 +14,8 @@ tags:
 - .NET Core
 - Angular
 - Hà Nội
+series: "FPT IS tuyển thực tập sinh CNTT DevOps, Full-Stack và Tester tại Hà Nội"
+series_order: 1
 ---
 
 > **Thông tin nhanh**
