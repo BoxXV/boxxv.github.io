@@ -19,6 +19,8 @@ tags:
 - Tools & Tips
 - Gulp.js
 - Web Development
+series: "JavaScript Framework"
+series_order: 3
 ---
 
 # Tóm tắt

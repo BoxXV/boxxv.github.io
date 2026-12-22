@@ -8,6 +8,8 @@ tags:
 - Front-End
 - Back-End
 - React
+series: "JavaScript Framework"
+series_order: 5
 ---
 
 ![React Roadmap](https://boxxv.github.io/img/2023/react.jpg "React Roadmap")

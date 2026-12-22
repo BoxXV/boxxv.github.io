@@ -114,7 +114,7 @@ Không tự tạo category mới nếu người dùng không yêu cầu.
 
 ## 6. Series
 
-Các series hiện có: `API & Tích hợp`, `Android Cookbook Review`, `HTML5 Video Player`, `Hướng nghiệp`, `Học tiếng Nhật sơ cấp`, `Phỏng vấn IT`, `Triển khai React & Node.js`, `Tự huấn luyện mô hình AI nhỏ`, `Viết tốt hơn`, `Website tài liệu kỹ thuật cho doanh nghiệp`, `Year Plans`.
+Các series hiện có: `API & Tích hợp`, `Android Cookbook Review`, `HTML5 Video Player`, `Hướng nghiệp`, `Học tiếng Nhật sơ cấp`, `JavaScript Framework`, `Phỏng vấn IT`, `Triển khai React & Node.js`, `Tự huấn luyện mô hình AI nhỏ`, `Viết tốt hơn`, `Website tài liệu kỹ thuật cho doanh nghiệp`, `Year Plans`.
 
 - Series mới: thêm khóa mô tả vào `_data/series.yml`:
 

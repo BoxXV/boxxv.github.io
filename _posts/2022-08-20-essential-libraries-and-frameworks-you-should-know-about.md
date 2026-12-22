@@ -19,6 +19,8 @@ tags:
 - jQuery
 - Tools & Tips
 - Web Development
+series: "JavaScript Framework"
+series_order: 4
 ---
 
 ![Web Development](https://boxxv.github.io/img/2022/maxresdefault.jpg "Web Development")

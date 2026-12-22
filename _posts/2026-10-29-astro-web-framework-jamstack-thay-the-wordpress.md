@@ -11,6 +11,8 @@ tags:
 - Headless CMS
 - Static Site Generator
 - Web Framework
+series: "JavaScript Framework"
+series_order: 10
 ---
 
 # Tổng quan

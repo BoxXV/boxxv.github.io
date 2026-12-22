@@ -13,6 +13,8 @@ tags:
 - MERN
 - MEAN
 - MEVN
+series: "JavaScript Framework"
+series_order: 2
 ---
 
 ![Angular vs React vs Vue](https://boxxv.github.io/img/2022/1_lC1kj3IeXoE8Z3OCKJoWkw.jpeg "Angular vs React vs Vue")

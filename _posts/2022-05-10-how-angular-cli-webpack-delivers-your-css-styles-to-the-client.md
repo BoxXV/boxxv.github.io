@@ -9,6 +9,8 @@ tags:
 - webpack
 - css
 - node
+series: "JavaScript Framework"
+series_order: 9
 ---
 
 ![angular](https://boxxv.github.io/img/posts/1_h9J7BAvjmdyBmyXnvytHDg.png "webpack")
