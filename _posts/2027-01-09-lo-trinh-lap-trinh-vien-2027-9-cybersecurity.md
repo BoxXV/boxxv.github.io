@@ -18,7 +18,7 @@ series: "Lộ trình cho lập trình viên 2027"
 series_order: 9
 ---
 
-> Bài 9, bài cuối của series. An ninh mạng rộng đến mức lộ trình của roadmap.sh có khoảng ba trăm chủ đề, và phần lớn người tự học bỏ cuộc vì cố học hết. Bài này đi đường khác: **vào bằng cửa bảo mật ứng dụng (AppSec)**, nơi kinh nghiệm viết code có giá trị ngay, rồi mới rẽ sang nhánh khác. Lộ trình khoảng 36 tuần với 8–10 giờ mỗi tuần.
+> Bài 9 của series. An ninh mạng rộng đến mức lộ trình của roadmap.sh có khoảng ba trăm chủ đề, và phần lớn người tự học bỏ cuộc vì cố học hết. Bài này đi đường khác: **vào bằng cửa bảo mật ứng dụng (AppSec)**, nơi kinh nghiệm viết code có giá trị ngay, rồi mới rẽ sang nhánh khác. Lộ trình khoảng 36 tuần với 8–10 giờ mỗi tuần.
 
 ## Giới hạn pháp lý và đạo đức
 
@@ -246,9 +246,9 @@ Với AppSec, một blog có năm bài phân tích lỗi tử tế và vài báo
 - **Nói với đội phát triển bằng giọng cảnh sát.** AppSec giỏi được mời vào họp thiết kế, không phải bị né.
 - **Bỏ nghề cũ quá sớm.** Hãy trở thành "người bảo mật" trong đội hiện tại trước. Đó là kinh nghiệm thật đầu tiên trên CV.
 
-## Kết thúc series
+## Nhìn lại series
 
-Chín bài đi qua chín hướng, nhưng lặp lại cùng vài ý: làm trên bài toán thật, đo được kết quả, viết ra quyết định, thử phục hồi trước khi cần, và chỉ đi một hướng mỗi lần. Nếu vẫn phân vân, quay lại [bảng so sánh chín hướng]({% post_url 2027-01-01-lo-trinh-lap-trinh-vien-2027-1-forward-deployed-engineer %}#chín-hướng-trong-series-chọn-hướng-nào), chọn một hướng gần với công việc hiện tại nhất, và bắt đầu tuần 1 ngay trong tháng này.
+Các bài trong series đi qua nhiều hướng khác nhau, nhưng lặp lại cùng vài ý: làm trên bài toán thật, đo được kết quả, viết ra quyết định, thử phục hồi trước khi cần, và chỉ đi một hướng mỗi lần. Nếu vẫn phân vân, quay lại [bảng so sánh các hướng]({% post_url 2027-01-01-lo-trinh-lap-trinh-vien-2027-1-forward-deployed-engineer %}#mười-hướng-trong-series-chọn-hướng-nào), chọn một hướng gần với công việc hiện tại nhất, và bắt đầu tuần 1 ngay trong tháng này. Dù chọn hướng nào, [bài 10: Testing]({% post_url 2027-01-10-lo-trinh-lap-trinh-vien-2027-10-testing %}) cũng dùng được, kể cả phần kiểm thử bảo mật viết cho lập trình viên.
 
 ## Nguồn tham khảo
 

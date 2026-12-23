@@ -18,7 +18,7 @@ series: "Lộ trình cho lập trình viên 2027"
 series_order: 1
 ---
 
-> Đây là bài 1 của series 9 bài về các hướng bổ sung kiến thức cho lập trình viên trong năm 2027. Series viết cho người **đã đi làm lập trình khoảng một năm trở lên**, học thêm ngoài giờ khoảng 8–10 giờ mỗi tuần. Số tuần trong bài là ước lượng để lập kế hoạch, không phải cam kết. Nếu chưa biết nên chọn hướng nào, hãy xem trước phần [Chín hướng trong series](#chín-hướng-trong-series-chọn-hướng-nào) ở cuối bài.
+> Đây là bài 1 của series 10 bài về các hướng bổ sung kiến thức cho lập trình viên trong năm 2027. Series viết cho người **đã đi làm lập trình khoảng một năm trở lên**, học thêm ngoài giờ khoảng 8–10 giờ mỗi tuần. Số tuần trong bài là ước lượng để lập kế hoạch, không phải cam kết. Nếu chưa biết nên chọn hướng nào, hãy xem trước phần [Mười hướng trong series](#mười-hướng-trong-series-chọn-hướng-nào) ở cuối bài.
 
 Forward Deployed Engineer (FDE) là ai, một ngày làm gì, lương ra sao đã có trong bài [Forward Deployed Engineer làm gì?]({% post_url 2026-12-11-forward-deployed-engineer-lam-gi %}). Bài này không lặp lại phần đó mà trả lời câu hỏi tiếp theo: **một lập trình viên đang đi làm cần bổ sung những gì, theo thứ tự nào, và làm sao biết mình đã đủ**.
 
@@ -225,7 +225,7 @@ Tuần 1 cố ý không có dòng code nào. Đó là thói quen quan trọng nh
 - **Ghi thẳng vào hệ thống lõi của khách từ tuần đầu.** Bắt đầu bằng chế độ chỉ đọc, sau đó là đề xuất để người duyệt, cuối cùng mới tự động.
 - **Bỏ rơi nền tảng phần mềm.** FDE yếu code sẽ trở thành người chuyển lời giữa khách và đội kỹ thuật.
 
-## Chín hướng trong series: chọn hướng nào
+## Mười hướng trong series: chọn hướng nào
 
 | Bài | Hướng | Hợp nhất với người | Phần khó nhất | Ước lượng |
 |---|---|---|---|---|
@@ -238,16 +238,17 @@ Tuần 1 cố ý không có dòng code nào. Đó là thói quen quan trọng nh
 | 7 | [DevOps]({% post_url 2027-01-07-lo-trinh-lap-trinh-vien-2027-7-devops %}) | Thích tự động hóa, hay lo phần deploy | Mạng, gỡ lỗi hệ thống phân tán | 34 tuần |
 | 8 | [MLOps / Platform Engineer]({% post_url 2027-01-08-lo-trinh-lap-trinh-vien-2027-8-mlops-platform-engineer %}) | Đã có nền DevOps hoặc ML | Làm nền tảng như một sản phẩm | 28–30 tuần sau khi có nền DevOps |
 | 9 | [Cybersecurity]({% post_url 2027-01-09-lo-trinh-lap-trinh-vien-2027-9-cybersecurity %}) | Tò mò "nó hỏng thế nào", kiên nhẫn | Kiến thức rộng, phải thực hành liên tục | 36 tuần |
+| 10 | [Testing]({% post_url 2027-01-10-lo-trinh-lap-trinh-vien-2027-10-testing %}) | Muốn chắc code đúng, nhất là code do AI viết | Viết test bắt được lỗi thật, không chỉ tăng độ phủ | 30 tuần, thêm 12 tuần cho nhánh SDET |
 
 ### Cách chọn trong ba câu hỏi
 
 1. **Công việc hiện tại chạm vào hướng nào nhiều nhất?** Hướng áp dụng được ngay ở chỗ làm sẽ đi nhanh hơn hướng phải tự tạo môi trường.
-2. **Bạn thích loại lỗi nào?** Mỗi nghề là một loại lỗi phải sống chung: sai yêu cầu (FDE, SA), sai tín hiệu (IoT, tự động hóa), sai chất lượng đầu ra (AI), sai số liệu (data), sập hệ thống (DevOps, platform), bị tấn công (security).
+2. **Bạn thích loại lỗi nào?** Mỗi nghề là một loại lỗi phải sống chung: sai yêu cầu (FDE, SA), sai tín hiệu (IoT, tự động hóa), sai chất lượng đầu ra (AI), sai số liệu (data), sập hệ thống (DevOps, platform), bị tấn công (security), sai mà không ai hay (testing).
 3. **Bạn muốn đi xa bàn phím đến đâu?** FDE và SA dành nhiều thời gian cho con người và tài liệu. DevOps, data, security gần với hệ thống hơn.
 
 Chọn **một** hướng chính, đi hết 12 tuần đầu rồi mới đánh giá lại. Hai hướng cùng lúc với 8–10 giờ mỗi tuần thường kết thúc bằng không hướng nào.
 
-### Nền chung cho cả chín hướng
+### Nền chung cho cả mười hướng
 
 Trước khi vào bất kỳ hướng nào, hãy chắc các mục sau. Thiếu mục nào thì bù trong 4–6 tuần đầu:
 
@@ -256,7 +257,7 @@ Trước khi vào bất kỳ hướng nào, hãy chắc các mục sau. Thiếu 
 - **Mạng cơ bản**: DNS, HTTP, TLS, cổng, tường lửa.
 - **SQL**: join, group by, window function, đọc kế hoạch thực thi.
 - **Docker**: viết Dockerfile, chạy nhiều container. Xem [Docker cơ bản]({% post_url 2022-03-05-docker-co-ban %}).
-- **Kiểm thử**: viết unit test và test tích hợp như một phần của công việc.
+- **Kiểm thử**: viết unit test và test tích hợp như một phần của công việc. Học có hệ thống ở [bài 10: Testing]({% post_url 2027-01-10-lo-trinh-lap-trinh-vien-2027-10-testing %}).
 - **Dùng AI hỗ trợ lập trình có kiểm soát**: giao việc nhỏ, đọc hết code trước khi nhận. Xem [vai trò của kỹ sư phần mềm trong kỷ nguyên AI]({% post_url 2026-10-15-the-software-engineers-role-in-the-ai-era %}).
 - **Đọc tiếng Anh kỹ thuật** và viết được một trang tài liệu rõ ràng.
 
