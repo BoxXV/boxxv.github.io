@@ -1,0 +1,129 @@
+{::nomarkdown}
+{% comment %}
+  Bảng so sánh sản phẩm: thẻ sản phẩm nằm ngang (bám theo khi cuộn), mục "nên chọn" và các nhóm thông số thu gọn/mở ra.
+  Dữ liệu khai báo trong front matter (khối compare), cách dùng xem mục 13 của _docs/dinh-dang-bai-viet.md.
+  Không cần JavaScript. Mỗi bài dùng một lần, hợp nhất với 2 sản phẩm.
+{% endcomment %}
+{% assign cmp = page.compare %}
+<div class="compare" style="--cmp-n: {{ cmp.products.size }}">
+	<div class="cmp-head cmp-grid">
+		<div class="cmp-label">{{ cmp.label | default: "So sánh sản phẩm" }}</div>
+		{% for p in cmp.products %}
+		<div class="cmp-product">
+			<div class="cmp-photo">
+				{% if p.badge %}<span class="cmp-badge">{{ p.badge }}</span>{% endif %}
+				{% if p.image %}<img src="{{ p.image | prepend: site.baseurl }}" alt="{{ p.alt | default: p.name | escape }}">{% endif %}
+			</div>
+			<div class="cmp-name">{% if p.url %}<a href="{{ p.url }}">{{ p.name }}</a>{% else %}{{ p.name }}{% endif %}</div>
+			<div class="cmp-price">{{ p.price }}</div>
+		</div>
+		{% endfor %}
+	</div>
+
+	{% if cmp.verdict %}
+	<details class="cmp-box" open>
+		<summary>{{ cmp.verdict.title }}</summary>
+		{% if cmp.verdict.text %}<p class="cmp-verdict">{{ cmp.verdict.text }}</p>{% endif %}
+		<div class="cmp-row cmp-grid">
+			<div class="cmp-label">{{ cmp.verdict.label | default: "Phù hợp nếu bạn" }}</div>
+			{% for list in cmp.verdict.items %}
+			<ul class="cmp-cell" aria-label="{{ cmp.products[forloop.index0].name | escape }}">
+				{% for item in list %}<li>{{ item }}</li>{% endfor %}
+			</ul>
+			{% endfor %}
+		</div>
+	</details>
+	{% endif %}
+
+	<div class="cmp-bar">
+		<span class="cmp-legend">Nhỉnh hơn</span>
+		<label><input type="checkbox" class="cmp-diff"> Chỉ xem điểm khác nhau</label>
+	</div>
+
+	{% for g in cmp.groups %}
+	{% assign g_same = true %}
+	{% for r in g.rows %}{% assign uniq = r.values | uniq %}{% if uniq.size > 1 %}{% assign g_same = false %}{% endif %}{% endfor %}
+	<details class="cmp-box{% if g_same %} is-same{% endif %}"{% unless g.open == false %} open{% endunless %}>
+		<summary>{{ g.title }}</summary>
+		<div role="table" aria-label="{{ g.title | escape }}">
+			<div role="row" class="sr-only">
+				<span role="columnheader">Thông số</span>
+				{% for p in cmp.products %}<span role="columnheader">{{ p.name }}</span>{% endfor %}
+			</div>
+			{% for r in g.rows %}
+			{% assign uniq = r.values | uniq %}
+			<div role="row" class="cmp-row cmp-grid{% if uniq.size == 1 %} is-same{% endif %}">
+				<div role="rowheader" class="cmp-label">{{ r.label }}{% if r.hint %}<small>{{ r.hint }}</small>{% endif %}</div>
+				{% for v in r.values %}
+				<div role="cell" class="cmp-cell"><div class="cmp-value{% if r.best == forloop.index %} is-best{% endif %}">{{ v }}{% if r.best == forloop.index %}<span class="sr-only"> (nhỉnh hơn)</span>{% endif %}</div></div>
+				{% endfor %}
+			</div>
+			{% endfor %}
+		</div>
+	</details>
+	{% endfor %}
+</div>
+<link href="https://fonts.googleapis.com/css?family=Open+Sans:400&amp;subset=latin-ext,vietnamese" rel="stylesheet">
+<style>
+	.compare { --cmp-photo: 210px; --cmp-line: #e5e7eb; margin: 30px 0; font-family: "Open Sans", "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 15px; line-height: 1.5; color: #222; }
+	.cmp-grid { display: grid; grid-template-columns: 150px repeat(var(--cmp-n), minmax(0, 1fr)); }
+	.cmp-grid > * + * { border-left: 1px solid var(--cmp-line); }
+	.cmp-label { padding: 14px 12px 14px 18px; font-size: 13px; color: #555; }
+	.cmp-label small { display: block; font-size: 12px; color: #6b6b6b; }
+
+	/* Thẻ sản phẩm: khi cuộn, phần ảnh trượt khỏi màn hình, chỉ còn tên và giá bám ở mép trên */
+	.cmp-head { position: sticky; top: calc(-1 * var(--cmp-photo)); z-index: 2; border: 1px solid var(--cmp-line); border-radius: 8px; background: #fff; box-shadow: 0 2px 6px rgba(0, 0, 0, .06); transition: transform .3s; }
+	.cmp-head .cmp-label { align-self: center; border: 0; }
+	.cmp-product { min-width: 0; padding-bottom: 12px; }
+	.cmp-photo { position: relative; display: flex; align-items: center; justify-content: center; height: var(--cmp-photo); padding: 34px 12px 8px; }
+	.cmp-photo img { max-width: 100%; max-height: 100%; margin: 0; }
+	.cmp-badge { position: absolute; top: 12px; left: 16px; padding: 2px 10px; border-radius: 20px; background: #14794a; color: #fff; font-size: 12px; font-weight: 600; }
+	.cmp-name { padding: 6px 16px 0; font-size: 16px; font-weight: 600; line-height: 1.35; }
+	.cmp-name a, .cmp-name a:visited { color: #222; text-decoration: none; }
+	.cmp-name a:hover, .cmp-name a:focus { color: #1177cc; }
+	.cmp-price { padding: 0 16px; font-size: 17px; font-weight: 600; color: #c8102e; }
+
+	.cmp-box { margin-top: 12px; border: 1px solid var(--cmp-line); border-radius: 8px; background: #fff; }
+	.cmp-box summary { display: flex; align-items: center; gap: 10px; padding: 14px 18px; font-size: 15px; font-weight: 600; text-transform: uppercase; cursor: pointer; list-style: none; scroll-margin-top: 90px; }
+	.cmp-box summary::-webkit-details-marker { display: none; }
+	.cmp-box summary::before { content: ""; flex: none; width: 24px; height: 24px; border: 1px solid #ccc; border-radius: 50%; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23444' stroke-width='2'%3E%3Cpath d='M8 10.5l4 4 4-4'/%3E%3C/svg%3E") center / 22px no-repeat; }
+	.cmp-box[open] > summary::before { transform: rotate(180deg); }
+	.cmp-box summary:hover { color: #1177cc; }
+	.cmp-row { border-top: 1px solid var(--cmp-line); }
+	.cmp-cell { min-width: 0; margin: 0; padding: 14px 16px; overflow-wrap: break-word; }
+	.cmp-value, .cmp-cell li { position: relative; padding-left: 20px; list-style: none; }
+	.cmp-cell li + li { margin-top: 8px; }
+	.cmp-value::before, .cmp-cell li::before { content: ""; position: absolute; top: .65em; left: 5px; width: 4px; height: 4px; border-radius: 50%; background: #999; }
+	.cmp-value.is-best { font-weight: 600; }
+	.cmp-value.is-best::before { content: "\2713"; top: 0; left: 0; width: auto; height: auto; background: none; color: #14794a; font-weight: 600; }
+	.cmp-verdict { margin: 0; padding: 0 18px 16px; line-height: 1.6; }
+
+	.cmp-bar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 20px; margin: 20px 0 0; padding: 0 4px; font-size: 14px; color: #555; }
+	.cmp-bar label { margin: 0; font-weight: inherit; cursor: pointer; }
+	.cmp-bar input { margin: 0 6px 0 0; vertical-align: -1px; }
+	.cmp-legend::before { content: "\2713"; margin-right: 6px; color: #14794a; font-weight: 600; }
+	.compare:has(.cmp-diff:checked) .is-same { display: none; }
+
+	/* Điện thoại: tên thông số nằm trên, hai sản phẩm vẫn đứng cạnh nhau */
+	@media (max-width: 767px) {
+		.compare { --cmp-photo: 140px; font-size: 14px; }
+		.cmp-grid { grid-template-columns: repeat(var(--cmp-n), minmax(0, 1fr)); }
+		.cmp-head .cmp-label { display: none; }
+		.cmp-head .cmp-label + .cmp-product { border-left: 0; }
+		.cmp-row .cmp-label { grid-column: 1 / -1; padding: 10px 12px 0; }
+		.cmp-row .cmp-label small { display: inline; margin-left: 6px; }
+		.cmp-row .cmp-label + .cmp-cell { border-left: 0; }
+		.cmp-cell { padding: 6px 12px 12px; }
+		.cmp-badge { top: 8px; left: 12px; }
+		.cmp-name { padding: 4px 12px 0; font-size: 14px; }
+		.cmp-price { padding: 0 12px; font-size: 15px; }
+		.cmp-box summary { padding: 12px; }
+		.cmp-verdict { padding: 0 12px 12px; }
+	}
+	/* Menu của blog hiện lại khi cuộn lên: đẩy tên và giá xuống dưới menu */
+	@media (min-width: 1170px) {
+		.navbar-custom.is-visible ~ article .cmp-head.cmp-grid { top: calc(61px - var(--cmp-photo)); }
+	}
+	@media (prefers-reduced-motion: reduce) { .cmp-head { transition: none; } }
+</style>
+{:/nomarkdown}

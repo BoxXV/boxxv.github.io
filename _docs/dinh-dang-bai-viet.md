@@ -209,3 +209,40 @@ Quy tắc chung, áp dụng cho **mọi bài mới** và **khi sửa bài cũ**.
 - [ ] Ảnh nằm trong `img/<năm>/`, link ảnh bắt đầu bằng `/`.
 - [ ] Có `## Nguồn tham khảo` nếu bài dựa trên tài liệu bên ngoài.
 - [ ] File UTF-8, xuống dòng LF.
+
+## 13. Bài so sánh sản phẩm
+
+Dùng `_includes/compare.html` khi so sánh **2 sản phẩm**: thẻ ảnh, tên, giá ở trên (tên và giá bám theo khi cuộn), mục "nên chọn", rồi các nhóm thông số thu gọn được. Bài mẫu: `_posts/2026-12-23-lua-chon-xe-dap-gap-4-trieu.md`.
+
+Khai báo dữ liệu trong front matter, rồi đặt `{% include compare.html %}` vào chỗ cần hiện (mỗi bài một lần):
+
+```yaml
+compare:
+  label: "So sánh xe đạp gập"
+  products:            # thứ tự ở đây là thứ tự cột
+  - name: "Sản phẩm A"
+    price: "3.990.000đ"
+    image: "/img/2026/thu-muc/a.jpg"   # nền trắng, hai ảnh cùng kích thước
+    url: "https://..."                 # tùy chọn
+  - name: "Sản phẩm B"
+    price: "4.100.000đ"
+    image: "/img/2026/thu-muc/b.jpg"
+    badge: "Nên mua"                   # tùy chọn
+  verdict:             # tùy chọn
+    title: "Nên chọn xe nào?"
+    text: "Kết luận trong một câu."
+    items:             # mỗi sản phẩm một danh sách
+    - ["Lý do chọn A"]
+    - ["Lý do chọn B"]
+  groups:
+  - title: "Tên nhóm"
+    open: false        # tùy chọn, mặc định mở sẵn
+    rows:
+    - label: "Cân nặng"
+      hint: "Ghi chú nhỏ"              # tùy chọn
+      values: ["16,2 kg", "13,5 kg"]
+      best: 2                          # tùy chọn: cột nhỉnh hơn, tính từ 1
+```
+
+- Chỉ đặt `best` khi hơn kém rõ ràng; không có số liệu thì ghi "Chưa công bố".
+- Dòng có các giá trị giống hệt nhau tự ẩn khi người đọc chọn "Chỉ xem điểm khác nhau".
