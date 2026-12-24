@@ -20,7 +20,7 @@ series: "Lộ trình cho lập trình viên 2027"
 series_order: 10
 ---
 
-> Bài 10 của series, dành cho lập trình viên đã đi làm và muốn biết chắc code của mình chạy đúng, kể cả phần do AI viết. Lộ trình chính khoảng 30 tuần với 8–10 giờ mỗi tuần, nhánh SDET thêm khoảng 12 tuần; các con số này là ước lượng. Ví dụ dùng C#, TypeScript và Java. Code TypeScript và Java (JUnit 5.10) đã chạy thử. Code C# mới chạy phần logic và câu lệnh `Assert`, chưa chạy qua trình chạy test của xUnit. Phiên bản công cụ kiểm tra ngày 23/12/2026.
+> Bài 10 của series, dành cho lập trình viên đã đi làm và muốn biết chắc code của mình chạy đúng, kể cả phần do AI viết. Lộ trình chính khoảng 30 tuần với 8–10 giờ mỗi tuần, chuyên đề cân bằng tải thêm 4 tuần, nhánh SDET thêm khoảng 12 tuần; các con số này là ước lượng. Ví dụ dùng C#, TypeScript và Java. Code TypeScript và Java (JUnit 5.10) đã chạy thử. Code C# mới chạy phần logic và câu lệnh `Assert`, chưa chạy qua trình chạy test của xUnit. Phiên bản công cụ kiểm tra ngày 23/12/2026.
 
 ## Vì sao lập trình viên cần học kiểm thử trong 2027
 
@@ -110,6 +110,7 @@ Test hồi quy không phải một công cụ riêng mà là một quy tắc: **
 | Loại | Cần khi |
 |---|---|
 | Hiệu năng, tải | Có giờ cao điểm, có cam kết tốc độ |
+| **Cân bằng tải** (load balancing) | Chạy từ hai máy chủ trở lên, xem [phần riêng](#kiểm-thử-cân-bằng-tải-load-balancing) |
 | Hợp đồng (contract) | Nhiều dịch vụ do nhiều đội viết |
 | Khả năng tiếp cận (accessibility) | Có giao diện cho công chúng |
 | So sánh hình ảnh (visual) | Có thư viện giao diện dùng chung |
@@ -629,6 +630,8 @@ Các test bảo mật khác nên có trong bộ test thường ngày:
 - Dữ liệu trong database phải nhiều gần như thật. Truy vấn nhanh với 100 dòng không nói lên gì.
 - Báo trước cho người vận hành, và không bắn tải vào dịch vụ của bên thứ ba.
 
+**Cân bằng tải:** nếu hệ thống chạy từ hai máy chủ trở lên, học tiếp phần [kiểm thử cân bằng tải](#kiểm-thử-cân-bằng-tải-load-balancing) sau giai đoạn này.
+
 **Khả năng tiếp cận:** axe-core tích hợp được vào Playwright và bắt được nhiều lỗi kỹ thuật như thiếu nhãn, tương phản thấp. Phần còn lại phải thử tay: chỉ dùng bàn phím, bật trình đọc màn hình.
 
 **So sánh hình ảnh:** hữu ích cho thư viện giao diện. Chạy trong container cố định, vì phông chữ khác nhau giữa các máy cũng làm test đỏ.
@@ -798,6 +801,632 @@ Viết test cho các ca đã duyệt, theo mẫu trong thư mục test/ hiện c
 
 **Cổng tự động trong CI** bổ sung cho mắt người: chặn khi có test bị thêm `skip`, khi tổng số test giảm mà không có giải thích, khi mutation score của file thay đổi dưới ngưỡng, và đánh dấu để người xem kỹ khi một pull request sửa cả code lẫn kỳ vọng của test cũ.
 
+## Kiểm thử cân bằng tải (load balancing)
+
+Khi hệ thống chạy từ hai máy chủ trở lên, có thêm một thành phần quyết định khách nào đi vào máy nào. Cấu hình của nó thường chỉ vài chục dòng, hiếm khi có test, và chỉ lộ lỗi đúng lúc một máy hỏng. Phần này là một chuyên đề khoảng **4 tuần**, học sau giai đoạn 6.
+
+Mọi con số bên dưới đo trên NGINX 1.30.9 với ba máy chủ giả chạy bằng tiến trình trên một máy tính. File Docker Compose mới kiểm tra cú pháp, chưa chạy vì môi trường viết bài không có Docker.
+
+### Khác gì với test tải
+
+| | Test tải (load testing) | Test cân bằng tải (load balancing testing) |
+|---|---|---|
+| Câu hỏi | Hệ thống chịu được bao nhiêu? | Khách có được chia đúng, và có được cứu khi một máy hỏng? |
+| Cần nhiều tải không | Có | Không, vài trăm yêu cầu là đủ cho phần lớn ca |
+| Kết quả | Biểu đồ, ngưỡng p95 | Đạt hoặc không đạt |
+| Chạy khi | Hằng đêm, trước mùa cao điểm | Mỗi lần sửa cấu hình |
+
+Hai loại gặp nhau ở một câu hỏi: **mất một máy thì các máy còn lại có gánh nổi không?** Ba máy đang chạy ở mức 70%, mất một máy thì hai máy còn lại phải gánh 105%. Cân bằng tải hoàn hảo cũng không cứu được.
+
+### Kiến thức cần biết
+
+| Khái niệm | Cần hiểu | Lỗi hay gặp |
+|---|---|---|
+| **Tầng 4 và tầng 7** | Tầng 4 chia theo kết nối, tầng 7 chia theo từng yêu cầu HTTP | gRPC và HTTP/2 dồn mọi yêu cầu vào một kết nối, nên chia ở tầng 4 thì một máy nhận hết |
+| **Thuật toán** | Lần lượt, theo trọng số, ít kết nối nhất, theo hàm băm | Trọng số tạm lúc thử nghiệm bị bỏ quên |
+| **Kiểm tra sức khỏe** | Thụ động: thấy lỗi mới loại máy. Chủ động: hỏi định kỳ | Endpoint kiểm tra cả database dùng chung: database chậm một chút là mọi máy cùng bị loại |
+| **Chuyển máy** (failover) | Gửi lại yêu cầu sang máy khác | Gửi lại cả yêu cầu tạo đơn, khách có hai đơn |
+| **Thời gian chờ** | Chờ kết nối và chờ trả lời là hai số khác nhau | NGINX mặc định chờ trả lời **60 giây** |
+| **Giữ phiên** (sticky session) | Khách cũ về máy cũ | Giỏ hàng lưu trong bộ nhớ của máy, máy tắt là mất |
+| **Rút khách** (draining) | Ngừng nhận khách mới, làm xong việc dở rồi mới tắt | Triển khai bản mới làm rớt yêu cầu đang xử lý |
+| **IP của khách** | Ứng dụng thấy IP của load balancer, IP thật nằm trong `X-Forwarded-For` | Tin giá trị khách tự gửi lên |
+| **Điểm chết duy nhất** | Bản thân load balancer cũng có thể hỏng | Ba máy chủ, một load balancer |
+
+Ba điều dễ nhầm với NGINX:
+
+- **Bản miễn phí không có kiểm tra sức khỏe chủ động.** Nó chỉ loại máy sau khi một yêu cầu thật thất bại. HAProxy bản miễn phí thì có.
+- **Mã 503 không tự được coi là lỗi.** Phải ghi `http_503` trong `proxy_next_upstream`.
+- **Giữ phiên bằng `sticky` đã miễn phí từ bản 1.29.6.** Nhiều hướng dẫn cũ vẫn ghi phải mua bản thương mại.
+
+Phía ứng dụng cần có endpoint kiểm tra sức khỏe đúng nghĩa, xem bài [Health Checks trong .NET 8]({% post_url 2024-11-25-implementing-health-checks-in-net-8 %}).
+
+### Lộ trình tổng quan cho cân bằng tải
+
+```mermaid
+flowchart LR
+    A["Tuần 1<br>Dựng cụm,<br>chia đều"] --> B["Tuần 2<br>Sự cố,<br>test thủ công"] --> C["Tuần 3<br>Test tự động,<br>CI"] --> D["Tuần 4<br>Dưới tải,<br>triển khai"]
+```
+
+| Tuần | Trọng tâm | Kết quả phải có |
+|---|---|---|
+| 1 | Khái niệm, dựng cụm ba máy | Giải thích được từng dòng cấu hình |
+| 2 | Gây sự cố bằng tay | Bảng 8 ca thủ công có kết quả thật |
+| 3 | Biến ca thủ công thành test tự động | Bộ test chạy trong CI, bắt được lỗi cài sẵn |
+| 4 | Sự cố khi đang có tải, triển khai không gián đoạn | Kịch bản k6 có ngưỡng, báo cáo một trang |
+
+### Lộ trình chi tiết cho cân bằng tải
+
+**Tuần 1: dựng cụm**
+
+- **Học:** tầng 4 và tầng 7, các thuật toán, cách đọc `upstream` và `location`.
+- **Làm:** chạy cụm mẫu bên dưới, thử ba thuật toán, xem số lượt mỗi máy nhận.
+- **Qua khi:** đoán đúng kết quả chia trước khi chạy lệnh.
+
+**Tuần 2: gây sự cố bằng tay**
+
+- **Học:** kiểm tra sức khỏe, thời gian chờ, chuyển máy, phân biệt máy **tắt** và máy **treo**.
+- **Làm:** chạy đủ 8 ca thủ công, sau đó chạy lại trên môi trường thử của dự án thật.
+- **Qua khi:** nói được khách sẽ thấy gì, trong bao nhiêu giây, ở từng loại sự cố.
+
+**Tuần 3: tự động hóa**
+
+- **Học:** viết máy chủ giả, dùng đúng file cấu hình thật trong test, cài lỗi để kiểm tra test.
+- **Làm:** bộ test 8 ca, đưa vào CI, chỉ chạy khi file cấu hình thay đổi.
+- **Qua khi:** đồng nghiệp sửa sai cấu hình thì pull request báo đỏ.
+
+**Tuần 4: dưới tải**
+
+- **Học:** k6, ngưỡng theo từng máy, rút khách, sức chứa khi mất một máy.
+- **Làm:** bắn tải đều, tắt rồi treo một máy, triển khai bản mới giữa lúc có tải.
+- **Qua khi:** có báo cáo một trang ghi rõ hệ thống chịu được gì và chưa chịu được gì.
+
+### Cụm mẫu dùng cho mọi ví dụ
+
+File `nginx.conf`:
+
+```nginx
+worker_processes 2;
+events {}
+http {
+  upstream ung_dung {
+    zone ung_dung 64k;                      # các worker dùng chung trạng thái
+    sticky cookie may_chu path=/ httponly;  # cần NGINX 1.29.6 trở lên
+    server app1:80 max_fails=1 fail_timeout=2s;
+    server app2:80 max_fails=1 fail_timeout=2s;
+    server app3:80 max_fails=1 fail_timeout=2s;
+  }
+  server {
+    listen 8088;
+    location / {
+      proxy_pass http://ung_dung;
+      proxy_connect_timeout 1s;
+      proxy_read_timeout 2s;                # mặc định là 60 giây
+      proxy_next_upstream error timeout http_503;
+      proxy_next_upstream_tries 2;
+      proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    }
+  }
+}
+```
+
+File `compose.yaml`, dùng `traefik/whoami` làm máy chủ vì nó trả về tên của mình:
+
+```yaml
+services:
+  app1: { image: "traefik/whoami:v1.12.0", command: "--name app1" }
+  app2: { image: "traefik/whoami:v1.12.0", command: "--name app2" }
+  app3: { image: "traefik/whoami:v1.12.0", command: "--name app3" }
+  lb:
+    image: nginx:1.30
+    ports: ["8088:8088"]
+    volumes: ["./nginx.conf:/etc/nginx/nginx.conf:ro"]
+    depends_on: [app1, app2, app3]
+```
+
+### Tạo test tự động
+
+**Nguyên tắc: test đúng file cấu hình sẽ chạy thật.** Chép cấu hình sang một bản riêng cho test thì chỉ kiểm tra được bản chép. File hỗ trợ dưới đây đọc `nginx.conf` của dự án và chỉ thay địa chỉ máy chủ.
+
+File `test/cum.ts`:
+
+```typescript
+import { spawn, spawnSync } from "node:child_process";
+import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import { createServer, type Server } from "node:http";
+
+export const URL_LB = "http://localhost:8088/";
+
+/** Máy chủ ứng dụng giả: bật tắt được, đếm được số đơn đã ghi. */
+export class MayChu {
+  soDon = 0;
+  kieu: "khoe" | "loi-503" | "treo" | "sap-sau-khi-ghi" = "khoe";
+  private server?: Server;
+  constructor(readonly ten: string, readonly cong: number) {}
+
+  async bat() {
+    this.server = createServer((req, res) => {
+      if (this.kieu === "treo") return;          // nhận kết nối rồi im lặng
+      if (this.kieu === "loi-503") return void res.writeHead(503).end();
+      if (req.method === "POST") this.soDon++;   // coi như đã ghi database
+      if (this.kieu === "sap-sau-khi-ghi") return void req.socket.destroy();
+      res.end(this.ten);
+    });
+    await new Promise<void>((ok) => this.server!.listen(this.cong, ok));
+  }
+  async tat() {
+    if (!this.server?.listening) return;
+    const xong = new Promise((ok) => this.server!.close(ok));
+    this.server.closeAllConnections();
+    await xong;
+  }
+}
+
+/** Chạy NGINX với đúng file cấu hình của dự án, chỉ đổi địa chỉ máy chủ. */
+export async function batNginx(cacMay: MayChu[]) {
+  let conf = readFileSync("nginx.conf", "utf8");
+  for (const { ten, cong } of cacMay) {
+    conf = conf.replaceAll(`${ten}:80`, `127.0.0.1:${cong}`);
+  }
+  const thuMuc = mkdtempSync("/tmp/lb-");
+  mkdirSync(`${thuMuc}/logs`);
+  writeFileSync(`${thuMuc}/nginx.conf`, `daemon off; pid nginx.pid;\n${conf}`);
+
+  const nginx = process.env.NGINX_BIN ?? "nginx";
+  const thamSo = ["-p", thuMuc, "-c", "nginx.conf", "-e", "logs/error.log"];
+  const tienTrinh = spawn(nginx, thamSo, { stdio: "inherit" });
+  for (let i = 0; i < 50; i++) {
+    if (await fetch(URL_LB).then(() => true, () => false)) break;
+    await new Promise((ok) => setTimeout(ok, 100));
+  }
+  return {
+    napLai: () => spawnSync(nginx, [...thamSo, "-s", "reload"]).status,
+    tat: () => new Promise((ok) => {
+      tienTrinh.once("exit", ok);
+      tienTrinh.kill("SIGQUIT");
+    }),
+  };
+}
+```
+
+File `test/can-bang-tai.test.ts`:
+
+```typescript
+import { afterAll, beforeAll, beforeEach, expect, it, vi } from "vitest";
+import { batNginx, MayChu, URL_LB } from "./cum";
+
+vi.setConfig({ testTimeout: 20_000, hookTimeout: 20_000 });
+
+const cacMay = [1, 2, 3].map((i) => new MayChu(`app${i}`, 9000 + i));
+const [app1, app2, app3] = cacMay as [MayChu, MayChu, MayChu];
+let nginx: Awaited<ReturnType<typeof batNginx>>;
+
+beforeAll(async () => {
+  for (const m of cacMay) await m.bat();
+  nginx = await batNginx(cacMay);
+});
+afterAll(async () => {
+  await nginx.tat();
+  for (const m of cacMay) await m.tat();
+});
+
+/**
+ * Gửi n yêu cầu, mỗi yêu cầu một kết nối mới, như n khách khác nhau.
+ * Trả về số lượt của từng máy và số lỗi.
+ */
+async function gui(n: number, headers: Record<string, string> = {}) {
+  const dem: Record<string, number> = { app1: 0, app2: 0, app3: 0, loi: 0 };
+  for (let i = 0; i < n; i++) {
+    const r = await fetch(URL_LB, {
+      headers: { ...headers, connection: "close" },
+    }).catch(() => undefined);
+    const ten = r?.ok ? await r.text() : "loi";
+    dem[ten] = (dem[ten] ?? 0) + 1;
+  }
+  return dem;
+}
+
+beforeEach(async () => {
+  for (const m of cacMay) {
+    m.soDon = 0;
+    m.kieu = "khoe";
+    await m.tat();
+    await m.bat();
+  }
+  await vi.waitFor(async () => {           // chờ cả ba máy được nhận lại
+    const d = await gui(9);
+    expect(Math.min(d.app1!, d.app2!, d.app3!)).toBeGreaterThan(0);
+  }, 5_000);
+});
+
+it("chia đều cho ba máy", async () => {
+  const dem = await gui(300);
+  for (const m of cacMay) expect(dem[m.ten]).toBeGreaterThanOrEqual(90);
+  expect(dem.loi).toBe(0);
+});
+
+it("một máy sập giữa chừng, khách không thấy lỗi", async () => {
+  const dangGui = gui(300);
+  await app2.tat();
+  expect((await dangGui).loi).toBe(0);
+  expect((await gui(30)).app2).toBe(0);
+});
+
+it("máy sống lại thì nhận việc trở lại trong 5 giây", async () => {
+  await app2.tat();
+  await gui(30);
+  await app2.bat();
+  await vi.waitFor(async () => {
+    expect((await gui(6)).app2).toBeGreaterThan(0);
+  }, 5_000);
+});
+
+it("máy còn sống nhưng trả lỗi 503 thì bị bỏ qua", async () => {
+  app2.kieu = "loi-503";
+  expect((await gui(60)).loi).toBe(0);
+});
+
+it("một máy bị treo, khách chờ không quá 3 giây", async () => {
+  app2.kieu = "treo";
+  const batDau = Date.now();
+  expect((await gui(6)).loi).toBe(0);
+  expect(Date.now() - batDau).toBeLessThan(3_000);
+}, 70_000);
+
+it("không gửi lại yêu cầu POST, để khách không bị tạo hai đơn", async () => {
+  for (const m of cacMay) m.kieu = "sap-sau-khi-ghi";
+  const r = await fetch(URL_LB, { method: "POST", body: "{}" });
+  expect(r.status).toBe(502);
+  expect(app1.soDon + app2.soDon + app3.soDon).toBe(1);
+});
+
+it("khách cũ về đúng máy cũ, máy đó sập vẫn được phục vụ", async () => {
+  const lanDau = await fetch(URL_LB);
+  const ten = await lanDau.text();
+  const headers = { cookie: lanDau.headers.getSetCookie()[0]?.split(";")[0] ?? "" };
+  expect((await gui(20, headers))[ten]).toBe(20);
+
+  await cacMay.find((m) => m.ten === ten)!.tat();
+  expect((await gui(20, headers)).loi).toBe(0);
+});
+
+it("nạp lại cấu hình khi đang có khách, không rớt yêu cầu nào", async () => {
+  const dangGui = gui(500);
+  expect(nginx.napLai()).toBe(0);
+  expect((await dangGui).loi).toBe(0);
+});
+```
+
+Chạy bằng `npx vitest run` trên Linux, macOS hoặc WSL, với Node.js và NGINX 1.29.6 trở lên đã cài. Đặt biến `NGINX_BIN` nếu NGINX nằm ở chỗ khác. Cả bộ mất khoảng 20 giây, phần lớn là chờ máy hỏng được nhận lại.
+
+**Bộ test này có bắt được lỗi không?** Cài lần lượt tám lỗi cấu hình thường gặp, cả tám đều bị phát hiện:
+
+| Lỗi cài vào `nginx.conf` | Hậu quả với khách | Test báo đỏ |
+|---|---|---|
+| Quên `weight=5` ở một máy | Một máy quá tải | Chia đều |
+| Quên `down` ở một máy | Trả tiền cho máy không làm gì | Cả 8, ngay ở bước chuẩn bị |
+| `proxy_next_upstream off` | Thấy lỗi khi một máy sập | 4 test |
+| Thiếu `http_503` | Thấy lỗi 503 | Máy trả 503 |
+| Thêm `non_idempotent` | **Có hai đơn hàng** | Không gửi lại POST |
+| Thiếu `proxy_read_timeout` | **Chờ hơn 60 giây** | Máy bị treo |
+| Thiếu `sticky` | Bị đăng xuất nếu phiên lưu trên máy | Khách cũ về đúng máy cũ |
+| `fail_timeout=60s` | Máy đã sửa xong vẫn bị bỏ không | 6 test, đầu tiên là máy sống lại |
+
+**Một test chập chờn thật khi viết bài.** Bản đầu của test cuối thỉnh thoảng báo đỏ dù cấu hình đúng. Đo riêng: qua 60 lần nạp lại cấu hình, client dùng lại kết nối cũ gặp 7 lỗi trên 9.000 yêu cầu, client mở kết nối mới gặp 0 lỗi. NGINX đóng kết nối cũ đúng lúc client định dùng tiếp. Vì vậy hàm `gui` mở kết nối mới cho mỗi yêu cầu, và sau khi sửa, 12 lần chạy liên tiếp đều xanh. Với hệ thống thật, đây là lời nhắc rằng dịch vụ gọi nhau qua kết nối giữ lâu cần tự thử lại những yêu cầu an toàn.
+
+**Test dưới tải với k6.** Đếm số lượt theo từng máy và đặt ngưỡng cho từng máy:
+
+```javascript
+import http from "k6/http";
+import { Counter } from "k6/metrics";
+
+const luot = new Counter("luot_theo_may");
+
+export const options = {
+  scenarios: {
+    deu_tay: {
+      executor: "constant-arrival-rate",
+      rate: 200, timeUnit: "1s", duration: "60s",
+      preAllocatedVUs: 200,
+    },
+  },
+  noConnectionReuse: true,          // mỗi yêu cầu là một khách mới
+  thresholds: {
+    http_req_failed: ["rate<0.001"],
+    // max để lộ những khách phải chờ máy treo
+    http_req_duration: ["p(95)<300", "max<3000"],
+    // k6 không kịp bắn thì kết quả không đáng tin
+    dropped_iterations: ["count<1"],
+    "luot_theo_may{may:app1}": ["count>1000"],
+    "luot_theo_may{may:app2}": ["count>1000"],
+    "luot_theo_may{may:app3}": ["count>1000"],
+  },
+};
+
+export default function () {
+  const r = http.get(__ENV.URL || "http://localhost:8088/");
+  const may = /^Name: (\S+)/m.exec(r.body || "");
+  luot.add(1, { may: may ? may[1] : "loi" });
+}
+```
+
+Chạy `k6 run tai.js`, rồi gây sự cố ở cửa sổ khác trong lúc k6 đang bắn. Kết quả đo với 12.000 yêu cầu trong một phút:
+
+| Tình huống | Lỗi | p95 | Lâu nhất | Lượt của app2 |
+|---|---|---|---|---|
+| Tắt app2 trong 20 giây | 0% | dưới 1 ms | 12 ms | 2.608, hai máy kia khoảng 4.697 |
+| **Treo** app2 trong 20 giây | 0% | dưới 1 ms | **2 giây** | 2.590, hai máy kia khoảng 4.705 |
+
+Dòng thứ hai là bài học của cả phần này. Lỗi 0% và p95 rất đẹp, trong khi **137 khách phải chờ 2 giây**. Chỉ nhìn p95 thì không ai biết. Vì vậy kịch bản có thêm ngưỡng `max`.
+
+**Đưa vào CI**, chỉ chạy khi có thay đổi liên quan (đoạn này chưa chạy thử):
+
+```yaml
+name: can-bang-tai
+on:
+  pull_request:
+    paths: ["nginx.conf", "test/**"]
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 24 }
+      - name: Cài NGINX bản ổn định từ nginx.org
+        run: |
+          K=/usr/share/keyrings/nginx-archive-keyring.gpg
+          REPO=https://nginx.org/packages/ubuntu
+          curl -fsSL https://nginx.org/keys/nginx_signing.key \
+            | gpg --dearmor | sudo tee $K > /dev/null
+          echo "deb [signed-by=$K] $REPO $(lsb_release -cs) nginx" \
+            | sudo tee /etc/apt/sources.list.d/nginx.list
+          sudo apt-get update && sudo apt-get install -y nginx
+          sudo systemctl stop nginx
+      - run: npm ci && npx vitest run
+```
+
+Bản NGINX có sẵn của Ubuntu 24.04 là 1.24, chưa có `sticky`, nên phải cài từ kho của nginx.org.
+
+**Dùng load balancer khác thì sao?** Danh sách ca giữ nguyên, chỉ đổi cách dựng:
+
+| Hệ thống | Cách tự động hóa |
+|---|---|
+| HAProxy | Giống trên, thay lệnh chạy và file cấu hình |
+| Kubernetes | Dựng cụm bằng kind trong CI, xóa pod thay cho tắt máy |
+| Load balancer trên cloud | Môi trường thử riêng tạo bằng Terraform, chạy hằng đêm vì dựng lâu |
+
+### Tạo test thủ công
+
+Test thủ công không thừa khi đã có test tự động. Nó dùng để **hiểu** hệ thống lần đầu, để thử trên môi trường gần giống thật, và để nhìn những thứ máy không nhìn: màn hình khách thấy gì, cảnh báo có kêu không, người trực có biết phải làm gì không.
+
+Các lệnh dưới đây chạy trong Bash. Trên Windows dùng Git Bash hoặc WSL. Lệnh đếm số lượt mỗi máy, dùng lại ở nhiều ca:
+
+```bash
+docker compose up -d
+for i in $(seq 1 30); do curl -s localhost:8088 | grep '^Name'; done | sort | uniq -c
+```
+
+| Mã | Thao tác | Mong đợi | Kết quả đo cho bài |
+|---|---|---|---|
+| TC1 | Chạy lệnh đếm | Mỗi máy khoảng 10 lượt | 10, 10, 10 |
+| TC2 | `docker compose stop app2`, chạy lệnh đếm | Không lỗi, app2 không có lượt nào | 15, 0, 15 |
+| TC3 | `docker compose start app2`, chờ 3 giây, đếm lại | app2 nhận việc trở lại | 10, 9, 11 |
+| TC4 | `docker compose pause app2`, đo thời gian 6 yêu cầu, rồi `unpause` | Không lỗi, chậm nhất khoảng 2 giây | Một yêu cầu 2,0 giây, năm yêu cầu dưới 1 ms |
+| TC5 | Gửi 10 lần với cùng cookie | Cùng một máy | 10 lượt vào app1 |
+| TC6 | Gửi kèm `X-Forwarded-For: 1.2.3.4` | Ứng dụng không tin giá trị giả | Nhận `1.2.3.4, 127.0.0.1` |
+| TC7 | Tắt cả ba máy | Báo lỗi ngay, không treo | 502 sau dưới 1 ms |
+| TC8 | Gửi 3 POST chậm, tắt app2 khi đang xử lý | Không mất POST nào | **Không đạt**: một POST nhận 502 |
+
+Lệnh cho các ca cần nhiều bước:
+
+```bash
+# TC4: đo thời gian từng yêu cầu khi một máy bị treo
+docker compose pause app2
+for i in $(seq 1 6); do
+  curl -s -o /dev/null -w '%{http_code} %{time_total}s\n' localhost:8088
+done
+docker compose unpause app2
+
+# TC5: giữ cookie giữa các lần gửi
+for i in $(seq 1 10); do
+  curl -s -b c.txt -c c.txt localhost:8088 | grep '^Name'
+done | sort | uniq -c
+
+# TC6: khách tự khai IP giả
+curl -s -H 'X-Forwarded-For: 1.2.3.4' localhost:8088 | grep -i forwarded
+
+# TC8: tắt máy khi đang xử lý
+for i in 1 2 3; do
+  curl -s -o /dev/null -w 'POST %{http_code}\n' \
+    -X POST -d '{}' 'localhost:8088/?wait=1500ms' &
+done
+sleep 0.5; docker compose stop app2; wait
+```
+
+Ba điều cần đọc từ kết quả:
+
+- **TC4 khác TC2.** Máy tắt thì hệ điều hành từ chối kết nối ngay. Máy treo vẫn nhận kết nối rồi im lặng, nên khách phải chờ hết `proxy_read_timeout`. Với máy ảo hoặc container bị mất hẳn khỏi mạng, TC2 cũng có thể chậm tới `proxy_connect_timeout`.
+- **TC6:** NGINX nối IP nó thấy vào **cuối** danh sách. Ứng dụng chỉ được tin phần do load balancer của mình thêm vào, không lấy giá trị đầu tiên.
+- **TC8 không đạt vì ứng dụng, không phải vì load balancer.** `whoami` tắt ngay khi được yêu cầu dừng. Ứng dụng thật cần làm xong việc dở rồi mới tắt, và load balancer cần ngừng gửi khách mới trước đó.
+
+Mẫu ghi một ca, để người khác làm lại được:
+
+```markdown
+### TC4: Một máy bị treo
+- Mục đích: khách không phải chờ quá 3 giây khi một máy ngừng trả lời.
+- Môi trường: staging, cấu hình commit a1b2c3d
+- Chuẩn bị: ba máy khỏe, TC1 đạt.
+- Bước 1: docker compose pause app2
+- Bước 2: gửi 6 yêu cầu, ghi mã trả lời và thời gian.
+- Mong đợi: 6 mã 200, chậm nhất dưới 3 giây.
+- Cần nhìn thêm: cảnh báo có gửi đến người trực không, sau bao lâu.
+- Khôi phục: docker compose unpause app2, chạy lại TC1.
+- Kết quả thực tế:
+- Đạt / Không đạt:            Người thử:            Ngày giờ:
+```
+
+**Nên thử tay thêm trên môi trường thử thật**, với một máy bị tắt giữa chừng: đang đăng nhập, đang có hàng trong giỏ, đang tải lên file lớn, đang mở trang dùng WebSocket. Ghi lại đúng những gì khách nhìn thấy.
+
+**An toàn:** không chạy TC2, TC4, TC7, TC8 trên production khi chưa có kế hoạch, người trực và cách quay lui.
+
+### Prompt mẫu cho cân bằng tải
+
+Điểm chung của hai mẫu: đưa file cấu hình thật, nêu giới hạn bằng con số, và yêu cầu AI chứng minh test bắt được lỗi.
+
+**Tạo test tự động:**
+
+```text
+Nhiệm vụ: viết test tự động cho cân bằng tải, cấu hình trong nginx.conf đính kèm.
+
+Bối cảnh:
+- 3 máy chủ ứng dụng, chia đều. NGINX bản 1.30.
+- Yêu cầu nghiệp vụ, không suy ra từ cấu hình:
+  * Một máy hỏng: khách không thấy lỗi, chờ tối đa 3 giây.
+  * Máy sửa xong phải nhận việc lại trong 5 giây.
+  * POST /don-hang không bao giờ được tạo hai đơn.
+- Công cụ: TypeScript, Vitest. Không dùng Docker.
+
+Làm theo thứ tự:
+1. Liệt kê các ca: tình huống, cách gây ra, mong đợi bằng con số. DỪNG để tôi duyệt.
+2. Viết test. Đọc nginx.conf của dự án, chỉ thay địa chỉ máy chủ, không chép cấu hình.
+   Có đủ máy tắt, máy treo và máy trả 503, vì ba loại này hỏng khác nhau.
+3. Mỗi yêu cầu dùng một kết nối mới. Chờ theo điều kiện, không dùng sleep cố định.
+4. Cài lần lượt từng lỗi vào cấu hình, cho tôi bảng: lỗi, test nào đỏ.
+   Khôi phục sau mỗi lần.
+5. Chạy lặp 10 lần. Có lần nào đỏ thì tìm nguyên nhân, không thêm retry.
+
+Nếu cấu hình không đáp ứng yêu cầu nghiệp vụ, báo cho tôi.
+Không sửa yêu cầu cho khớp.
+```
+
+**Tạo test thủ công:**
+
+```text
+Nhiệm vụ: viết kịch bản test thủ công cho cân bằng tải, để một người chưa biết
+hệ thống làm được trong 60 phút trên môi trường staging.
+
+Đính kèm: cấu hình load balancer, danh sách máy chủ, cách tắt và bật từng máy.
+
+Mỗi ca gồm: mã, mục đích một câu, chuẩn bị, từng bước kèm lệnh chép được, mong
+đợi bằng con số, thứ phải nhìn bằng mắt, cách khôi phục, chỗ trống ghi kết quả,
+người thử, ngày giờ.
+
+Yêu cầu:
+- Xếp ca từ an toàn đến rủi ro. Sau mỗi ca xác nhận hệ thống đã bình thường.
+- Có ca máy tắt, máy treo, máy bật lại, tất cả máy tắt, tắt khi đang xử lý,
+  giữ phiên, IP giả.
+- Có ít nhất 3 ca nhìn từ phía khách: đang đăng nhập, đang có hàng trong giỏ,
+  đang tải file.
+- Đánh dấu ca nào CẤM chạy trên production.
+- Cuối tài liệu: ca nào nên chuyển thành test tự động và vì sao.
+
+Chỗ nào chưa biết (tên máy, lệnh, địa chỉ) thì để [CẦN ĐIỀN]. Không tự bịa.
+```
+
+**Kiểm tra bốn điểm trước khi nhận kết quả từ AI:**
+
+- **Có ca máy treo không?** Nếu chỉ có ca máy tắt thì thiếu loại sự cố khó chịu nhất.
+- **Test đọc file cấu hình thật hay một bản chép trong test?**
+- **Kỳ vọng chia tải có khoảng cho phép không?** Đòi đúng 100, 100, 100 rất dễ chập chờn.
+- **Có bảng lỗi cài sẵn không?** Không có thì chưa biết test có tác dụng.
+
+### Agent Skill cho cân bằng tải
+
+Prompt phải dán lại mỗi lần. **Agent Skill** là một thư mục chứa file `SKILL.md`, công cụ AI tự đọc khi gặp đúng loại việc. Định dạng này là chuẩn mở, dùng được với nhiều công cụ.
+
+| Công cụ | Đặt file ở đâu trong dự án |
+|---|---|
+| Claude Code | `.claude/skills/load-balancing-test/SKILL.md` |
+| VS Code và các công cụ theo quy ước chung | `.agents/skills/load-balancing-test/SKILL.md` |
+
+Tên thư mục phải trùng với `name` trong file. Skill dưới đây tạo được cả test tự động và test thủ công:
+
+```markdown
+---
+name: load-balancing-test
+description: >-
+  Tạo test tự động và kịch bản test thủ công cho cân bằng tải (load balancing)
+  với NGINX, HAProxy, Kubernetes hoặc load balancer trên cloud. Dùng khi người
+  dùng nhắc đến load balancer, upstream, health check, failover, sticky session,
+  draining, hoặc vừa sửa file cấu hình của các thành phần này.
+compatibility: Cần NGINX hoặc Docker để chạy test tự động, k6 để chạy test dưới tải.
+---
+
+# Test cân bằng tải
+
+## 1. Thu thập trước khi viết
+
+Đọc file cấu hình load balancer, file triển khai và endpoint kiểm tra sức khỏe.
+Thiếu thông tin nào dưới đây thì hỏi, không tự đoán:
+
+- Số máy chủ và tỷ lệ chia mong muốn.
+- Khách được chờ tối đa bao lâu khi một máy hỏng.
+- Yêu cầu nào không được gửi lại (tạo đơn, thanh toán).
+- Có giữ phiên không, dữ liệu phiên lưu ở đâu.
+- Môi trường nào được phép tắt máy chủ và bắn tải.
+
+## 2. Chọn chế độ
+
+- Người dùng nói "tự động": làm mục 4. Nói "thủ công": làm mục 5.
+- Không nói rõ: làm cả hai, dùng chung danh sách ca ở mục 3.
+
+## 3. Danh sách ca
+
+| Mã | Tình huống | Mong đợi |
+|---|---|---|
+| LB1 | Mọi máy khỏe | Tỷ lệ chia đúng cấu hình, sai lệch dưới 10% |
+| LB2 | Một máy tắt khi đang có khách | Không có lỗi, máy đó không nhận thêm khách |
+| LB3 | Máy bật lại | Nhận việc trở lại trong thời gian cho phép |
+| LB4 | Máy trả 503 | Khách không thấy lỗi |
+| LB5 | Máy treo, nhận kết nối nhưng không trả lời | Khách chờ không quá giới hạn |
+| LB6 | Máy sập sau khi đã ghi dữ liệu của một POST | Chỉ một bản ghi được tạo |
+| LB7 | Cùng một khách gửi nhiều lần | Về cùng máy nếu có giữ phiên |
+| LB8 | Nạp lại cấu hình hoặc triển khai bản mới | Không rớt yêu cầu nào |
+
+Bỏ ca không áp dụng và ghi lý do. Thêm ca riêng của dự án, ví dụ WebSocket hoặc gRPC.
+Trình danh sách cho người dùng duyệt trước khi viết tiếp.
+
+## 4. Test tự động
+
+1. Dùng đúng file cấu hình của dự án, chỉ thay địa chỉ máy chủ.
+   Không viết lại cấu hình trong test.
+2. Máy chủ giả phải tắt, bật, treo, trả 503 và đếm số bản ghi được.
+3. Mỗi yêu cầu dùng một kết nối mới, trừ khi ca đó kiểm tra kết nối giữ lâu.
+4. Chờ theo điều kiện có giới hạn thời gian. Không dùng sleep cố định.
+5. Sau khi test xanh, làm sai cấu hình từng chỗ một: đổi trọng số, tắt chuyển
+   máy, bỏ timeout, cho phép gửi lại POST. Mỗi lỗi phải làm ít nhất một test đỏ.
+   Khôi phục file sau mỗi lần.
+6. Chạy lặp 10 lần. Có lần nào chập chờn thì tìm nguyên nhân, không thêm retry.
+
+## 5. Test thủ công
+
+Mỗi ca gồm: mã, mục đích, chuẩn bị, từng bước kèm lệnh chép được, kết quả mong
+đợi bằng con số, cách khôi phục, và chỗ trống cho kết quả thực tế, Đạt hoặc
+Không đạt, người thử, ngày giờ. Bước nào cần người nhìn (màn hình khách thấy,
+cảnh báo có kêu không) thì ghi rõ phải nhìn gì.
+
+## 6. An toàn
+
+- Không tắt máy, không tạm dừng máy, không bắn tải trên production.
+- Không bắn tải vào hệ thống của bên thứ ba.
+- Trước khi chạy lệnh làm hỏng một máy, nêu tên môi trường và chờ người dùng đồng ý.
+- Không sửa cấu hình load balancer để test xanh. Thấy lỗi thì báo.
+
+## 7. Báo cáo
+
+Ghi số ca đã chạy, đạt, không đạt, bỏ qua; bảng lỗi cài sẵn và test nào bắt được;
+những gì chưa kiểm tra được và vì sao.
+```
+
+Cách dùng, gõ như nói chuyện bình thường:
+
+```text
+Tạo test tự động cho nginx.conf, tôi vừa đổi fail_timeout.
+Viết kịch bản test thủ công cho cân bằng tải, chạy trên staging tối nay.
+```
+
+Phần `description` quyết định khi nào Skill được dùng, nên phải có đủ từ khóa người trong đội hay nói. File trên đã qua công cụ kiểm tra định dạng `skills-ref`. Chất lượng kết quả còn tùy mô hình và dự án, nên lần đầu hãy chạy trên cụm mẫu, so với tám ca và tám lỗi cài sẵn ở trên.
+
 ## Nhánh SDET: nghề kiểm thử tự động
 
 **SDET (Software Development Engineer in Test)** là lập trình viên mà sản phẩm là hệ thống kiểm thử: framework, môi trường, dữ liệu, pipeline và công cụ để cả đội phát hành tự tin.
@@ -911,6 +1540,16 @@ Công cụ:
 - [Playwright](https://playwright.dev/), [Vitest – GitHub](https://github.com/vitest-dev/vitest), [xUnit.net](https://xunit.net), [JUnit – GitHub](https://github.com/junit-team/junit-framework), [fast-check – GitHub](https://github.com/dubzzz/fast-check)
 - [Testcontainers for .NET – GitHub](https://github.com/testcontainers/testcontainers-dotnet), [Bruno – GitHub](https://github.com/usebruno/bruno), [Pact](https://docs.pact.io/), [Schemathesis – GitHub](https://github.com/schemathesis/schemathesis), [k6](https://k6.io/)
 - [StrykerJS – GitHub](https://github.com/stryker-mutator/stryker-js), [Stryker.NET – GitHub](https://github.com/stryker-mutator/stryker-net), [PIT – GitHub](https://github.com/hcoles/pitest)
+
+Cân bằng tải và Agent Skill:
+
+- [Module ngx_http_upstream_module – nginx.org](https://nginx.org/en/docs/http/ngx_http_upstream_module.html) và [ngx_http_proxy_module – nginx.org](https://nginx.org/en/docs/http/ngx_http_proxy_module.html): ý nghĩa và giá trị mặc định của từng dòng cấu hình.
+- [HTTP Health Checks – NGINX Docs](https://docs.nginx.com/nginx/admin-guide/load-balancer/http-health-check/)
+- [Implementing health checks – Amazon Builders' Library](https://aws.amazon.com/builders-library/implementing-health-checks/): các mức kiểm tra sức khỏe và rủi ro khi kiểm tra cả thành phần dùng chung.
+- [gRPC Load Balancing on Kubernetes without Tears – Kubernetes Blog](https://kubernetes.io/blog/2018/11/07/grpc-load-balancing-on-kubernetes-without-tears/)
+- [System Design Roadmap – roadmap.sh](https://roadmap.sh/system-design): các chủ đề về load balancer, thuật toán, tầng 4 và tầng 7.
+- [k6 – GitHub](https://github.com/grafana/k6), [whoami – GitHub](https://github.com/traefik/whoami)
+- [Agent Skills Specification – agentskills.io](https://agentskills.io/specification) và [agentskills – GitHub](https://github.com/agentskills/agentskills)
 
 Bảo mật:
 
