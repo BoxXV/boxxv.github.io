@@ -1,0 +1,170 @@
+{
+ "schema_version": 2,
+ "diagram_type": "workflow",
+ "meta": {
+  "title": "Từ ý tưởng đến vật thật với Claude 3D Builds",
+  "locale": "vi",
+  "translations": {
+   "legend.title": "Chú giải",
+   "legend.workflow.frontend": "Người dùng làm",
+   "legend.workflow.backend": "Claude dựng",
+   "legend.workflow.security": "Kiểm tra",
+   "legend.workflow.messagebus": "In 3D",
+   "legend.workflow.external": "Kết quả"
+  },
+  "output": "d/quy-trinh.html",
+  "quality_profile": "showcase"
+ },
+ "lanes": [
+  {
+   "id": "u",
+   "label": "Người dùng"
+  },
+  {
+   "id": "c",
+   "label": "Claude 3D Builds"
+  },
+  {
+   "id": "p",
+   "label": "Slicer và máy in"
+  }
+ ],
+ "mainPath": [
+  "mota",
+  "dung",
+  "sua",
+  "thu",
+  "cat",
+  "in",
+  "lap",
+  "xong"
+ ],
+ "nodes": [
+  {
+   "id": "mota",
+   "lane": "u",
+   "col": 0,
+   "type": "frontend",
+   "label": "Mô tả vật",
+   "sublabel": "kèm kích thước"
+  },
+  {
+   "id": "dung",
+   "lane": "c",
+   "col": 0,
+   "type": "backend",
+   "label": "Dựng mô hình 3D",
+   "sublabel": "mất vài phút"
+  },
+  {
+   "id": "sua",
+   "lane": "u",
+   "col": 1,
+   "type": "frontend",
+   "label": "Đo và chỉnh sửa",
+   "sublabel": "số đo bắt buộc"
+  },
+  {
+   "id": "thu",
+   "lane": "c",
+   "col": 2,
+   "type": "security",
+   "label": "Thử mô phỏng",
+   "sublabel": "chỉ là ước tính"
+  },
+  {
+   "id": "cat",
+   "lane": "p",
+   "col": 2,
+   "type": "messagebus",
+   "label": "Cắt lớp",
+   "sublabel": "mở file 3MF"
+  },
+  {
+   "id": "in",
+   "lane": "p",
+   "col": 3,
+   "type": "messagebus",
+   "label": "In 3D",
+   "sublabel": "chọn hướng đặt"
+  },
+  {
+   "id": "lap",
+   "lane": "u",
+   "col": 3,
+   "type": "security",
+   "label": "Thử thật",
+   "sublabel": "lắp vừa, chịu tải"
+  },
+  {
+   "id": "xong",
+   "lane": "u",
+   "col": 4,
+   "type": "external",
+   "label": "Đưa vào dùng",
+   "sublabel": "vật hoàn chỉnh"
+  }
+ ],
+ "edges": [
+  {
+   "id": "e1",
+   "from": "mota",
+   "to": "dung",
+   "variant": "emphasis"
+  },
+  {
+   "id": "e2",
+   "from": "dung",
+   "to": "sua",
+   "variant": "emphasis"
+  },
+  {
+   "id": "e3",
+   "from": "sua",
+   "to": "thu",
+   "variant": "emphasis"
+  },
+  {
+   "id": "e4",
+   "from": "thu",
+   "to": "cat",
+   "label": "ổn",
+   "variant": "emphasis"
+  },
+  {
+   "id": "e5",
+   "from": "cat",
+   "to": "in",
+   "variant": "emphasis"
+  },
+  {
+   "id": "e6",
+   "from": "in",
+   "to": "lap",
+   "variant": "emphasis"
+  },
+  {
+   "id": "e7",
+   "from": "lap",
+   "to": "xong",
+   "label": "đạt",
+   "variant": "emphasis"
+  },
+  {
+   "id": "r1",
+   "from": "thu",
+   "to": "sua",
+   "label": "chưa ổn",
+   "variant": "dashed",
+   "role": "return"
+  },
+  {
+   "id": "r2",
+   "from": "lap",
+   "to": "sua",
+   "label": "chưa vừa",
+   "variant": "dashed",
+   "role": "return"
+  }
+ ]
+}
