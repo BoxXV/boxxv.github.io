@@ -195,10 +195,59 @@ Vài điểm dễ hiểu nhầm:
 1. Coi tài khoản Claude công ty như email công ty. Việc riêng thì dùng tài khoản riêng, trên thiết bị riêng.
 2. Kiểm tra đang ở tài khoản nào trước khi hỏi: bấm vào tên ở góc dưới bên trái.
 3. Không dán mật khẩu, khóa API hay giấy tờ cá nhân vào chat.
-4. Đặt tên dự án và tài liệu trung tính, vì tên cũng lộ thông tin.
+4. Đặt tên dự án và tài liệu trung tính, vì tên cũng lộ thông tin. Các cách khác có ở [phần bảo vệ dự án và đoạn chat](#cách-bảo-vệ-dự-án-riêng-tư-và-đoạn-chat-trên-gói-team).
 5. Hỏi công ty ba câu: đang dùng gói nào, có bật Compliance API không, giữ dữ liệu bao lâu. Tôi không thấy tài liệu nào nói nhân viên sẽ được báo khi dữ liệu bị xuất.
 
 **Nếu bạn quản trị tài khoản:** viết rõ cho nhân viên biết công ty xem được gì và xem khi nào, đồng thời giới hạn số người có quyền xuất dữ liệu. Quy định pháp luật về theo dõi nhân viên nằm ngoài phạm vi bài này, nên hỏi người có chuyên môn.
+
+## Cách bảo vệ dự án riêng tư và đoạn chat trên gói Team
+
+**Nên ưu tiên ba việc:** chuyển việc cá nhân sang tài khoản riêng, xuất rồi xóa dự án đã xong, và che thông tin nhạy cảm trước khi gửi. Đổi tên và nén dự án chỉ là lớp phụ, vì công ty vẫn đọc được nội dung.
+
+### So sánh các phương án
+
+| Phương án | Che với đồng nghiệp nhìn màn hình | Che trong bản xuất của công ty | Công sức | Nhược điểm |
+|---|---|---|---|---|
+| **1. Không đưa việc riêng vào tài khoản công ty** | Có | **Có** | Thấp | Cần tài khoản và thiết bị riêng |
+| **2. Xuất file rồi xóa dự án, chat** | Có | **Có**, với bản xuất tạo sau khi xóa | Vừa | Không khôi phục được |
+| **3. Thay thông tin thật bằng mã** (Khách A, Dự án X) | Một phần | **Phần lớn**, nếu làm trước khi gửi | Vừa | Ngữ cảnh vẫn có thể lộ |
+| **4. Nén dự án thành một bản tóm tắt** | Không | Chỉ khi xóa bản gốc và cất bản tóm tắt ở ngoài | Vừa | Mất chi tiết |
+| **5. Đổi tên dự án thành mã** (001-Rb) | Có | **Không**, chỉ che tên | Rất thấp | Dễ quên mã |
+| **6. Dùng chat ẩn danh** | Có | **Không** | Rất thấp | Dễ tưởng nhầm là an toàn |
+| **7. Đặt mật khẩu cho file trước khi tải lên** | Có | Có | Thấp | Claude cũng không đọc được, nên không có ích |
+
+- **Đổi tên không làm Claude trả lời kém đi**, vì Claude không đọc tên và mô tả dự án. Nên sửa cả tên chat, tên file, phần mô tả, và giữ bảng tra mã ở ngoài Claude.
+- **Xóa cần thời gian.** Anthropic xóa chat khỏi hệ thống lưu trữ trong vòng 30 ngày, trừ một số ngoại lệ như vi phạm chính sách hoặc yêu cầu pháp lý.
+
+### Thứ tự nên làm
+
+1. **Phân loại dự án** thành ba nhóm: việc cá nhân, việc công ty đã xong, việc công ty đang làm.
+2. **Việc cá nhân:** lưu về máy riêng, xóa khỏi tài khoản công ty, từ nay dùng tài khoản riêng.
+3. **Việc công ty đã xong:** lưu vào kho tài liệu của công ty, rồi xóa nếu quy định cho phép.
+4. **Việc công ty đang làm:** giữ lại, đổi tên thành mã, thay tên khách, giá và số liệu bằng ký hiệu trước khi gửi.
+5. **Dọn mỗi tháng:** tóm tắt dự án dài, lưu bản tóm tắt ra ngoài, xóa bản gốc.
+
+### Xuất rồi xóa an toàn
+
+1. **Lưu nội dung.** Thành viên chỉ tự xuất được khi Owner đã cho phép, tại **Settings > Privacy > Export data**. Nếu không có nút này, nhờ Claude viết bản tổng hợp dự án thành file Markdown hoặc Word rồi tải về.
+2. **Tải riêng các file.** Bản tự xuất không kèm file gốc đã tải lên.
+3. **Mở thử** mọi file đã lưu.
+4. **Xóa chat và dự án.** Xóa dự án là xóa luôn chat và file bên trong, không lấy lại được.
+5. **Kiểm tra hai chỗ hay sót:** bộ nhớ (memory) và các artifact như Docs, Slides. Xóa chat không xóa bộ nhớ đã lưu từ chat đó, còn artifact thường phải xóa riêng.
+
+Prompt mẫu để tổng hợp trước khi xóa (chưa chạy thử):
+
+```text
+Tổng hợp dự án này thành một file Markdown để tôi lưu trữ.
+Gồm: mục tiêu, các quyết định và lý do, kết quả cuối cùng, việc còn lại, danh sách file cần tải riêng.
+Thay tên khách hàng và số liệu nhạy cảm bằng ký hiệu (Khách A, Số liệu 1).
+Chỗ nào không chắc hoặc không đọc được thì ghi rõ, không tự đoán.
+```
+
+### Hai điều cần cẩn thận
+
+- **Dữ liệu công việc thường thuộc về công ty.** Hỏi quy định trước khi xóa hoặc chép sang tài khoản cá nhân. Không xóa gì khi đang có tranh chấp, kiểm toán hoặc yêu cầu giữ dữ liệu.
+- **Đừng dựa vào dự án kiểu mới (beta) để che dữ liệu.** Anthropic ghi rằng bản xuất hiện chưa gồm loại dự án này, nhưng điều đó có thể thay đổi.
 
 ## Tổng hợp nhanh
 
@@ -225,6 +274,9 @@ Tất cả đều là tài liệu của Anthropic. Tính năng beta thay đổi 
 - [Use incognito chats – Claude Help Center](https://support.claude.com/en/articles/12260368-use-incognito-chats)
 - [Use Claude's chat search and memory – Claude Help Center](https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context)
 - [Hiển thị và chia sẻ dự án – Claude Help Center](https://support.claude.com/en/articles/9519189)
+- [How long do you store my organization's data? – Anthropic Privacy Center](https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data)
+- [What happens to a user's data when they are removed – Claude Help Center](https://support.claude.com/en/articles/12053672-what-happens-to-a-user-s-data-when-they-are-removed-from-a-team-or-enterprise-organization)
+- [Tạo và quản lý dự án – Claude Help Center](https://support.claude.com/en/articles/9519177)
 
 **Meetings, Docs, 3D Builds, Cowork:**
 
