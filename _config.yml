@@ -40,5 +40,5 @@ toc:
   levels: ["h2"]
   skip_titles: ["Mục lục", "Table of Contents"] # bo qua heading muc luc viet tay trong bai
 
-exclude: ["sass","node_modules","vendor","Gemfile","Gemfile.lock","Gruntfile.js","package.json","README.md","CLAUDE.md","TODO.md"]
+exclude: ["sass","node_modules","vendor","Gemfile","Gemfile.lock","Gruntfile.js","package.json","README.md","CLAUDE.md","TODO.md","docs"]
 keep_files: []

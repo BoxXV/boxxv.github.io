@@ -16,7 +16,7 @@ tags:
 - Năng suất
 ---
 
-> **Tóm tắt:** dành 16% giới hạn tuần cho mỗi ngày làm việc, tổng 80%. Giữ 20% còn lại làm dự phòng, và chỉ mở cho việc cá nhân từ tối Thứ 2, tối Thứ 3, khi đã chắc chắn thừa. Nếu có một lượt reset, để dành đến khi thanh tuần gần đầy mà vẫn còn vài ngày mới tới kỳ reset. Bài dành cho người dùng Claude Team ở chỗ làm, với giới hạn tuần reset lúc 00:00 Thứ 4. Quy định của Anthropic được tra cứu ngày 26/12/2026; các mức phần trăm là đề xuất của tôi, không phải số liệu của Anthropic.
+> **Tóm tắt:** dành 16% giới hạn tuần cho mỗi ngày làm việc, tổng 80%. Giữ 20% còn lại làm dự phòng, và chỉ mở cho việc cá nhân khi đã chắc chắn thừa: tối Thứ 2 và tối Thứ 3, hoặc một phần vào cuối tuần. Nếu có một lượt reset, để dành đến khi thanh tuần gần đầy mà vẫn còn vài ngày mới tới kỳ reset. Bài dành cho người dùng Claude Team ở chỗ làm, với giới hạn tuần reset lúc 00:00 Thứ 4. Quy định của Anthropic được tra cứu ngày 26/12/2026; các mức phần trăm là đề xuất của tôi, không phải số liệu của Anthropic.
 
 ## Hai giới hạn chạy song song
 
@@ -53,23 +53,23 @@ Các ví dụ trong bài đều giả định **k = 10%**. Con số của bạn 
 
 Nguyên tắc: **công ty trước, cá nhân sau**. Trong giờ hành chính, giới hạn dành cho việc công ty. Việc cá nhân chỉ dùng phần chắc chắn thừa.
 
-### Theo tuần
+### Theo tuần: việc cá nhân dồn vào buổi tối
 
 Tuần giới hạn chạy từ Thứ 4 đến hết Thứ 3, nên bảng cũng xếp theo thứ tự đó.
 
-| Ngày | Việc công ty | Việc cá nhân | Thanh tuần cuối ngày |
-|---|---|---|---|
-| **Thứ 4** | 16% | 0% | 16% |
-| **Thứ 5** | 16% | 0% | 32% |
-| **Thứ 6** | 16% | 0% | 48% |
-| **Thứ 7, Chủ nhật** | 0% | 0% | 48% |
-| **Thứ 2** | 16% | 8%, buổi tối | 72% |
-| **Thứ 3** | 16% | 12%, buổi tối | 100% |
-| **Tổng** | **80%** | **20%** | |
+| Ngày | Việc công ty | Việc cá nhân | Thanh tuần cuối ngày | Tổng dùng trong ngày |
+|---|---|---|---|---|
+| **Thứ 4** | 16% | 0% | 16% | 16% |
+| **Thứ 5** | 16% | 0% | 32% | 16% |
+| **Thứ 6** | 16% | 0% | 48% | 16% |
+| **Thứ 7, Chủ nhật** | 0% | 0% | 48% | 0% |
+| **Thứ 2** | 16% | 8%, buổi tối | 72% | 24% |
+| **Thứ 3** | 16% | 12%, buổi tối | 100% | 28% |
+| **Tổng** | **80%** | **20%** | | **100%** |
 
 <div style="overflow-x:auto"><img src="/img/2026/claude-gioi-han-su-dung/phan-bo-tuan.svg" alt="Biểu đồ bậc thang: mức dùng cộng dồn tăng 16% mỗi ngày làm việc từ Thứ 4, thêm 8% tối Thứ 2 và 12% tối Thứ 3 để đạt 100%" title="Phân bổ giới hạn tuần theo ngày" style="width:100%;min-width:600px"></div>
 
-Cột cuối là **mức trần để so sánh**. Nếu cuối Thứ 6 thanh tuần ở 60% thay vì 48%, bạn đang dùng quá 12%, và phần dự phòng đã hụt đi chừng đó.
+Cột "Thanh tuần cuối ngày" là **mức trần để so sánh**. Nếu cuối Thứ 6 thanh tuần ở 60% thay vì 48%, bạn đang dùng quá 12%, và phần dự phòng đã hụt đi chừng đó.
 
 ### Theo ngày
 
@@ -123,9 +123,59 @@ Dồn việc cá nhân vào tối Thứ 3 là hợp lý, vì lúc đó việc c�
 | **Tổng nếu ngủ lúc 23:00** | **Khoảng 12%** |
 | 23:00–0:00, phiên mới | Tối đa thêm 10%, thực tế khó dùng hết trong một giờ |
 
-Vì vậy, thừa 20% mà chỉ chờ tối Thứ 3 thì sẽ bỏ phí khoảng 8%. Bảng phân bổ ở trên chuyển 8% đó sang **tối Thứ 2**.
+Vì vậy, thừa 20% mà chỉ chờ tối Thứ 3 thì sẽ bỏ phí khoảng 8%. Bảng phân bổ ở trên chuyển 8% đó sang **tối Thứ 2**. Nếu muốn làm vào Thứ 7, Chủ nhật, xem phương án ngay dưới đây.
 
 Để tối Thứ 3 trôi chảy, hãy chuẩn bị sẵn danh sách việc cá nhân từ trước, kèm file và mô tả rõ ràng. Việc dài và độc lập, như viết tài liệu hay làm một tính năng nhỏ, hợp với khung này hơn những câu hỏi lắt nhắt.
+
+### Theo tuần: làm việc cá nhân vào cuối tuần
+
+Nếu cuối tuần mới có thời gian cho việc cá nhân, bạn vẫn giữ 80% cho công ty và chuyển phần lớn 20% còn lại sang Thứ 7, Chủ nhật.
+
+Điểm khác biệt là cuối tuần nằm **giữa** tuần giới hạn: sau đó vẫn còn Thứ 2 và Thứ 3 phải làm việc công ty. Vì vậy chưa thể dùng hết phần thừa, mà phải giữ lại khoản đệm:
+
+| Tính vào tối Thứ 6 | Mức |
+|---|---|
+| Còn lại (thanh tuần ở 48%) | 52% |
+| Giữ cho công ty, Thứ 2 và Thứ 3 | 32% |
+| Đệm 25% của phần công ty | 8% |
+| **Dùng được cho cả cuối tuần** | **12%** |
+
+Đến 17:00 Thứ 3, việc công ty đã xong nên 8% đệm cũng được mở ra. Tối Thứ 3 chứa được khoảng 12%, đủ để dùng hết.
+
+| Ngày | Việc công ty | Việc cá nhân | Thanh tuần cuối ngày | Tổng dùng trong ngày |
+|---|---|---|---|---|
+| **Thứ 4** | 16% | 0% | 16% | 16% |
+| **Thứ 5** | 16% | 0% | 32% | 16% |
+| **Thứ 6** | 16% | 0% | 48% | 16% |
+| **Thứ 7** | 0% | 6% | 54% | 6% |
+| **Chủ nhật** | 0% | 6% | 60% | 6% |
+| **Thứ 2** | 16% | 0% | 76% | 16% |
+| **Thứ 3** | 16% | 8%, buổi tối | 100% | 24% |
+| **Tổng** | **80%** | **20%** | | **100%** |
+
+<div style="overflow-x:auto"><img src="/img/2026/claude-gioi-han-su-dung/phan-bo-tuan-cuoi-tuan.svg" alt="Biểu đồ bậc thang: 16% mỗi ngày làm việc, thêm 6% Thứ 7, 6% Chủ nhật và 8% tối Thứ 3 để đạt 100%" title="Phân bổ giới hạn tuần khi làm việc cá nhân cuối tuần" style="width:100%;min-width:600px"></div>
+
+**Mốc cần nhớ là 60%.** Sáng Thứ 2, thanh tuần không nên vượt mức này. Nhờ vậy, phần dùng được cho cuối tuần tính rất nhanh: lấy 60% trừ đi mức đã dùng vào tối Thứ 6.
+
+| Thanh tuần tối Thứ 6 | Dùng được cho cả cuối tuần | Quy ra phiên (k = 10%) |
+|---|---|---|
+| 35% | 25% | 2,5 phiên |
+| 48%, đúng kế hoạch | 12% | Hơn 1 phiên |
+| 55% | 5% | Nửa phiên |
+| Từ 60% | 0% | Để dành cho công ty |
+
+- **Dồn vào một buổi cũng được.** 12% là hơn một phiên đầy, nên có thể làm trọn trong Thứ 7 thay vì chia đôi.
+- **Đặt điểm dừng trước khi bắt đầu.** Cuối tuần không có việc công ty chen vào nên rất dễ dùng quá tay. Việc dài trong Claude Code nên chia nhỏ và xem lại thanh tuần sau mỗi phần.
+- **Lỡ vượt 60%** thì bớt việc cá nhân tối Thứ 3 đúng bằng phần vượt. Vượt 68% là đã lấn vào phần của công ty.
+
+**Nên chọn cách nào?**
+
+| | Dồn vào buổi tối | Cuối tuần |
+|---|---|---|
+| **Việc cá nhân nằm ở** | Tối Thứ 2 (8%), tối Thứ 3 (12%) | Thứ 7, Chủ nhật (12%), tối Thứ 3 (8%) |
+| **Rủi ro cho việc công ty** | Thấp nhất, vì tuần làm việc gần xong | Cao hơn, vì còn hai ngày làm việc phía sau |
+| **Hợp với** | Việc ngắn, đã chuẩn bị sẵn | Việc cần tập trung nhiều giờ liền |
+| **Nên tránh khi** | Buổi tối bận | Thứ 2, Thứ 3 có việc gấp hoặc hạn chót |
 
 ## Phân bổ khi có thêm một lượt reset
 
@@ -145,7 +195,7 @@ Lợi ích = phần sẽ dùng từ giờ đến kỳ reset − phần còn lạ
           (nhỏ nhất là 0, lớn nhất là % đã dùng)
 ```
 
-"Phần sẽ dùng" gồm việc công ty còn lại, cộng khoảng 12% cho mỗi tối Thứ 2 và Thứ 3.
+"Phần sẽ dùng" gồm việc công ty còn lại, cộng khoảng 12% cho mỗi tối Thứ 2 và Thứ 3. Bảng dưới chưa tính việc cá nhân cuối tuần; nếu có, hãy cộng thêm.
 
 | Lúc định bấm | Đã dùng | Còn lại | Sẽ dùng | Lợi ích | Nên bấm? |
 |---|---|---|---|---|---|
@@ -165,16 +215,16 @@ Dùng khi lượt reset còn hạn qua tuần sau. Bạn vẫn chia 80/20 như b
 
 Dùng khi lượt reset sẽ hết hạn trước 00:00 Thứ 4. Lúc này bạn có gần **200%** cho một tuần, nên cần dùng nhanh hơn ngay từ đầu:
 
-| Ngày | Việc công ty | Việc cá nhân | Thanh tuần cuối ngày |
-|---|---|---|---|
-| **Thứ 4** | 16% | 14% | 30% |
-| **Thứ 5** | 16% | 14% | 60% |
-| **Thứ 6** | 16% | 14% | 90%, rồi **bấm reset** → 0% |
-| **Thứ 7** | 0% | 20% | 20% |
-| **Chủ nhật** | 0% | 20% | 40% |
-| **Thứ 2** | 16% | 14% | 70% |
-| **Thứ 3** | 16% | 14% | 100% |
-| **Tổng** | **80%** | **110%** | **190%** |
+| Ngày | Việc công ty | Việc cá nhân | Thanh tuần cuối ngày | Tổng dùng trong ngày |
+|---|---|---|---|---|
+| **Thứ 4** | 16% | 14% | 30% | 30% |
+| **Thứ 5** | 16% | 14% | 60% | 30% |
+| **Thứ 6** | 16% | 14% | 90%, rồi **bấm reset** → 0% | 30% |
+| **Thứ 7** | 0% | 20% | 20% | 20% |
+| **Chủ nhật** | 0% | 20% | 40% | 20% |
+| **Thứ 2** | 16% | 14% | 70% | 30% |
+| **Thứ 3** | 16% | 14% | 100% | 30% |
+| **Tổng** | **80%** | **110%** | | **190%** |
 
 <div style="overflow-x:auto"><img src="/img/2026/claude-gioi-han-su-dung/phan-bo-tuan-co-reset.svg" alt="Đồ thị răng cưa: thanh tuần tăng 30% mỗi ngày đến 90% tối Thứ 6, về 0% khi bấm reset, rồi tăng đến 100% cuối Thứ 3" title="Thanh giới hạn tuần khi có thêm một lượt reset" style="width:100%;min-width:600px"></div>
 
@@ -213,6 +263,7 @@ Nhập số liệu trên trang Mức sử dụng của bạn. Công cụ chạy 
 <label>Một buổi tối dùng được (%)<input type="number" id="cq-e" min="0" max="100" value="12"></label>
 </div>
 <label class="cq-c"><input type="checkbox" id="cq-x"> Tôi có một lượt reset làm đầy giới hạn tuần</label>
+<label class="cq-c"><input type="checkbox" id="cq-w"> Tôi làm việc cá nhân vào cuối tuần</label>
 <div class="cq-o" id="cq-o" aria-live="polite"></div>
 </div>
 <script>
@@ -230,8 +281,15 @@ Nhập số liệu trên trang Mức sử dụng của bạn. Công cụ chạy 
     var r = +$('r').value, d = +$('d').value, p = num('p'), e = num('e'), used = num('u');
     var hm = ($('t').value || '00:00').split(':'), h = +hm[0] + hm[1] / 60;
     var pos = (d - r + 7) % 7, i, after = 0, before = 0;
+    var wk = $('w').checked, weekend = -1, afterWeekend = 0, laterPersonal = 0;
     for (i = 0; i < 7; i++) {
-      if (!work((r + i) % 7)) continue;
+      if (!work((r + i) % 7)) {
+        if (i > pos && weekend < 0) weekend = i;
+        if (i > pos && (wk || i >= 5)) laterPersonal++;
+        continue;
+      }
+      if (i > pos && i >= 5) laterPersonal++;
+      if (weekend >= 0) afterWeekend += p;
       if (i < pos) before += p;
       if (i > pos) after += p;
     }
@@ -244,21 +302,30 @@ Nhập số liệu trên trang Mức sử dụng của bạn. Công cụ chạy 
     var laterEvenings = Math.min(6 - pos, 2);
     var safe = Math.max(0, spare - 0.25 * after);
     var use = clamp(spare - laterEvenings * e, 0, safe);
+    var ahead = wk && work(d) && weekend >= 0;
+    if (wk && !work(d)) use = safe;
+    if (ahead) use = 0;
     var out = [], when = evening ? 'ngay bây giờ' : 'sau 17:00 hôm nay';
 
     if (spare < 0) {
       out.push('<p><b>Thiếu ' + f(-spare) + ' cho việc công ty.</b> Chưa nên dùng cho việc cá nhân. Để đủ đến kỳ reset, việc công ty chỉ nên dùng khoảng ' + f(p * left / need) + ' mỗi ngày.</p>');
+    } else if (ahead) {
+      var we = Math.max(0, spare - 0.25 * afterWeekend);
+      out.push(we < 0.5 ? '<p><b>Cuối tuần này chưa có phần thừa cho việc cá nhân.</b> Nên giữ lại cho công ty.</p>'
+        : '<p><b>Cuối tuần dùng được khoảng ' + f(we) + ' cho việc cá nhân</b>, nếu từ giờ đến đó việc công ty đúng kế hoạch. Hãy tính lại trước khi bắt đầu.</p>');
+    } else if (wk && !work(d) && after > 0 && use >= 0.5) {
+      out.push('<p><b>Có thể dùng ' + f(use) + ' cho việc cá nhân từ giờ đến hết cuối tuần.</b> Dừng khi thanh tuần chạm ' + f(used + use) + '.</p>');
     } else if (use >= 0.5) {
       out.push('<p><b>Có thể dùng ' + f(use) + ' cho việc cá nhân ' + when + '.</b>' + (pos < 6 ? ' Phần thừa còn lại để cho các tối sau.' : '') + '</p>');
       if (pos === 6 && use > tonight + 0.5) out.push('<p>Từ giờ đến 0:00 chỉ dùng được khoảng ' + f(tonight) + ', nên khoảng ' + f(use - tonight) + ' có thể bị bỏ phí. Tuần sau hãy mở việc cá nhân sớm hơn một tối.</p>');
     } else if (spare < 0.5) {
       out.push('<p><b>Vừa đủ cho việc công ty.</b> Chưa có phần thừa cho việc cá nhân.</p>');
     } else {
-      out.push('<p><b>Chưa cần mở việc cá nhân.</b> ' + (safe < 0.5 ? 'Phần thừa hiện còn mỏng, nên giữ làm dự phòng.' : 'Các tối cuối kỳ đủ sức dùng hết phần thừa.') + '</p>');
+      out.push(wk && !work(d) ? '<p><b>Nên dừng việc cá nhân.</b> Phần còn lại cần giữ cho công ty và khoản đệm.</p>' : '<p><b>Chưa cần mở việc cá nhân.</b> ' + (safe < 0.5 ? 'Phần thừa hiện còn mỏng, nên giữ làm dự phòng.' : 'Các tối cuối kỳ đủ sức dùng hết phần thừa.') + '</p>');
     }
 
     if ($('x').checked) {
-      var demand = Math.min(100, need + laterEvenings * e + (pos >= 5 ? tonight : 0));
+      var demand = Math.min(100, need + laterPersonal * e + (pos >= 5 || (wk && !work(d)) ? tonight : 0));
       var gain = clamp(demand - left, 0, used);
       var t = '<p><b>Lượt reset:</b> bấm lúc này lợi khoảng ' + f(gain) + '. ';
       if (gain < 10) t += 'Nên giữ lại.';
@@ -296,7 +363,7 @@ Ngày 04/01 là Thứ 2, rơi vào giữa tuần giới hạn 30/12–05/01. N�
 | Hết ưu đãi | Thứ 2, Thứ 3 | 32% × 2 = 64% |
 | **Tổng** | | **96%** |
 
-Tuần đó gần như không có phần thừa cho tối Thứ 3. Nên làm việc nặng **trước 07:00 Thứ 2**, rồi đo lại k sau ngày 04/01.
+Tuần đó gần như không có phần thừa, kể cả cho cuối tuần 02–03/01 lẫn tối Thứ 3. Nên làm việc nặng **trước 07:00 Thứ 2**, rồi đo lại k sau ngày 04/01.
 
 ### Giới hạn chung của cả team
 
@@ -327,7 +394,8 @@ Nếu công ty bật **usage credits** (tín dụng trả thêm), Claude có th�
 | Thời điểm | Việc cần làm |
 |---|---|
 | **Sáng Thứ 4** | Xem thanh tuần đã về 0% chưa, có lượt reset mới hay không |
-| **Chiều Thứ 6** | So với mốc 48%. Nếu có lượt reset và thanh trên 80%, cân nhắc bấm |
+| **Chiều Thứ 6** | So với mốc 48%. Muốn làm việc cá nhân cuối tuần thì lấy 60% trừ mức đã dùng. Nếu có lượt reset và thanh trên 80%, cân nhắc bấm |
+| **Sáng Thứ 2** | Nếu cuối tuần có dùng, kiểm tra thanh tuần không vượt 60% |
 | **17:00 Thứ 2** | Tính phần thừa. Vượt 12% thì dùng bớt ngay tối nay |
 | **17:00 Thứ 3** | Dùng phần còn lại cho việc cá nhân, dừng trước 100% |
 
