@@ -1,0 +1,357 @@
+{
+ "schema_version": 1,
+ "diagram_type": "dataflow",
+ "meta": {
+  "title": "Công ty xem được gì trong Claude của bạn",
+  "locale": "vi",
+  "translations": {
+   "legend.title": "Chú giải",
+   "legend.dataflow.default": "Chỉ một phần",
+   "legend.dataflow.emphasis": "Đọc được nội dung chat",
+   "legend.dataflow.security": "Kiểm tra trước khi gửi",
+   "legend.dataflow.database": "Kho dữ liệu"
+  },
+  "output": "cong-ty-xem-duoc-gi.html",
+  "quality_profile": "showcase"
+ },
+ "stages": [
+  {
+   "label": "Bạn dùng"
+  },
+  {
+   "label": "Khi nào"
+  },
+  {
+   "label": "Con đường"
+  },
+  {
+   "label": "Ai xem"
+  },
+  {
+   "label": "Thấy gì"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "you",
+   "type": "frontend",
+   "label": "Tài khoản Claude",
+   "sublabel": "do công ty cấp",
+   "stage": 0,
+   "row": 2,
+   "width": 136
+  },
+  {
+   "id": "share",
+   "type": "frontend",
+   "label": "Bạn tự chia sẻ",
+   "sublabel": "Team, Enterprise",
+   "stage": 2,
+   "row": 0,
+   "width": 150
+  },
+  {
+   "id": "peer",
+   "type": "external",
+   "label": "Đồng nghiệp",
+   "sublabel": "được mời hoặc có link",
+   "stage": 3,
+   "row": 0,
+   "width": 150
+  },
+  {
+   "id": "r1",
+   "type": "backend",
+   "label": "Phần đã chia sẻ",
+   "sublabel": "chat, dự án, Docs",
+   "stage": 4,
+   "row": 0,
+   "width": 162
+  },
+  {
+   "id": "exp",
+   "type": "database",
+   "label": "Bản xuất dữ liệu",
+   "sublabel": "Team, Enterprise",
+   "stage": 2,
+   "row": 1,
+   "width": 150
+  },
+  {
+   "id": "po",
+   "type": "external",
+   "label": "Primary Owner",
+   "sublabel": "chủ tài khoản công ty",
+   "stage": 3,
+   "row": 1,
+   "width": 150
+  },
+  {
+   "id": "r2",
+   "type": "backend",
+   "label": "Chat, dự án, họp",
+   "sublabel": "Docs chỉ có link",
+   "stage": 4,
+   "row": 1,
+   "width": 162
+  },
+  {
+   "id": "otel",
+   "type": "messagebus",
+   "label": "OpenTelemetry",
+   "sublabel": "Team, Enterprise",
+   "stage": 2,
+   "row": 2,
+   "width": 150
+  },
+  {
+   "id": "ops",
+   "type": "external",
+   "label": "Đội giám sát",
+   "sublabel": "công cụ của công ty",
+   "stage": 3,
+   "row": 2,
+   "width": 150
+  },
+  {
+   "id": "r3",
+   "type": "backend",
+   "label": "Hoạt động Cowork",
+   "sublabel": "mặc định không có prompt",
+   "stage": 4,
+   "row": 2,
+   "width": 162
+  },
+  {
+   "id": "api",
+   "type": "database",
+   "label": "Compliance API",
+   "sublabel": "chỉ Enterprise",
+   "stage": 2,
+   "row": 3,
+   "width": 150
+  },
+  {
+   "id": "sec",
+   "type": "external",
+   "label": "Đội tuân thủ",
+   "sublabel": "có khóa truy cập",
+   "stage": 3,
+   "row": 3,
+   "width": 150
+  },
+  {
+   "id": "r4",
+   "type": "backend",
+   "label": "Chat, file, dự án",
+   "sublabel": "cả Docs và Cowork",
+   "stage": 4,
+   "row": 3,
+   "width": 162
+  },
+  {
+   "id": "hook",
+   "type": "security",
+   "label": "Inference hooks",
+   "sublabel": "chỉ Enterprise",
+   "stage": 2,
+   "row": 4,
+   "width": 150
+  },
+  {
+   "id": "tool",
+   "type": "external",
+   "label": "Công cụ kiểm tra",
+   "sublabel": "chặn hoặc cho qua",
+   "stage": 3,
+   "row": 4,
+   "width": 150
+  },
+  {
+   "id": "r5",
+   "type": "backend",
+   "label": "Prompt vừa gửi",
+   "sublabel": "trước khi tới Claude",
+   "stage": 4,
+   "row": 4,
+   "width": 162
+  }
+ ],
+ "flows": [
+  {
+   "id": "a0",
+   "from": "you",
+   "to": "share",
+   "label": "tự bấm Share",
+   "variant": "default",
+   "via": [
+    [
+     205,
+     385
+    ],
+    [
+     205,
+     157
+    ]
+   ],
+   "fromSide": "right",
+   "toSide": "left",
+   "labelAt": [
+    305,
+    148
+   ]
+  },
+  {
+   "id": "b0",
+   "from": "share",
+   "to": "peer",
+   "label": "mở",
+   "variant": "default"
+  },
+  {
+   "id": "c0",
+   "from": "peer",
+   "to": "r1",
+   "label": "thấy",
+   "variant": "default"
+  },
+  {
+   "id": "a1",
+   "from": "you",
+   "to": "exp",
+   "label": "khi có yêu cầu",
+   "variant": "emphasis",
+   "via": [
+    [
+     205,
+     385
+    ],
+    [
+     205,
+     271
+    ]
+   ],
+   "fromSide": "right",
+   "toSide": "left",
+   "labelAt": [
+    305,
+    262
+   ]
+  },
+  {
+   "id": "b1",
+   "from": "exp",
+   "to": "po",
+   "label": "tải",
+   "variant": "emphasis"
+  },
+  {
+   "id": "c1",
+   "from": "po",
+   "to": "r2",
+   "label": "thấy",
+   "variant": "emphasis"
+  },
+  {
+   "id": "a2",
+   "from": "you",
+   "to": "otel",
+   "label": "nếu công ty bật",
+   "variant": "default",
+   "fromSide": "right",
+   "toSide": "left",
+   "labelAt": [
+    305,
+    376
+   ]
+  },
+  {
+   "id": "b2",
+   "from": "otel",
+   "to": "ops",
+   "label": "nhận",
+   "variant": "default"
+  },
+  {
+   "id": "c2",
+   "from": "ops",
+   "to": "r3",
+   "label": "thấy",
+   "variant": "default"
+  },
+  {
+   "id": "a3",
+   "from": "you",
+   "to": "api",
+   "label": "nếu công ty bật",
+   "variant": "emphasis",
+   "via": [
+    [
+     205,
+     385
+    ],
+    [
+     205,
+     499
+    ]
+   ],
+   "fromSide": "right",
+   "toSide": "left",
+   "labelAt": [
+    305,
+    490
+   ]
+  },
+  {
+   "id": "b3",
+   "from": "api",
+   "to": "sec",
+   "label": "đọc",
+   "variant": "emphasis"
+  },
+  {
+   "id": "c3",
+   "from": "sec",
+   "to": "r4",
+   "label": "thấy",
+   "variant": "emphasis"
+  },
+  {
+   "id": "a4",
+   "from": "you",
+   "to": "hook",
+   "label": "nếu công ty bật",
+   "variant": "security",
+   "via": [
+    [
+     205,
+     385
+    ],
+    [
+     205,
+     613
+    ]
+   ],
+   "fromSide": "right",
+   "toSide": "left",
+   "labelAt": [
+    305,
+    604
+   ]
+  },
+  {
+   "id": "b4",
+   "from": "hook",
+   "to": "tool",
+   "label": "soi",
+   "variant": "security"
+  },
+  {
+   "id": "c4",
+   "from": "tool",
+   "to": "r5",
+   "label": "thấy",
+   "variant": "security"
+  }
+ ]
+}
