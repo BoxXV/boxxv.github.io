@@ -1,0 +1,227 @@
+{
+ "schema_version": 1,
+ "diagram_type": "architecture",
+ "meta": {
+  "title": "Toàn cảnh website Box XV",
+  "locale": "vi",
+  "translations": {
+   "legend.title": "Chú giải",
+   "legend.architecture.frontend": "Frontend",
+   "legend.architecture.backend": "Backend",
+   "legend.architecture.database": "Cơ sở dữ liệu",
+   "legend.architecture.cloud": "Cloud",
+   "legend.architecture.security": "Bảo mật",
+   "legend.architecture.messagebus": "Message bus",
+   "legend.architecture.external": "Bên ngoài",
+   "legend.workflow.frontend": "Giao diện",
+   "legend.workflow.backend": "Xử lý nghiệp vụ",
+   "legend.workflow.security": "Kiểm soát",
+   "legend.workflow.messagebus": "Tác vụ",
+   "legend.workflow.database": "Dữ liệu",
+   "legend.workflow.cloud": "Dịch vụ cloud",
+   "legend.workflow.external": "Đối tượng ngoài",
+   "legend.sequence.emphasis": "yêu cầu chính",
+   "legend.sequence.return": "phản hồi",
+   "legend.sequence.security": "bảo mật",
+   "legend.sequence.dashed": "bất đồng bộ",
+   "legend.sequence.default": "thông điệp",
+   "legend.dataflow.emphasis": "dữ liệu chính",
+   "legend.dataflow.security": "chính sách / PII",
+   "legend.dataflow.dashed": "batch / bất đồng bộ",
+   "legend.dataflow.database": "kho dữ liệu",
+   "legend.dataflow.default": "luồng dữ liệu",
+   "legend.lifecycle.start": "trạng thái đầu",
+   "legend.lifecycle.active": "đang xử lý",
+   "legend.lifecycle.waiting": "chờ",
+   "legend.lifecycle.decision": "quyết định",
+   "legend.lifecycle.success": "thành công",
+   "legend.lifecycle.failure": "thất bại / thoát",
+   "legend.lifecycle.neutral": "trung tính",
+   "legend.lifecycle.external": "bên ngoài",
+   "legend.lifecycle.final": "trạng thái kết thúc",
+   "legend.erd.pk": "Khoá chính",
+   "legend.erd.fk": "Khoá ngoại",
+   "legend.erd.uk": "Khoá duy nhất",
+   "legend.erd.one": "Một",
+   "legend.erd.many": "Nhiều",
+   "legend.erd.optional": "Tuỳ chọn",
+   "legend.class.dependency": "Phụ thuộc",
+   "legend.class.association": "Liên kết",
+   "legend.class.inheritance": "Kế thừa",
+   "legend.class.realization": "Hiện thực",
+   "legend.class.composition": "Hợp thành",
+   "legend.class.aggregation": "Kết tập",
+   "legend.timeline.default": "Sự kiện",
+   "legend.timeline.change": "Thay đổi",
+   "legend.timeline.alert": "Cảnh báo",
+   "legend.timeline.action": "Hành động",
+   "legend.timeline.recovery": "Phục hồi",
+   "timeline.axis": "Thời gian",
+   "timeline.evidence.observed": "Sự kiện ghi nhận",
+   "timeline.evidence.illustrative": "Dữ liệu minh hoạ",
+   "legend.waterfall.ok": "Hoàn tất",
+   "legend.waterfall.error": "Lỗi",
+   "legend.waterfall.cancelled": "Đã huỷ",
+   "legend.waterfall.incomplete": "Chưa kết thúc",
+   "waterfall.evidence.measured": "Thời gian đo thực tế",
+   "waterfall.evidence.illustrative": "Thời gian minh hoạ",
+   "waterfall.wall": "Tổng thời gian {duration}",
+   "waterfall.share": "{percent} trên {total} tổng thời gian",
+   "waterfall.operation": "Thao tác",
+   "waterfall.incomplete": "chưa kết thúc, ≥ {duration}"
+  },
+  "quality_profile": "showcase",
+  "output": "01-toan-canh.html",
+  "legend": {
+   "entries": {
+    "external": {
+     "label": "Bên ngoài"
+    },
+    "database": {
+     "label": "Nơi lưu dữ liệu"
+    },
+    "backend": {
+     "label": "Máy build"
+    },
+    "cloud": {
+     "label": "Hosting"
+    },
+    "frontend": {
+     "label": "Người đọc"
+    }
+   }
+  }
+ },
+ "layout": {
+  "mode": "auto"
+ },
+ "components": [
+  {
+   "id": "author",
+   "type": "external",
+   "label": "Máy tác giả",
+   "sublabel": "Markdown, Git, Grunt"
+  },
+  {
+   "id": "repo",
+   "type": "database",
+   "label": "Kho mã GitHub",
+   "sublabel": "nhánh master",
+   "brand": "github"
+  },
+  {
+   "id": "actions",
+   "type": "backend",
+   "label": "GitHub Actions",
+   "sublabel": "Ruby 3.3, Jekyll 3.10",
+   "brand": "github"
+  },
+  {
+   "id": "pages",
+   "type": "cloud",
+   "label": "GitHub Pages",
+   "sublabel": "chỉ phục vụ file tĩnh",
+   "brand": "github"
+  },
+  {
+   "id": "browser",
+   "type": "frontend",
+   "label": "Trình duyệt",
+   "sublabel": "Bootstrap 3, jQuery"
+  },
+  {
+   "id": "local",
+   "type": "database",
+   "label": "localStorage",
+   "sublabel": "bài và mục đã đọc"
+  },
+  {
+   "id": "fonts",
+   "type": "external",
+   "label": "CDN phông chữ",
+   "sublabel": "Google Fonts, Font Awesome"
+  },
+  {
+   "id": "mermaid",
+   "type": "external",
+   "label": "jsDelivr",
+   "sublabel": "Mermaid 11.4.1"
+  },
+  {
+   "id": "google",
+   "type": "external",
+   "label": "Dịch vụ Google",
+   "sublabel": "Analytics, Tìm kiếm"
+  },
+  {
+   "id": "disqus",
+   "type": "external",
+   "label": "Disqus",
+   "sublabel": "bình luận cuối bài"
+  }
+ ],
+ "connections": [
+  {
+   "id": "c1",
+   "from": "author",
+   "to": "repo",
+   "label": "git push",
+   "variant": "emphasis"
+  },
+  {
+   "id": "c2",
+   "from": "repo",
+   "to": "actions",
+   "label": "chạy build",
+   "variant": "emphasis"
+  },
+  {
+   "id": "c3",
+   "from": "actions",
+   "to": "pages",
+   "label": "deploy _site",
+   "variant": "emphasis"
+  },
+  {
+   "id": "c4",
+   "from": "pages",
+   "to": "browser",
+   "label": "HTML, CSS, JS, ảnh",
+   "variant": "emphasis"
+  },
+  {
+   "id": "c5",
+   "from": "browser",
+   "to": "local",
+   "label": "đọc, ghi"
+  },
+  {
+   "id": "c6",
+   "from": "fonts",
+   "to": "browser",
+   "label": "phông, icon",
+   "variant": "dashed"
+  },
+  {
+   "id": "c7",
+   "from": "mermaid",
+   "to": "browser",
+   "label": "thư viện vẽ",
+   "variant": "dashed"
+  },
+  {
+   "id": "c8",
+   "from": "browser",
+   "to": "google",
+   "label": "lượt xem, từ khóa",
+   "variant": "dashed"
+  },
+  {
+   "id": "c9",
+   "from": "browser",
+   "to": "disqus",
+   "label": "bình luận",
+   "variant": "dashed"
+  }
+ ]
+}

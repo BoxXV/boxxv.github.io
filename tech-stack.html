@@ -1,0 +1,159 @@
+---
+layout: page
+title: "Tech stack"
+subtitle: "Những công nghệ đứng sau blog này."
+description: "Kiến trúc, công nghệ, quy trình build và xuất bản của blog Box XV, trình bày bằng sơ đồ và bảng."
+image: "img/about-bg.jpg"
+---
+{% comment %}
+  Trang giới thiệu công nghệ của site, không phải bài viết.
+  - Sơ đồ vẽ bằng Archify, nằm ở img/tech-stack/: .json là nguồn, .svg để nhúng, .html là bản tương tác.
+  - Số bài, series, chủ đề, thẻ tự đếm lúc build. Phiên bản và dung lượng file ghi tay, đo ngày 27/12/2026.
+{% endcomment %}
+{% capture series_list %}{% for post in site.posts %}{% if post.series %}{{ post.series | append: "" }}~~{% endif %}{% endfor %}{% endcapture %}
+{% assign series_names = series_list | split: "~~" | uniq %}
+{% assign img = site.baseurl | append: "/img/tech-stack/" %}
+<article class="tech-stack">
+
+	<p class="tech-lead">Box XV là một site tĩnh: Jekyll dựng sẵn toàn bộ trang HTML, GitHub Pages chỉ việc gửi file cho trình duyệt.</p>
+
+	<ul class="tech-stats">
+		<li><strong>{{ site.posts.size }}</strong> bài viết</li>
+		<li><strong>{{ series_names.size }}</strong> series</li>
+		<li><strong>{{ site.categories.size }}</strong> chủ đề</li>
+		<li><strong>{{ site.tags.size }}</strong> thẻ</li>
+		<li><strong>0</strong> máy chủ riêng</li>
+		<li><strong>0</strong> cơ sở dữ liệu</li>
+	</ul>
+
+	<h2 id="toan-canh">Toàn cảnh</h2>
+	<p>Hàng trên là đường đi của một bài viết từ máy tác giả lên web. Phần dưới là những gì trình duyệt dùng khi bạn đọc.</p>
+	<figure>
+		<div class="tech-scroll"><img src="{{ img }}01-toan-canh.svg" width="1249" height="485" alt="Kiến trúc: máy tác giả đẩy mã lên GitHub, GitHub Actions build bằng Jekyll, GitHub Pages phục vụ file tĩnh cho trình duyệt; trình duyệt dùng thêm localStorage, CDN phông chữ, jsDelivr, Google và Disqus"></div>
+		<figcaption><a href="{{ img }}01-toan-canh.html">Mở bản tương tác</a></figcaption>
+	</figure>
+
+	<h2 id="cong-nghe">Bảng công nghệ</h2>
+	<table class="tech-main">
+		<thead><tr><th>Phần</th><th>Công nghệ</th><th>Phiên bản</th><th>Dùng để</th></tr></thead>
+		<tbody>
+			<tr><th rowspan="4">Tạo trang</th><td><a href="https://jekyllrb.com/">Jekyll</a></td><td>3.10</td><td>Dựng site tĩnh, qua gem <code>github-pages</code></td></tr>
+			<tr><td>Liquid</td><td>4.0</td><td>Khuôn mẫu, vòng lặp, danh sách bài</td></tr>
+			<tr><td>kramdown (GFM)</td><td>2.4</td><td>Chuyển Markdown thành HTML</td></tr>
+			<tr><td>Rouge, Prism</td><td>3.30, 1.14</td><td>Tô màu mã nguồn lúc build và trong trình duyệt</td></tr>
+			<tr><th rowspan="4">Giao diện</th><td><a href="https://github.com/trongthanh/startbootstrap-clean-blog-jekyll">Clean Blog</a></td><td></td><td>Theme gốc, đã sửa nhiều</td></tr>
+			<tr><td>Bootstrap, jQuery</td><td>3.3, 2.1</td><td>Lưới, menu, tab, chú thích nổi</td></tr>
+			<tr><td>Dart Sass, Grunt</td><td>1.x</td><td>Biên dịch CSS trên máy tác giả, rồi commit kết quả</td></tr>
+			<tr><td>Open Sans, Lora, Font Awesome</td><td>Icon: 4.3</td><td>Chữ tiêu đề, chữ nội dung, biểu tượng</td></tr>
+			<tr><th rowspan="2">Sơ đồ</th><td><a href="https://mermaid.js.org/">Mermaid</a></td><td>11.4.1</td><td>Vẽ trong trình duyệt, chỉ tải khi bài có sơ đồ</td></tr>
+			<tr><td><a href="https://github.com/tt-a1i/archify">Archify</a></td><td>3.4</td><td>Vẽ trước từ JSON, xuất ra SVG và HTML; dùng cho mọi sơ đồ trên trang này</td></tr>
+			<tr><th rowspan="2">Hạ tầng</th><td>GitHub Actions</td><td>Ruby 3.3</td><td>Build và deploy mỗi khi có thay đổi trên <code>master</code></td></tr>
+			<tr><td>GitHub Pages</td><td></td><td>Lưu trữ và phục vụ trang</td></tr>
+			<tr><th rowspan="3">Dịch vụ ngoài</th><td>Google Analytics</td><td>GA4</td><td>Đếm lượt xem</td></tr>
+			<tr><td>Google Programmable Search</td><td></td><td>Tìm kiếm ở trang <a href="{{ site.baseurl }}/search/">Search</a></td></tr>
+			<tr><td>Disqus</td><td></td><td>Khung bình luận cuối bài</td></tr>
+		</tbody>
+	</table>
+
+	<h2 id="build">Từ Markdown đến HTML</h2>
+	<p>Mỗi lần build, Jekyll dựng lại toàn bộ {{ site.posts.size }} bài cùng các trang danh sách.</p>
+	<figure>
+		<div class="tech-scroll"><img src="{{ img }}03-dong-du-lieu-build.svg" width="892" height="621" alt="Luồng build: bài Markdown qua kramdown và Rouge, Liquid ghép với layout và dữ liệu thành trang HTML; plugin sinh RSS và sitemap; CSS, JS, ảnh được chép thẳng"></div>
+		<figcaption><a href="{{ img }}03-dong-du-lieu-build.html">Mở bản tương tác</a></figcaption>
+	</figure>
+	<table>
+		<thead><tr><th>Plugin</th><th>Tạo ra</th></tr></thead>
+		<tbody>
+			<tr><td>jekyll-feed</td><td>Nguồn tin <a href="{{ site.baseurl }}/feed.xml">feed.xml</a></td></tr>
+			<tr><td>jekyll-sitemap</td><td><a href="{{ site.baseurl }}/sitemap.xml">sitemap.xml</a> cho công cụ tìm kiếm</td></tr>
+			<tr><td>jekyll-seo-tag</td><td>Thẻ tiêu đề, mô tả, ảnh khi chia sẻ link</td></tr>
+			<tr><td>jekyll-paginate</td><td>Trang chủ chia {{ site.paginate }} bài một trang</td></tr>
+			<tr><td>jekyll-redirect-from</td><td>Chuyển hướng từ địa chỉ cũ</td></tr>
+			<tr><td>jemoji</td><td>Đổi mã emoji dạng chữ thành biểu tượng</td></tr>
+		</tbody>
+	</table>
+
+	<h2 id="mo-bai">Khi bạn mở một bài viết</h2>
+	<p>HTML đã có sẵn toàn bộ nội dung, nên bạn đọc được ngay mà không phải chờ Disqus, Analytics hay Mermaid.</p>
+	<figure>
+		<div class="tech-scroll"><img src="{{ img }}04-mo-mot-bai-viet.svg" width="920" height="598" alt="Trình tự tải: trình duyệt lấy HTML, CSS, JS, ảnh từ GitHub Pages, phông chữ từ CDN, sau đó tới Disqus, Analytics và Mermaid nếu bài có sơ đồ"></div>
+		<figcaption><a href="{{ img }}04-mo-mot-bai-viet.html">Mở bản tương tác</a></figcaption>
+	</figure>
+
+	<h3>File dùng chung nặng bao nhiêu?</h3>
+	<table class="tech-size">
+		<thead><tr><th>File</th><th>Dung lượng gốc</th><th>Sau khi nén gzip</th></tr></thead>
+		<tbody>
+			<tr><td>clean-blog.css</td><td><span class="tech-bar" style="width:100%"></span>222 KB</td><td>48 KB</td></tr>
+			<tr><td>jquery.min.js</td><td><span class="tech-bar" style="width:38%"></span>84 KB</td><td>29 KB</td></tr>
+			<tr><td>bootstrap.min.js</td><td><span class="tech-bar" style="width:17%"></span>37 KB</td><td>10 KB</td></tr>
+			<tr><td>prism.js</td><td><span class="tech-bar" style="width:14%"></span>31 KB</td><td>11 KB</td></tr>
+			<tr><td>clean-blog.min.js</td><td><span class="tech-bar" style="width:8%"></span>18 KB</td><td>5 KB</td></tr>
+		</tbody>
+	</table>
+	<p class="tech-note">Đo trên file trong kho mã ngày 27/12/2026, chưa tính ảnh, phông chữ và dịch vụ ngoài.</p>
+
+	<h2 id="xuat-ban">Quy trình xuất bản</h2>
+	<p>Claude hỗ trợ soạn bài, vẽ sơ đồ và viết mã. Tác giả đọc lại, sửa và tự push; phần còn lại chạy tự động.</p>
+	<figure>
+		<div class="tech-scroll"><img src="{{ img }}02-quy-trinh-xuat-ban.svg" width="1109" height="636" alt="Quy trình: ý tưởng, Claude soạn nháp, tác giả đọc và sửa, commit và push, GitHub Actions build, deploy, lên web; build lỗi thì bản cũ vẫn chạy"></div>
+		<figcaption><a href="{{ img }}02-quy-trinh-xuat-ban.html">Mở bản tương tác</a></figcaption>
+	</figure>
+
+	<h2 id="tu-viet">Tính năng tự viết</h2>
+	<p>Các phần này viết bằng Liquid, CSS và JavaScript thuần, không thêm thư viện.</p>
+	<table>
+		<thead><tr><th>Tính năng</th><th>Cách làm</th><th>Chạy lúc</th></tr></thead>
+		<tbody>
+			<tr><td>Đánh dấu đã đọc</td><td>Lưu trong <code>localStorage</code>, không gửi đi đâu</td><td>Trình duyệt</td></tr>
+			<tr><td>Mục lục</td><td>Đọc các tiêu đề trong bài, tô sáng mục đang xem khi cuộn</td><td>Trình duyệt</td></tr>
+			<tr><td><a href="{{ site.baseurl }}/series/">Series</a></td><td>Gom bài theo <code>series</code> và <code>series_order</code> trong front matter</td><td>Build</td></tr>
+			<tr><td><a href="{{ site.baseurl }}/career/">Career</a></td><td>Gom bài tuyển dụng, tự gắn link từ khóa sang chủ đề và thẻ</td><td>Build, trình duyệt</td></tr>
+			<tr><td>Bảng so sánh</td><td>Dựng từ khối <code>compare</code> trong front matter, không cần JavaScript</td><td>Build</td></tr>
+			<tr><td><a href="{{ site.baseurl }}/todo/">To-Do List</a></td><td>Biến một file Markdown thành bảng Kanban có ô lọc</td><td>Trình duyệt</td></tr>
+		</tbody>
+	</table>
+
+	<h2 id="danh-doi">Được và mất khi dùng site tĩnh</h2>
+	<table>
+		<thead><tr><th>Được</th><th>Mất</th></tr></thead>
+		<tbody>
+			<tr><td>Không phải vận hành máy chủ hay cơ sở dữ liệu</td><td>Bình luận, tìm kiếm, thống kê phải nhờ dịch vụ ngoài</td></tr>
+			<tr><td>Mọi thay đổi có lịch sử trong Git, quay lại được</td><td>Sửa một chữ cũng phải build lại cả site</td></tr>
+			<tr><td>Build lỗi thì bản đang chạy vẫn còn nguyên</td><td>Trạng thái đã đọc không đồng bộ giữa các thiết bị</td></tr>
+		</tbody>
+	</table>
+
+	<h2 id="lich-su">Lịch sử</h2>
+	<p>Các mốc lấy từ lịch sử commit.</p>
+	<figure>
+		<div class="tech-scroll"><img src="{{ img }}05-lich-su.svg" width="1115" height="560" alt="Dòng thời gian: khởi tạo blog 2019, Google Analytics 4 năm 2023, GitHub Actions và Mermaid tháng 10/2026, rồi Categories, Series, mục lục, Career, bảng so sánh, đánh dấu đã đọc"></div>
+		<figcaption><a href="{{ img }}05-lich-su.html">Mở bản tương tác</a></figcaption>
+	</figure>
+
+	<p>Mã nguồn của trang: <a href="https://github.com/{{ site.github_username }}/boxxv.github.io">github.com/{{ site.github_username }}/boxxv.github.io</a></p>
+</article>
+
+<style>
+	/* Trang này rộng hơn layout page để sơ đồ đủ lớn */
+	@media (min-width: 992px) {
+		[class*="col-"]:has(> .tech-stack) { width: 100%; max-width: 1180px; margin: 0 auto; float: none; }
+	}
+	.tech-stack h2 { margin-top: 50px; }
+	.tech-stack [id] { scroll-margin-top: 70px; }
+	.tech-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; margin: 24px 0 0; padding: 0; list-style: none; }
+	.tech-stats li { padding: 12px; border: 1px solid #ddd; border-radius: 4px; color: #666; font-size: 15px; text-align: center; }
+	.tech-stats strong { display: block; color: #1177cc; font-family: 'Open Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 30px; line-height: 1.2; }
+	.tech-stack figure { margin: 20px 0; }
+	.tech-scroll { overflow-x: auto; border: 1px solid #ddd; border-radius: 4px; }
+	/* Màn hẹp: giữ sơ đồ đủ lớn để đọc, vuốt ngang để xem tiếp */
+	.tech-scroll img { width: 100%; min-width: 820px; max-width: none; height: auto; max-height: none; }
+	.tech-stack figcaption { margin-top: 6px; font-size: 14px; text-align: right; }
+	.tech-stack tbody th { background: #fff; font-weight: 600; white-space: nowrap; }
+	.tech-stack td { min-width: 90px; }
+	.tech-main td:last-child { min-width: 240px; }
+	.tech-size { display: table; width: 100%; }
+	.tech-size td:nth-child(2) { width: 60%; }
+	.tech-bar { display: block; height: 10px; margin: 4px 0; border-radius: 0 4px 4px 0; background: #1177cc; }
+	.tech-note { color: #666; font-size: 14px; }
+</style>

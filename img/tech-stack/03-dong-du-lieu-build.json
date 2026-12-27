@@ -1,0 +1,242 @@
+{
+ "schema_version": 1,
+ "diagram_type": "dataflow",
+ "meta": {
+  "title": "Jekyll biến Markdown thành HTML",
+  "locale": "vi",
+  "translations": {
+   "legend.title": "Chú giải",
+   "legend.architecture.frontend": "Frontend",
+   "legend.architecture.backend": "Backend",
+   "legend.architecture.database": "Cơ sở dữ liệu",
+   "legend.architecture.cloud": "Cloud",
+   "legend.architecture.security": "Bảo mật",
+   "legend.architecture.messagebus": "Message bus",
+   "legend.architecture.external": "Bên ngoài",
+   "legend.workflow.frontend": "Giao diện",
+   "legend.workflow.backend": "Xử lý nghiệp vụ",
+   "legend.workflow.security": "Kiểm soát",
+   "legend.workflow.messagebus": "Tác vụ",
+   "legend.workflow.database": "Dữ liệu",
+   "legend.workflow.cloud": "Dịch vụ cloud",
+   "legend.workflow.external": "Đối tượng ngoài",
+   "legend.sequence.emphasis": "yêu cầu chính",
+   "legend.sequence.return": "phản hồi",
+   "legend.sequence.security": "bảo mật",
+   "legend.sequence.dashed": "bất đồng bộ",
+   "legend.sequence.default": "thông điệp",
+   "legend.dataflow.emphasis": "dữ liệu chính",
+   "legend.dataflow.security": "chính sách / PII",
+   "legend.dataflow.dashed": "batch / bất đồng bộ",
+   "legend.dataflow.database": "kho dữ liệu",
+   "legend.dataflow.default": "luồng dữ liệu",
+   "legend.lifecycle.start": "trạng thái đầu",
+   "legend.lifecycle.active": "đang xử lý",
+   "legend.lifecycle.waiting": "chờ",
+   "legend.lifecycle.decision": "quyết định",
+   "legend.lifecycle.success": "thành công",
+   "legend.lifecycle.failure": "thất bại / thoát",
+   "legend.lifecycle.neutral": "trung tính",
+   "legend.lifecycle.external": "bên ngoài",
+   "legend.lifecycle.final": "trạng thái kết thúc",
+   "legend.erd.pk": "Khoá chính",
+   "legend.erd.fk": "Khoá ngoại",
+   "legend.erd.uk": "Khoá duy nhất",
+   "legend.erd.one": "Một",
+   "legend.erd.many": "Nhiều",
+   "legend.erd.optional": "Tuỳ chọn",
+   "legend.class.dependency": "Phụ thuộc",
+   "legend.class.association": "Liên kết",
+   "legend.class.inheritance": "Kế thừa",
+   "legend.class.realization": "Hiện thực",
+   "legend.class.composition": "Hợp thành",
+   "legend.class.aggregation": "Kết tập",
+   "legend.timeline.default": "Sự kiện",
+   "legend.timeline.change": "Thay đổi",
+   "legend.timeline.alert": "Cảnh báo",
+   "legend.timeline.action": "Hành động",
+   "legend.timeline.recovery": "Phục hồi",
+   "timeline.axis": "Thời gian",
+   "timeline.evidence.observed": "Sự kiện ghi nhận",
+   "timeline.evidence.illustrative": "Dữ liệu minh hoạ",
+   "legend.waterfall.ok": "Hoàn tất",
+   "legend.waterfall.error": "Lỗi",
+   "legend.waterfall.cancelled": "Đã huỷ",
+   "legend.waterfall.incomplete": "Chưa kết thúc",
+   "waterfall.evidence.measured": "Thời gian đo thực tế",
+   "waterfall.evidence.illustrative": "Thời gian minh hoạ",
+   "waterfall.wall": "Tổng thời gian {duration}",
+   "waterfall.share": "{percent} trên {total} tổng thời gian",
+   "waterfall.operation": "Thao tác",
+   "waterfall.incomplete": "chưa kết thúc, ≥ {duration}"
+  },
+  "quality_profile": "showcase",
+  "output": "03-dong-du-lieu-build.html",
+  "legend": {
+   "entries": {
+    "emphasis": {
+     "label": "luồng chính"
+    },
+    "default": {
+     "label": "dữ liệu phụ"
+    },
+    "dashed": {
+     "label": "chép thẳng"
+    },
+    "database": {
+     "label": "nguồn"
+    }
+   }
+  }
+ },
+ "stages": [
+  {
+   "label": "Nguồn"
+  },
+  {
+   "label": "Xử lý nội dung"
+  },
+  {
+   "label": "Ráp trang"
+  },
+  {
+   "label": "Kết quả"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "posts",
+   "type": "database",
+   "label": "_posts",
+   "sublabel": "bài viết Markdown",
+   "stage": 0,
+   "row": 0
+  },
+  {
+   "id": "tpl",
+   "type": "database",
+   "label": "_layouts",
+   "sublabel": "và _includes",
+   "stage": 0,
+   "row": 1
+  },
+  {
+   "id": "data",
+   "type": "database",
+   "label": "_data",
+   "sublabel": "menu, mô tả series",
+   "stage": 0,
+   "row": 2
+  },
+  {
+   "id": "static",
+   "type": "database",
+   "label": "css, js, img",
+   "sublabel": "file tĩnh có sẵn",
+   "stage": 0,
+   "row": 3
+  },
+  {
+   "id": "kram",
+   "type": "backend",
+   "label": "kramdown",
+   "sublabel": "Rouge tô màu mã",
+   "stage": 1,
+   "row": 0
+  },
+  {
+   "id": "plug",
+   "type": "backend",
+   "label": "Plugin",
+   "sublabel": "feed, sitemap",
+   "stage": 2,
+   "row": 0
+  },
+  {
+   "id": "liquid",
+   "type": "backend",
+   "label": "Liquid",
+   "sublabel": "ghép vào khung",
+   "stage": 2,
+   "row": 1
+  },
+  {
+   "id": "xml",
+   "type": "cloud",
+   "label": "File XML",
+   "sublabel": "RSS, sitemap",
+   "stage": 3,
+   "row": 0
+  },
+  {
+   "id": "html",
+   "type": "cloud",
+   "label": "Trang HTML",
+   "sublabel": "bài viết, danh sách",
+   "stage": 3,
+   "row": 1
+  },
+  {
+   "id": "asset",
+   "type": "cloud",
+   "label": "File tĩnh",
+   "sublabel": "giữ nguyên",
+   "stage": 3,
+   "row": 3
+  }
+ ],
+ "flows": [
+  {
+   "id": "f1",
+   "from": "posts",
+   "to": "kram",
+   "label": "Markdown",
+   "variant": "emphasis"
+  },
+  {
+   "id": "f2",
+   "from": "kram",
+   "to": "plug",
+   "label": "danh sách bài"
+  },
+  {
+   "id": "f3",
+   "from": "kram",
+   "to": "liquid",
+   "label": "nội dung HTML",
+   "variant": "emphasis"
+  },
+  {
+   "id": "f4",
+   "from": "data",
+   "to": "liquid",
+   "label": "dữ liệu"
+  },
+  {
+   "id": "f5",
+   "from": "tpl",
+   "to": "liquid",
+   "label": "khung trang"
+  },
+  {
+   "id": "f6",
+   "from": "liquid",
+   "to": "html",
+   "label": "trang hoàn chỉnh",
+   "variant": "emphasis"
+  },
+  {
+   "id": "f7",
+   "from": "plug",
+   "to": "xml",
+   "label": "XML"
+  },
+  {
+   "id": "f8",
+   "from": "static",
+   "to": "asset",
+   "label": "chép thẳng",
+   "variant": "dashed"
+  }
+ ]
+}

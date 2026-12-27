@@ -15,6 +15,12 @@ Kế hoạch năm 2027: 4 chu kỳ 12 tuần, làm ngoài giờ hành chính, m�
 - Mỗi tối chủ nhật: cập nhật % Đạt và Trạng thái trong bài viết
 
 
+### Lỗi cần sửa của website (27/12/2026)
+
+- **Mất JavaScript ở bài có mã emoji**: đường dẫn JS trong `_includes/footer.html` thừa dấu cách ở cuối, plugin jemoji đổi thành `%20` nên trình duyệt không tải được. Thấy khi dựng thử ở bài [Emoji Cheat Sheet](/2016/07/10/Emoji-Cheat-Sheet/) và [Rollup](/2021/10/08/create-a-javascript-library-using-rollup-js/)
+- **Disqus**: `disqus_site_id` trong `_config.yml` trông như mã mẫu của theme, cần kiểm tra và đổi sang mã của blog
+- **Form ở trang [Contact](/contact/)**: cần PHP nên không gửi được trên GitHub Pages, cần thay bằng cách liên hệ khác
+
 ### Tìm hiểu 2027 (1): Kỹ năng tuyển dụng hỏi nhiều, blog chưa có bài
 
 Rút ra từ 8 bài Career (13/12/2026: 7 tin FPT IS và bài xu hướng freelance/remote). Ghi chú `x/8 tin` là số bài Career nhắc đến, `y bài` là số bài khác trên blog có từ khóa trong tiêu đề hoặc tag. Từ khóa có tag thì link sang Tags, chưa có tag thì link sang Categories gần nhất.

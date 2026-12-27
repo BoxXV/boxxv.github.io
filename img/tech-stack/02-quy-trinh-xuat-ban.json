@@ -1,0 +1,253 @@
+{
+ "schema_version": 2,
+ "diagram_type": "workflow",
+ "meta": {
+  "title": "Từ ý tưởng đến trang web",
+  "locale": "vi",
+  "translations": {
+   "legend.title": "Chú giải",
+   "legend.architecture.frontend": "Frontend",
+   "legend.architecture.backend": "Backend",
+   "legend.architecture.database": "Cơ sở dữ liệu",
+   "legend.architecture.cloud": "Cloud",
+   "legend.architecture.security": "Bảo mật",
+   "legend.architecture.messagebus": "Message bus",
+   "legend.architecture.external": "Bên ngoài",
+   "legend.workflow.frontend": "Giao diện",
+   "legend.workflow.backend": "Xử lý nghiệp vụ",
+   "legend.workflow.security": "Kiểm soát",
+   "legend.workflow.messagebus": "Tác vụ",
+   "legend.workflow.database": "Dữ liệu",
+   "legend.workflow.cloud": "Dịch vụ cloud",
+   "legend.workflow.external": "Đối tượng ngoài",
+   "legend.sequence.emphasis": "yêu cầu chính",
+   "legend.sequence.return": "phản hồi",
+   "legend.sequence.security": "bảo mật",
+   "legend.sequence.dashed": "bất đồng bộ",
+   "legend.sequence.default": "thông điệp",
+   "legend.dataflow.emphasis": "dữ liệu chính",
+   "legend.dataflow.security": "chính sách / PII",
+   "legend.dataflow.dashed": "batch / bất đồng bộ",
+   "legend.dataflow.database": "kho dữ liệu",
+   "legend.dataflow.default": "luồng dữ liệu",
+   "legend.lifecycle.start": "trạng thái đầu",
+   "legend.lifecycle.active": "đang xử lý",
+   "legend.lifecycle.waiting": "chờ",
+   "legend.lifecycle.decision": "quyết định",
+   "legend.lifecycle.success": "thành công",
+   "legend.lifecycle.failure": "thất bại / thoát",
+   "legend.lifecycle.neutral": "trung tính",
+   "legend.lifecycle.external": "bên ngoài",
+   "legend.lifecycle.final": "trạng thái kết thúc",
+   "legend.erd.pk": "Khoá chính",
+   "legend.erd.fk": "Khoá ngoại",
+   "legend.erd.uk": "Khoá duy nhất",
+   "legend.erd.one": "Một",
+   "legend.erd.many": "Nhiều",
+   "legend.erd.optional": "Tuỳ chọn",
+   "legend.class.dependency": "Phụ thuộc",
+   "legend.class.association": "Liên kết",
+   "legend.class.inheritance": "Kế thừa",
+   "legend.class.realization": "Hiện thực",
+   "legend.class.composition": "Hợp thành",
+   "legend.class.aggregation": "Kết tập",
+   "legend.timeline.default": "Sự kiện",
+   "legend.timeline.change": "Thay đổi",
+   "legend.timeline.alert": "Cảnh báo",
+   "legend.timeline.action": "Hành động",
+   "legend.timeline.recovery": "Phục hồi",
+   "timeline.axis": "Thời gian",
+   "timeline.evidence.observed": "Sự kiện ghi nhận",
+   "timeline.evidence.illustrative": "Dữ liệu minh hoạ",
+   "legend.waterfall.ok": "Hoàn tất",
+   "legend.waterfall.error": "Lỗi",
+   "legend.waterfall.cancelled": "Đã huỷ",
+   "legend.waterfall.incomplete": "Chưa kết thúc",
+   "waterfall.evidence.measured": "Thời gian đo thực tế",
+   "waterfall.evidence.illustrative": "Thời gian minh hoạ",
+   "waterfall.wall": "Tổng thời gian {duration}",
+   "waterfall.share": "{percent} trên {total} tổng thời gian",
+   "waterfall.operation": "Thao tác",
+   "waterfall.incomplete": "chưa kết thúc, ≥ {duration}"
+  },
+  "quality_profile": "showcase",
+  "output": "02-quy-trinh-xuat-ban.html",
+  "legend": {
+   "entries": {
+    "external": {
+     "label": "Tác giả"
+    },
+    "backend": {
+     "label": "AI hỗ trợ"
+    },
+    "messagebus": {
+     "label": "Tự động"
+    },
+    "cloud": {
+     "label": "Trang web"
+    },
+    "security": {
+     "label": "Lỗi"
+    }
+   }
+  }
+ },
+ "layout": {
+  "mode": "auto"
+ },
+ "lanes": [
+  {
+   "id": "me",
+   "label": "Tác giả"
+  },
+  {
+   "id": "ai",
+   "label": "Claude và Archify"
+  },
+  {
+   "id": "gh",
+   "label": "GitHub"
+  },
+  {
+   "id": "ex",
+   "label": "Khi build lỗi",
+   "variant": "exception"
+  }
+ ],
+ "mainPath": [
+  "idea",
+  "draft",
+  "review",
+  "push",
+  "build",
+  "deploy",
+  "live"
+ ],
+ "nodes": [
+  {
+   "id": "idea",
+   "type": "external",
+   "label": "Ý tưởng",
+   "sublabel": "chủ đề, yêu cầu",
+   "lane": "me"
+  },
+  {
+   "id": "draft",
+   "type": "backend",
+   "label": "Soạn nháp",
+   "sublabel": "bài viết, sơ đồ, mã",
+   "lane": "ai",
+   "brand": "claude"
+  },
+  {
+   "id": "review",
+   "type": "external",
+   "label": "Đọc và sửa",
+   "sublabel": "xem thử trên máy",
+   "lane": "me"
+  },
+  {
+   "id": "push",
+   "type": "external",
+   "label": "Commit, push",
+   "sublabel": "tác giả tự làm",
+   "lane": "me"
+  },
+  {
+   "id": "build",
+   "type": "messagebus",
+   "label": "Build Jekyll",
+   "sublabel": "GitHub Actions",
+   "lane": "gh",
+   "brand": "github"
+  },
+  {
+   "id": "deploy",
+   "type": "messagebus",
+   "label": "Deploy",
+   "sublabel": "deploy-pages",
+   "lane": "gh",
+   "brand": "github"
+  },
+  {
+   "id": "live",
+   "type": "cloud",
+   "label": "Lên web",
+   "sublabel": "boxxv.github.io",
+   "lane": "gh"
+  },
+  {
+   "id": "fail",
+   "type": "security",
+   "label": "Dừng lại",
+   "sublabel": "bản cũ vẫn chạy",
+   "lane": "ex"
+  }
+ ],
+ "edges": [
+  {
+   "id": "e1",
+   "from": "idea",
+   "to": "draft",
+   "label": "giao việc",
+   "variant": "emphasis"
+  },
+  {
+   "id": "e2",
+   "from": "draft",
+   "to": "review",
+   "label": "gửi bản nháp",
+   "variant": "emphasis"
+  },
+  {
+   "id": "e3",
+   "from": "review",
+   "to": "push",
+   "label": "đạt",
+   "variant": "emphasis"
+  },
+  {
+   "id": "e4",
+   "from": "push",
+   "to": "build",
+   "label": "nhánh master",
+   "variant": "emphasis"
+  },
+  {
+   "id": "e5",
+   "from": "build",
+   "to": "deploy",
+   "label": "thành công",
+   "variant": "emphasis"
+  },
+  {
+   "id": "e6",
+   "from": "deploy",
+   "to": "live",
+   "label": "xuất bản",
+   "variant": "emphasis"
+  },
+  {
+   "id": "e7",
+   "from": "build",
+   "to": "fail",
+   "label": "lỗi",
+   "variant": "security",
+   "role": "error"
+  },
+  {
+   "id": "e8",
+   "from": "fail",
+   "to": "review",
+   "label": "sửa rồi push lại",
+   "variant": "dashed"
+  },
+  {
+   "id": "e9",
+   "from": "review",
+   "to": "draft",
+   "label": "chưa đạt",
+   "variant": "dashed"
+  }
+ ]
+}

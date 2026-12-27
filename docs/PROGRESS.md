@@ -17,6 +17,8 @@
 | `_posts/2026-12-27-phuong-phap-tinh-lich-am.md` | Bài mới (27/12) |
 | `_posts/2026-12-27-cong-ty-khong-nguoi.md`, `img/2026/cong-ty-khong-nguoi/` | Thêm ảnh bìa, ảnh minh họa, sơ đồ Archify (27/12) |
 | `_includes/read-status.html`, `_includes/taxonomy.html`, `_layouts/default.html`, `_layouts/post.html`, `index.html`, `archive.html`, `career.html`, `series.html`, `docs/ARCHITECTURE.md`, `docs/specs/001-danh-dau-da-doc/`, `docs/mockups/` | Tính năng đánh dấu đã đọc (27/12) |
+| `tech-stack.html`, `img/tech-stack/`, `_data/navigation.yml`, `docs/ARCHITECTURE.md`, `docs/specs/002-tech-stack/`, `docs/mockups/002-*` | Trang Tech stack (27/12) |
+| `TODO.md` | Thẻ "Lỗi cần sửa của website": JS ở bài có mã emoji, Disqus, form Contact (27/12) |
 | `docs/PROGRESS.md` | Cập nhật cuối phiên |
 
 Ngoài ra còn 1 commit trên máy chưa push (`d68946a`).
@@ -40,6 +42,7 @@ Ngoài ra còn 1 commit trên máy chưa push (`d68946a`).
 
 ## Chưa kiểm thử
 
+- Trang Tech stack: 3 mục trong `docs/specs/002-tech-stack/test.md`.
 - Đánh dấu đã đọc: 9 mục trong `docs/specs/001-danh-dau-da-doc/test.md`.
 - 13 mục trong `_plans/2026-11-13-series.md` và 14 mục trong `_plans/2026-11-27-toc.md` đều đang "Chưa test". Một phần đã lỗi thời: cột Pending nay là Plan, menu có thêm Career.
 - `2026-12-26-phan-bo-gioi-han-su-dung-claude-team.md`: xem bảng 5 cột trên điện thoại và thử công cụ tính trên trang thật.

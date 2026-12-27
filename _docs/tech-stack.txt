@@ -1,0 +1,37 @@
+Website: [tên miền]
+Thư mục mã nguồn: [đường dẫn]
+
+Thêm trang "Tech stack" tại /tech-stack/. Đây là một trang riêng, không phải bài viết, không hiện trong danh sách bài và RSS.
+
+Mục đích: giới thiệu các công nghệ website đang dùng và cách làm ra nó, cho người yêu thích công nghệ. Chủ yếu dùng sơ đồ và bảng, ít chữ, viết tiếng Việt.
+
+Nội dung (bỏ mục không phù hợp, thêm mục quan trọng nếu cần):
+1. Vài con số chính, tự đếm nếu làm được
+2. Sơ đồ toàn cảnh: từ mã nguồn đến trình duyệt, gồm cả backend, database và dịch vụ ngoài nếu có
+3. Bảng công nghệ: phần, công nghệ, phiên bản, dùng để làm gì
+4. Sơ đồ dữ liệu đi qua hệ thống, hoặc quá trình build nếu là site tĩnh
+5. Sơ đồ trình tự khi người dùng mở một trang
+6. Dung lượng các file CSS, JS chính, ghi ngày đo
+7. Sơ đồ quy trình xuất bản, kể cả khi build hoặc deploy lỗi
+8. Bảng các tính năng tự viết
+9. Được và mất của kiến trúc hiện tại
+10. Dòng thời gian các mốc công nghệ, lấy từ lịch sử Git
+
+Sơ đồ:
+- Vẽ bằng Archify (https://github.com/tt-a1i/archify), nhãn tiếng Việt, giữ nguyên tên công nghệ.
+- Mỗi sơ đồ có 3 file: JSON nguồn, SVG để nhúng, HTML tương tác để mở từ link dưới sơ đồ.
+- Xem lại từng ảnh sau khi vẽ: chữ không bị cắt, mũi tên đúng chiều.
+
+Quy tắc:
+- Đọc CLAUDE.md và tài liệu của dự án trước (nếu có), làm theo convention sẵn có.
+- Chỉ ghi công nghệ và phiên bản có thật trong mã nguồn, cấu hình. Không chắc thì hỏi, không đoán.
+- Trang là công khai: không đưa khóa, mật khẩu, mã định danh, IP, tên máy chủ, đường dẫn quản trị hay thông tin nội bộ. Nếu mã nguồn không công khai thì hỏi tôi trước khi nêu phiên bản và chi tiết hạ tầng.
+- Không thêm thư viện hay plugin khi chưa hỏi. Không sửa file tôi đang sửa dở.
+- Trên điện thoại, trang không tràn ngang; sơ đồ rộng thì vuốt ngang được.
+
+Cách làm:
+1. Đọc mã nguồn, rồi hỏi tôi những điểm chưa rõ, mỗi lượt một câu, kèm đề xuất.
+2. Dựng bản xem trước, gửi ảnh chụp trên máy tính và điện thoại để tôi duyệt.
+3. Tôi duyệt rồi mới ghi vào mã nguồn và thêm mục "Tech stack" vào menu. Kiểm tra menu có bị xuống dòng không.
+4. Không commit, không push; chỉ gợi ý commit message.
+5. Thấy lỗi có sẵn thì liệt kê cho tôi, không tự sửa.

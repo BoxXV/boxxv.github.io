@@ -45,6 +45,7 @@ Màu chính `#1177cc`, chữ phụ `#666` (`sass/_variables.scss`). Font: Open S
 | `_includes/taxonomy.html` | Danh sách Categories, Tags | Dùng ở `categories.html`, `tags.html` |
 | `career.html` | Gom bài `career: true` theo năm | Tự động |
 | `series.html` | Liệt kê mọi series | Tự động |
+| `tech-stack.html` | Trang giới thiệu công nghệ; sơ đồ Archify ở `img/tech-stack/`. Nâng cấp công nghệ hay sửa quy trình build thì cập nhật bảng và sơ đồ ở đây | Số bài, series, chủ đề, thẻ tự đếm |
 | `todo.html` | Bảng Doing, Plan, Finished từ `TODO.md` | `##` là cột, `###` là thẻ |
 
 Lưới bài viết trong `_layouts/post.html` có 4 trường hợp: không có gì, chỉ mục lục, chỉ series, cả hai (3 cột). Sửa layout thì kiểm tra đủ 4 trường hợp ở 1366px, 1024px và 375px.
