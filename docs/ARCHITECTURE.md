@@ -41,6 +41,7 @@ Màu chính `#1177cc`, chữ phụ `#666` (`sass/_variables.scss`). Font: Open S
 | `_includes/series-nav.html`, `series-pager.html` | Hộp "Phần x/y" bên phải, nút bài trước và sau trong series | `series`, `series_order` |
 | `_includes/autolink.html` | Gắn link từ khóa sang Categories và Tags lúc hiển thị | `career: true` hoặc `autolink: true` |
 | `_includes/compare.html` | So sánh 2 sản phẩm, không cần JS | Khối `compare:` trong front matter |
+| `_includes/read-status.html` | Đánh dấu đã đọc cho bài, từng mục và các trang danh sách; lưu trong localStorage `boxxv:read` | Tự động; trang danh sách mới thì đặt `<span data-read-url="{{ post.url }}"></span>` cạnh mỗi bài |
 | `_includes/taxonomy.html` | Danh sách Categories, Tags | Dùng ở `categories.html`, `tags.html` |
 | `career.html` | Gom bài `career: true` theo năm | Tự động |
 | `series.html` | Liệt kê mọi series | Tự động |

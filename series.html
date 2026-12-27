@@ -21,7 +21,7 @@ image: "img/about-bg.jpg"
 		{% if info.description %}<p class="series-desc">{{ info.description }}</p>{% endif %}
 		<ol>
 			{% for post in parts %}
-			<li><a href="{{ post.url | prepend: site.baseurl }}">{{ post.title }}</a> <time>{{ post.date | date: "%d/%m/%Y" }}</time></li>
+			<li><span data-read-url="{{ post.url }}"></span> <a href="{{ post.url | prepend: site.baseurl }}">{{ post.title }}</a> <time>{{ post.date | date: "%d/%m/%Y" }}</time></li>
 			{% endfor %}
 		</ol>
 	</div>

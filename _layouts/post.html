@@ -43,9 +43,11 @@ layout: default
 			<div class="{% if show_toc and page.series %}col-lg-7 col-md-8{% elsif show_toc %}col-lg-8 col-md-10 col-md-offset-1 col-lg-offset-0{% elsif page.series %}col-lg-8 col-lg-offset-1 col-md-8{% else %}col-lg-8 col-lg-offset-2 col-md-10 col-md-offset-1{% endif %}">
 				{% if page.series %}<div class="hidden-md hidden-lg">{% include series-nav.html collapsible=true %}</div>{% endif %}
 				{% if show_toc %}<div class="hidden-lg">{% include toc.html collapsible=true %}</div>{% endif %}
+				<div class="read-bar" data-read-post="{{ page.url }}"></div>
 				<!-- Begin post content -->
 				<div class="post-content">{{ content }}</div>
 				<!-- End post content -->
+				<div class="read-bar" data-read-post="{{ page.url }}"></div>
 				{% if page.career or page.autolink %}{% include autolink.html %}{% endif %}
 				{% if page.series %}{% include series-pager.html %}{% endif %}
 				{% if page.categories.size > 0 or page.tags.size > 0 %}

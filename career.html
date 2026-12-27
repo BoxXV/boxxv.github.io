@@ -21,7 +21,7 @@ image: "img/about-bg.jpg"
 	{% assign current_year = year %}
 	{% endif %}
 		<li>
-			<time>{{ post.date | date: "%d/%m" }}</time>: <a href="{{ post.url | prepend: site.baseurl }}">{{ post.title }}</a>
+			<span data-read-url="{{ post.url }}"></span> <time>{{ post.date | date: "%d/%m" }}</time>: <a href="{{ post.url | prepend: site.baseurl }}">{{ post.title }}</a>
 			{% if post.subtitle %}<br><small class="career-sub">{{ post.subtitle }}</small>{% endif %}
 		</li>
 	{% if forloop.last %}</ul>{% endif %}

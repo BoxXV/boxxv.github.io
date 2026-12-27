@@ -20,6 +20,7 @@ image: img/home-bg.jpg
 	<p class="post-meta">
 		<span>Posted by {% if post.author %}{{ post.author }}{% else %}{{ site.title }}{% endif %} on {{ post.date | date: "%B %-d, %Y" }}.</span>
 		{% include read-time.html content=post.content %}
+		<span data-read-url="{{ post.url }}" data-read-label></span>
 	</p>
 </div>
 <hr>

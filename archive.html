@@ -20,7 +20,7 @@ image: "img/about-bg.jpg"
 				<ul>
 			{% endif %}
 		{% endunless %}
-			<li><time>{{ post.date | date:"%d/%m" }}</time>: <a href="{{ post.url | prepend: site.baseurl  }}">{{ post.title }}</a></li>
+			<li><span data-read-url="{{ post.url }}"></span> <time>{{ post.date | date:"%d/%m" }}</time>: <a href="{{ post.url | prepend: site.baseurl  }}">{{ post.title }}</a></li>
 	{% endfor %}
 	</ul>
 </section>

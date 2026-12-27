@@ -1,0 +1,140 @@
+{% comment %}
+  Đánh dấu đã đọc / chưa đọc: cả bài, từng mục trong bài, và trạng thái ở các trang danh sách.
+  Nạp một lần trong _layouts/default.html. Chỗ hiển thị do trang khai báo bằng thẻ trống, script tự điền:
+    <span data-read-url="{{ post.url }}"></span>                   : trạng thái 1 bài trong danh sách (chỉ icon)
+    <span data-read-url="{{ post.url }}" data-read-label></span>   : như trên, kèm chữ
+    <div class="read-bar" data-read-post="{{ page.url }}"></div>   : thanh đánh dấu cả bài (trang bài viết)
+  Quy tắc:
+    - Mục được đánh dấu là heading cấp cao nhất có trong .post-content (H1 nếu có, không thì H2...),
+      bỏ qua class no_toc và các tiêu đề trong site.toc.skip_titles (giống mục lục).
+    - Đọc hết các mục thì cả bài thành đã đọc; bỏ đánh dấu 1 mục thì cả bài thành chưa đọc.
+  Lưu trong localStorage của trình duyệt (site tĩnh, không có backend), không đồng bộ giữa các thiết bị:
+    boxxv:read = { "<url bài>": true | ["<id heading>", ...] }   (true = cả bài)
+{% endcomment %}
+<style>
+	.read-mark { color: #999; font-size: 14px; font-style: normal; white-space: nowrap; }
+	.read-mark:before { content: ""; display: inline-block; box-sizing: border-box; width: 12px; height: 12px; margin-right: 3px; border: 2px solid #bbb; border-radius: 50%; line-height: 12px; text-align: center; vertical-align: -1px; }
+	.read-mark.is-read { color: #2e7d32; }
+	.read-mark.is-read:before { content: "\2714"; border: 0; }
+	.read-mark[data-read-label]:after { content: " " attr(title); }
+	.read-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 0 0 20px; padding: 10px 14px; border: 1px solid #ddd; border-radius: 4px; background: #fafafa; font-family: 'Open Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 14px; }
+	.read-bar:empty { display: none; }
+	.read-bar-status { flex: 1 1 auto; color: #666; }
+	.read-bar-status.is-read { color: #2e7d32; font-weight: 600; }
+	.read-btn { padding: 4px 12px; border: 1px solid #ccc; border-radius: 14px; background: #fff; color: #555; font-family: 'Open Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 400; line-height: 1.5; letter-spacing: 0; text-transform: none; white-space: nowrap; cursor: pointer; }
+	.read-btn:hover, .read-btn:focus { border-color: #0085a1; color: #0085a1; }
+	.read-btn-section { margin-left: 10px; padding: 2px 10px; font-size: 12px; vertical-align: middle; }
+	/* Chữ của nút nằm trong CSS để textContent của heading không đổi (mục lục lấy tiêu đề từ textContent) */
+	.read-btn-section:before { content: "\25CB  Chưa đọc"; }
+	.read-btn-section[aria-pressed="true"] { border-color: #2e7d32; color: #2e7d32; }
+	.read-btn-section[aria-pressed="true"]:before { content: "\2714  Đã đọc"; }
+	@media print { .read-bar, .read-btn, .read-mark { display: none; } }
+</style>
+<script>
+	(function () {
+		var KEY = 'boxxv:read';
+		var skipTitles = {{ site.toc.skip_titles | jsonify }} || [];
+		var data = {};
+
+		function load() {
+			try { data = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { /* bị chặn hoặc hỏng: giữ dữ liệu đang có trong trang */ }
+		}
+		// Đọc lại trước khi ghi để không ghi đè thay đổi từ tab khác
+		function save(url, value) {
+			load();
+			if (value === true || value.length) data[url] = value; else delete data[url];
+			try { localStorage.setItem(KEY, JSON.stringify(data)); } catch (e) { /* không lưu được: chỉ có tác dụng tới khi rời trang */ }
+			render();
+		}
+
+		// ----- Danh sách bài -----
+		var marks = document.querySelectorAll('[data-read-url]');
+		function renderMarks() {
+			[].forEach.call(marks, function (el) {
+				var read = data[el.getAttribute('data-read-url')] === true;
+				var text = read ? 'Đã đọc' : 'Chưa đọc';
+				el.className = 'read-mark' + (read ? ' is-read' : '');
+				el.title = text;
+				el.setAttribute('role', 'img');
+				el.setAttribute('aria-label', text);
+			});
+		}
+
+		// ----- Trang bài viết -----
+		var bars = document.querySelectorAll('[data-read-post]');
+		var url = bars.length ? bars[0].getAttribute('data-read-post') : null;
+		var sections = [];
+
+		function findSections() {
+			var headings = [].filter.call(document.querySelectorAll('.post-content h1, .post-content h2, .post-content h3, .post-content h4, .post-content h5, .post-content h6'), function (h) {
+				return !h.classList.contains('no_toc') && skipTitles.indexOf(h.textContent.trim()) < 0;
+			});
+			var top = Math.min.apply(null, headings.map(function (h) { return +h.tagName.charAt(1); }));
+			return headings.filter(function (h) { return +h.tagName.charAt(1) === top; });
+		}
+		function ids() { return sections.map(function (s) { return s.id; }); }
+		function readIds() {
+			var value = data[url];
+			if (value === true) return ids();
+			return ids().filter(function (id) { return value && value.indexOf(id) >= 0; });
+		}
+		function toggleSection(id) {
+			load();
+			var read = readIds();
+			var next = read.indexOf(id) < 0 ? read.concat(id) : read.filter(function (x) { return x !== id; });
+			save(url, next.length === sections.length ? true : next);
+		}
+		function addButton(bar, text, value) {
+			var btn = document.createElement('button');
+			btn.type = 'button';
+			btn.className = 'read-btn';
+			btn.textContent = text;
+			btn.addEventListener('click', function () {
+				save(url, value);
+				// Nút vừa bấm đã được vẽ lại, đưa focus về nút còn lại cho người dùng bàn phím
+				var first = bar.querySelector('button');
+				if (first) first.focus({ preventScroll: true });
+			});
+			bar.appendChild(btn);
+		}
+		function renderPost() {
+			var all = data[url] === true, read = readIds();
+			sections.forEach(function (s) {
+				s.button.setAttribute('aria-pressed', read.indexOf(s.id) >= 0 ? 'true' : 'false');
+			});
+			[].forEach.call(bars, function (bar) {
+				bar.innerHTML = '';
+				var status = document.createElement('span');
+				status.className = 'read-bar-status' + (all ? ' is-read' : '');
+				status.textContent = (all ? '\u2714 Đã đọc' : '\u25CB Chưa đọc') + (sections.length ? ' \u00B7 ' + read.length + '/' + sections.length + ' mục' : '');
+				bar.appendChild(status);
+				if (!all) addButton(bar, 'Đánh dấu cả bài là đã đọc', true);
+				if (all || read.length) addButton(bar, 'Đánh dấu cả bài là chưa đọc', []);
+			});
+		}
+
+		function render() {
+			renderMarks();
+			if (url) renderPost();
+		}
+
+		if (url) {
+			sections = findSections().map(function (h, i) {
+				if (!h.id) h.id = 'read-section-' + (i + 1);
+				var btn = document.createElement('button');
+				btn.type = 'button';
+				btn.className = 'read-btn read-btn-section';
+				btn.setAttribute('aria-label', 'Đã đọc mục: ' + h.textContent.trim());
+				btn.addEventListener('click', function () { toggleSection(h.id); });
+				h.appendChild(btn);
+				return { id: h.id, button: btn };
+			});
+		}
+		load();
+		render();
+
+		// Tab khác vừa đổi trạng thái, hoặc bấm Back về trang được trình duyệt giữ sẵn (bfcache)
+		window.addEventListener('storage', function (e) { if (e.key === KEY || e.key === null) { data = {}; load(); render(); } });
+		window.addEventListener('pageshow', function (e) { if (e.persisted) { data = {}; load(); render(); } });
+	})();
+</script>
