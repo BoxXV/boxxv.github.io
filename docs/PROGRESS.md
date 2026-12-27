@@ -1,22 +1,24 @@
 # Hiện trạng và việc còn lại
 
-> Cập nhật: 2026-12-26. Đọc đầu mỗi phiên, sửa cuối mỗi phiên. Danh sách này gom từ repo, tài liệu Project và các chat cũ đọc được. AI không tự chọn thay cho các mục chờ chốt.
+> Cập nhật: 2026-12-27. Đọc đầu mỗi phiên, sửa cuối mỗi phiên. Danh sách này gom từ repo, tài liệu Project và các chat cũ đọc được. AI không tự chọn thay cho các mục chờ chốt.
 
 ## Đã có
 
-- 301 bài, 15 series, các trang Archive, Career, Series, Categories, Tags, To-Do List.
+- 303 bài, 15 series, các trang Archive, Career, Series, Categories, Tags, To-Do List.
 - Tính năng tự viết: series, mục lục, Career và tự gắn link, bảng so sánh, bảng To-Do (xem `docs/ARCHITECTURE.md`).
-- Việc gần nhất (22–26/12/2026): chọn framework JavaScript và series cùng tên; series Lộ trình 2027 (10 bài); so sánh xe đạp gấp; định dạng dữ liệu cho AI; Claude 3D Builds; quyền riêng tư Claude Team và Enterprise; phân bổ giới hạn Claude Team.
+- Việc gần nhất (22–27/12/2026): chọn framework JavaScript và series cùng tên; series Lộ trình 2027 (10 bài); so sánh xe đạp gấp; định dạng dữ liệu cho AI; Claude 3D Builds; quyền riêng tư Claude Team và Enterprise; phân bổ giới hạn Claude Team; tạo và dựng video dọc bằng Claude Code; phương pháp tính lịch âm.
 
-## Chưa commit (lúc 2026-12-26)
+## Chưa commit (lúc 2026-12-27)
 
 | File | Thay đổi |
 |---|---|
 | `.gitignore` | Bỏ dòng `package-lock.json`, thêm `/Claude outputs` và `/img/2026/phan_tich_kinh_te_AI_2026_2036`. File đang lẫn CRLF và LF, nên có công cụ báo diff cả file |
 | `_posts/2026-11-27-thuc-don-tang-co-cho-nam-tap-gym-40-tuoi.md` | Thêm `toc_h3: true` |
-| `CLAUDE.md`, `_config.yml`, `docs/` | Tài liệu bàn giao; `_config.yml` chỉ thêm `docs` vào `exclude` |
+| `_posts/2026-12-27-phuong-phap-tinh-lich-am.md` | Bài mới (27/12) |
+| `_posts/2026-12-27-cong-ty-khong-nguoi.md`, `img/2026/cong-ty-khong-nguoi/` | Thêm ảnh bìa, ảnh minh họa, sơ đồ Archify (27/12) |
+| `docs/PROGRESS.md` | Cập nhật cuối phiên |
 
-Ngoài ra còn 1 commit trên máy chưa push (`ccc0f9f`).
+Ngoài ra còn 1 commit trên máy chưa push (`d68946a`).
 
 ## Chờ bạn chốt
 
@@ -40,6 +42,9 @@ Ngoài ra còn 1 commit trên máy chưa push (`ccc0f9f`).
 - 13 mục trong `_plans/2026-11-13-series.md` và 14 mục trong `_plans/2026-11-27-toc.md` đều đang "Chưa test". Một phần đã lỗi thời: cột Pending nay là Plan, menu có thêm Career.
 - `2026-12-26-phan-bo-gioi-han-su-dung-claude-team.md`: xem bảng 5 cột trên điện thoại và thử công cụ tính trên trang thật.
 - `2026-12-26-quyen-rieng-tu-claude-team-enterprise.md`: thử link ở mục 4 của "Nên làm gì", xem bảng 7 phương án trên điện thoại. Prompt mẫu trong bài chưa chạy thử.
+- `2026-12-27-claude-code-tao-dung-video-doc.md`: xem sơ đồ Mermaid trên trang thật; chạy các lệnh trên Windows; chạy Whisper với giọng nói tiếng Việt.
+- `2026-12-27-phuong-phap-tinh-lich-am.md`: xem sơ đồ Mermaid và các bảng trên trang thật.
+- `2026-12-27-cong-ty-khong-nguoi.md`: xem ảnh bìa, ảnh minh họa, sơ đồ Archify và các bảng trên trang thật.
 
 ## Cần kiểm chứng khi cập nhật bài
 
@@ -49,6 +54,9 @@ Ngoài ra còn 1 commit trên máy chưa push (`ccc0f9f`).
 - `2026-12-26-quyen-rieng-tu-claude-team-enterprise.md`: tài liệu của Anthropic chưa thống nhất về file tải lên trong bản xuất.
 - `2026-12-26-phan-bo-gioi-han-su-dung-claude-team.md`: số liệu là giả định; có nhắc khuyến mãi 2x kết thúc 04/01/2027.
 - `2026-12-11-forward-deployed-engineer-lam-gi.md`: hai link LinkedIn không đọc được, chưa có số liệu lương Việt Nam.
+- `2026-12-27-claude-code-tao-dung-video-doc.md`: nhóm 6, html-video, fal.ai, Replicate, ComfyUI mới dựa trên blog; vùng an toàn lấy từ HyperFrames 0.10.76; chưa có ảnh bìa.
+- `2026-12-27-phuong-phap-tinh-lich-am.md`: chưa mở được honguyenviet.com (đối chiếu qua bản tiếng Anh ở maphuong.com và Leipzig); ví dụ 2033 là kết quả tự tính; chưa chạy thử các thư viện và API; code C# chỉ minh họa; chưa có ảnh bìa.
+- `2026-12-27-cong-ty-khong-nguoi.md`: phần luật chủ yếu dựa trên bài phân tích, chưa đối chiếu từng điều với văn bản gốc; chưa rõ người quản lý không hưởng lương có phải đóng BHXH khi công ty tạm ngừng; giữ cả 4 tên tiếng Anh.
 
 ## Ý tưởng bài tiếp theo
 

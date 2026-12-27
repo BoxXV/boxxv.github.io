@@ -1,0 +1,201 @@
+{
+ "schema_version": 2,
+ "diagram_type": "workflow",
+ "meta": {
+  "title": "Cách vận hành Công ty Không Người",
+  "locale": "vi",
+  "translations": {
+   "legend.title": "Chú giải",
+   "legend.workflow.frontend": "Giao diện",
+   "legend.workflow.backend": "Xử lý nghiệp vụ",
+   "legend.workflow.security": "Kiểm soát",
+   "legend.workflow.messagebus": "Tác vụ",
+   "legend.workflow.database": "Dữ liệu",
+   "legend.workflow.cloud": "Dịch vụ cloud",
+   "legend.workflow.external": "Đối tượng ngoài"
+  },
+  "legend": {
+   "entries": {
+    "external": {
+     "label": "Khách hàng"
+    },
+    "backend": {
+     "label": "Phần lõi công ty"
+    },
+    "messagebus": {
+     "label": "Người thuê theo dự án"
+    },
+    "security": {
+     "label": "Từ chối"
+    },
+    "database": {
+     "label": "Trạng thái 0 người"
+    }
+   }
+  },
+  "quality_profile": "showcase",
+  "output": "cach-van-hanh.html"
+ },
+ "layout": {
+  "mode": "auto"
+ },
+ "lanes": [
+  {
+   "id": "cust",
+   "label": "Khách hàng"
+  },
+  {
+   "id": "core",
+   "label": "Phần lõi công ty"
+  },
+  {
+   "id": "hire",
+   "label": "Thuê theo dự án"
+  },
+  {
+   "id": "rest",
+   "label": "Lúc nghỉ"
+  }
+ ],
+ "mainPath": [
+  "idle",
+  "ask",
+  "assess",
+  "start",
+  "work",
+  "accept",
+  "down"
+ ],
+ "nodes": [
+  {
+   "id": "idle",
+   "lane": "rest",
+   "type": "database",
+   "label": "Nghỉ: 0 người",
+   "sublabel": "chỉ còn máy tự chạy",
+   "icon": "none"
+  },
+  {
+   "id": "ask",
+   "lane": "cust",
+   "type": "external",
+   "label": "Gửi yêu cầu",
+   "sublabel": "qua website",
+   "icon": "none"
+  },
+  {
+   "id": "assess",
+   "lane": "core",
+   "type": "backend",
+   "label": "Đánh giá",
+   "sublabel": "nhận hay không",
+   "icon": "none"
+  },
+  {
+   "id": "start",
+   "lane": "core",
+   "type": "backend",
+   "label": "Khởi động",
+   "sublabel": "ký hợp đồng, cấp quyền",
+   "icon": "none"
+  },
+  {
+   "id": "work",
+   "lane": "hire",
+   "type": "messagebus",
+   "label": "Thực hiện",
+   "sublabel": "người, chỗ, công cụ thuê",
+   "icon": "none"
+  },
+  {
+   "id": "accept",
+   "lane": "cust",
+   "type": "external",
+   "label": "Nghiệm thu",
+   "sublabel": "nhận bàn giao, trả tiền",
+   "icon": "none"
+  },
+  {
+   "id": "down",
+   "lane": "core",
+   "type": "backend",
+   "label": "Thu về 0",
+   "sublabel": "khóa quyền, lưu hồ sơ",
+   "icon": "none"
+  },
+  {
+   "id": "no",
+   "lane": "rest",
+   "type": "security",
+   "label": "Từ chối",
+   "sublabel": "không hợp, báo khách",
+   "icon": "none"
+  }
+ ],
+ "edges": [
+  {
+   "id": "e1",
+   "from": "idle",
+   "to": "ask",
+   "label": "mở nhận việc",
+   "variant": "emphasis"
+  },
+  {
+   "id": "e2",
+   "from": "ask",
+   "to": "assess",
+   "label": "có khách hỏi",
+   "variant": "emphasis"
+  },
+  {
+   "id": "e3",
+   "from": "assess",
+   "to": "start",
+   "label": "nhận",
+   "variant": "emphasis"
+  },
+  {
+   "id": "e4",
+   "from": "start",
+   "to": "work",
+   "label": "thuê vừa đủ",
+   "variant": "emphasis"
+  },
+  {
+   "id": "e5",
+   "from": "work",
+   "to": "accept",
+   "label": "bàn giao",
+   "variant": "emphasis"
+  },
+  {
+   "id": "e6",
+   "from": "accept",
+   "to": "down",
+   "label": "xong việc",
+   "variant": "emphasis"
+  },
+  {
+   "id": "e7",
+   "from": "assess",
+   "to": "no",
+   "label": "không nhận",
+   "variant": "security",
+   "role": "error"
+  },
+  {
+   "id": "e8",
+   "from": "no",
+   "to": "idle",
+   "label": "chờ khách sau",
+   "variant": "dashed"
+  },
+  {
+   "id": "e9",
+   "from": "down",
+   "to": "idle",
+   "label": "trả người, trả chỗ",
+   "variant": "dashed"
+  }
+ ]
+}
