@@ -1,7 +1,7 @@
 # Plan: 002 — Trang Tech stack
 
 - Model lập Plan: Opus 5.6 · Trạng thái: Code xong, còn test thủ công
-- Đồng bộ với spec: CR-1
+- Đồng bộ với spec: CR-2
 
 ## Thiết kế
 Chỉ có FE, không thêm thư viện hay plugin, không sửa Sass và layout. Trang dùng layout `page`, CSS viết ngay trong trang.

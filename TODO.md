@@ -20,6 +20,7 @@ Kế hoạch năm 2027: 4 chu kỳ 12 tuần, làm ngoài giờ hành chính, m�
 - **Mất JavaScript ở bài có mã emoji**: đường dẫn JS trong `_includes/footer.html` thừa dấu cách ở cuối, plugin jemoji đổi thành `%20` nên trình duyệt không tải được. Thấy khi dựng thử ở bài [Emoji Cheat Sheet](/2016/07/10/Emoji-Cheat-Sheet/) và [Rollup](/2021/10/08/create-a-javascript-library-using-rollup-js/)
 - **Disqus**: `disqus_site_id` trong `_config.yml` trông như mã mẫu của theme, cần kiểm tra và đổi sang mã của blog
 - **Form ở trang [Contact](/contact/)**: cần PHP nên không gửi được trên GitHub Pages, cần thay bằng cách liên hệ khác
+- **Nâng 4 thư viện cũ**: jQuery 2.1.3 lên 3.8.0, Bootstrap JS 3.3.5 lên 3.4.1, Prism 1.14 lên 1.30, Mermaid 11.4.1 lên 11.17.2. Đã chạy thử, các phần chính vẫn như cũ. Nâng xong thì sửa lại bảng ở [Tech stack](/tech-stack/#cap-nhat-bao-mat)
 
 ### Tìm hiểu 2027 (1): Kỹ năng tuyển dụng hỏi nhiều, blog chưa có bài
 

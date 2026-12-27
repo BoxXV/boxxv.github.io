@@ -124,6 +124,52 @@ image: "img/about-bg.jpg"
 		</tbody>
 	</table>
 
+	<h2 id="cap-nhat-bao-mat">Cập nhật và bảo mật</h2>
+	<p>Rà soát ngày 27/12/2026. Site không có đăng nhập, không có cơ sở dữ liệu và không nhận dữ liệu từ người đọc, nên rủi ro chính nằm ở mã JavaScript chạy trong trình duyệt.</p>
+	<figure>
+		<div class="tech-scroll"><img src="{{ img }}06-ranh-gioi-bao-mat.svg" width="1247" height="353" alt="Ranh giới bảo mật: mã từ GitHub qua Actions và Pages tới trình duyệt; CDN đưa mã bên ngoài vào trình duyệt; Google và Disqus nhận dữ liệu truy cập; dấu đã đọc chỉ nằm trong localStorage"></div>
+		<figcaption>Nét đỏ: chỗ phải tin bên thứ ba. <a href="{{ img }}06-ranh-gioi-bao-mat.html">Mở bản tương tác</a></figcaption>
+	</figure>
+
+	<h3>Thành phần nào đã cũ?</h3>
+	<table>
+		<thead><tr><th>Thành phần</th><th>Đang dùng</th><th>Mới nhất</th><th>Tình trạng</th></tr></thead>
+		<tbody>
+			<tr><td>github-pages</td><td>233</td><td>233</td><td><span class="tech-tag is-ok">Mới nhất</span></td></tr>
+			<tr><td>GitHub Actions</td><td>checkout v7, deploy-pages v5</td><td>v7, v5</td><td><span class="tech-tag is-ok">Mới nhất</span></td></tr>
+			<tr><td>Jekyll</td><td>3.10.0</td><td>4.4.1</td><td><span class="tech-tag is-wait">Chờ GitHub</span> Phiên bản do gem <code>github-pages</code> quy định</td></tr>
+			<tr><td>Dart Sass</td><td>1.x</td><td>2.3.0</td><td><span class="tech-tag is-wait">Nên nâng</span> Chỉ chạy trên máy tác giả</td></tr>
+			<tr><td>Font Awesome</td><td>4.3.0</td><td>7.3.1</td><td><span class="tech-tag is-old">Cũ</span> Chỉ là CSS và phông chữ</td></tr>
+			<tr><td>jQuery</td><td>2.1.3</td><td>4.1.0</td><td><span class="tech-tag is-old">Cần nâng</span> Có lỗi đã công bố; nhánh 3.8 vẫn được vá và ít phải sửa mã nhất</td></tr>
+			<tr><td>Prism</td><td>1.14.0</td><td>1.30.0</td><td><span class="tech-tag is-old">Cần nâng</span> Có lỗi đã công bố, lên thẳng bản mới nhất được</td></tr>
+			<tr><td>Mermaid</td><td>11.4.1</td><td>13.0.0</td><td><span class="tech-tag is-old">Cần nâng</span> Có lỗi đã công bố, đã sửa từ bản 11.17</td></tr>
+			<tr><td>Bootstrap</td><td>3.3.5</td><td>5.3.9</td><td><span class="tech-tag is-old">Hết hỗ trợ</span> Nhánh 3 dừng từ 7/2019; bản cuối 3.4.1 sửa được phần lớn lỗi, muốn đi tiếp phải làm lại giao diện</td></tr>
+		</tbody>
+	</table>
+
+	<h3>Có rủi ro bảo mật nào không?</h3>
+	<table>
+		<thead><tr><th>Điểm kiểm tra</th><th>Hiện trạng</th><th>Mức rủi ro</th></tr></thead>
+		<tbody>
+			<tr><td>Máy chủ, tài khoản, cơ sở dữ liệu</td><td>Không có, chỉ có file tĩnh</td><td><span class="tech-tag is-ok">Thấp</span></td></tr>
+			<tr><td>Khóa và mật khẩu trong kho mã</td><td>Quét các mẫu khóa phổ biến trong mã và lịch sử Git, không thấy</td><td><span class="tech-tag is-ok">Thấp</span></td></tr>
+			<tr><td>Quyền của GitHub Actions</td><td>Chỉ đọc mã và xuất bản trang; các action gắn theo phiên bản lớn, chưa khóa theo mã commit</td><td><span class="tech-tag is-ok">Thấp</span></td></tr>
+			<tr><td>Thư viện JavaScript</td><td>Bốn thư viện cũ có lỗi đã công bố; khó bị lợi dụng vì nội dung đều do tác giả viết, trang không nhận nội dung từ người lạ</td><td><span class="tech-tag is-wait">Trung bình</span></td></tr>
+			<tr><td>Mã từ bên thứ ba</td><td>CDN, Google và Disqus chạy thẳng trong trang, chưa có kiểm tra toàn vẹn (SRI)</td><td><span class="tech-tag is-wait">Trung bình</span></td></tr>
+			<tr><td>Chính sách nội dung (CSP)</td><td>Chưa có; GitHub Pages không cho đặt HTTP header riêng, chỉ dùng được thẻ <code>meta</code></td><td><span class="tech-tag is-wait">Trung bình</span></td></tr>
+			<tr><td>Quyền riêng tư</td><td>Google và Disqus nhận dữ liệu truy cập; dấu đã đọc chỉ nằm trên máy bạn</td><td><span class="tech-tag is-wait">Trung bình</span></td></tr>
+		</tbody>
+	</table>
+
+	<h3>Việc nên làm tiếp</h3>
+	<ol>
+		<li>Nâng jQuery, Bootstrap, Prism và Mermaid lên bản đã vá.</li>
+		<li>Đưa phông chữ, icon và Mermaid về chạy từ chính site, để bớt phụ thuộc CDN.</li>
+		<li>Thêm CSP bằng thẻ <code>meta</code>, chỉ cho phép các nguồn đang dùng.</li>
+		<li>Bật Dependabot để nhận báo khi gói npm, gem hay action có bản mới.</li>
+		<li>Lên kế hoạch rời Bootstrap 3.</li>
+	</ol>
+
 	<h2 id="lich-su">Lịch sử</h2>
 	<p>Các mốc lấy từ lịch sử commit.</p>
 	<figure>
@@ -155,5 +201,9 @@ image: "img/about-bg.jpg"
 	.tech-size { display: table; width: 100%; }
 	.tech-size td:nth-child(2) { width: 60%; }
 	.tech-bar { display: block; height: 10px; margin: 4px 0; border-radius: 0 4px 4px 0; background: #1177cc; }
+	.tech-tag { display: inline-block; padding: 0 8px; border: 1px solid; border-radius: 10px; font-size: 13px; line-height: 20px; white-space: nowrap; }
+	.tech-tag.is-ok { color: #2e7d32; }
+	.tech-tag.is-wait { color: #8a5a00; }
+	.tech-tag.is-old { color: #b3261e; }
 	.tech-note { color: #666; font-size: 14px; }
 </style>

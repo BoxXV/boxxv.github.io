@@ -42,7 +42,7 @@ Ngoài ra còn 1 commit trên máy chưa push (`d68946a`).
 
 ## Chưa kiểm thử
 
-- Trang Tech stack: 3 mục trong `docs/specs/002-tech-stack/test.md`.
+- Trang Tech stack: 4 mục trong `docs/specs/002-tech-stack/test.md`.
 - Đánh dấu đã đọc: 9 mục trong `docs/specs/001-danh-dau-da-doc/test.md`.
 - 13 mục trong `_plans/2026-11-13-series.md` và 14 mục trong `_plans/2026-11-27-toc.md` đều đang "Chưa test". Một phần đã lỗi thời: cột Pending nay là Plan, menu có thêm Career.
 - `2026-12-26-phan-bo-gioi-han-su-dung-claude-team.md`: xem bảng 5 cột trên điện thoại và thử công cụ tính trên trang thật.
